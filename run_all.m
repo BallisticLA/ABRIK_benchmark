@@ -206,32 +206,31 @@ ylabel(tl_sw, 'Runtime %', 'FontSize', 20);
 %  the 07-30/08-03 clean-harness rerun below and rendered identically; keep only
 %  the new results. CSVs retained in results/.)
 
-%% === Figure 3b: Per-Triplet Accuracy, 2026-10-05 campaign (5583168) ===
-% Same layout as Figure 3; three-metric svd_residual variant, num_runs=5.
-% 2026-10-08 (Rob): singular value error drawn as sqrt(s^2 - shat^2)/s (the
-% plotter's default 'pythagorean' SvalMetric). mat1/mat6 rows byte-identical to
-% the 20260803 CSVs.
+%% === Paper Figures 1 and 2: individual triplets ===
+% Run bench/check_accuracy.py on the complete set before plotting.
+acc_dir = fullfile(results_dir, 'paper-accuracy');
+if isfolder(acc_dir)
+    acc_files = {'mat1.csv', 'mat6.csv', 'curlcurl0.csv'};
+    acc_metric = 'rayleigh';
+else
+    warning('November data absent. Drawing the historical October accuracy plots.');
+    acc_dir = results_dir;
+    acc_files = {'20261005_221029_ABRIK_accuracy_analysis.csv', ...
+                 '20261005_221159_ABRIK_accuracy_analysis.csv', ...
+                 '20261005_221330_ABRIK_accuracy_analysis_CurlCurl_0.csv'};
+    acc_metric = 'pythagorean';
+end
 fig3b = figure('Name', 'ABRIK Per-Triplet Accuracy (dense)', 'Position', [170 170 1200 960]);
 tl3b = tiledlayout(fig3b, 2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 nexttile(tl3b);
-abrik_accuracy_analysis(fullfile(results_dir, '20261005_221029_ABRIK_accuracy_analysis.csv'), 'CreateFigure', false);
+abrik_accuracy_analysis(fullfile(acc_dir, acc_files{1}), 'CreateFigure', false, 'SvalMetric', acc_metric);
 nexttile(tl3b);
-abrik_accuracy_analysis(fullfile(results_dir, '20261005_221159_ABRIK_accuracy_analysis.csv'), 'CreateFigure', false, 'ShowLegend', false);
+abrik_accuracy_analysis(fullfile(acc_dir, acc_files{2}), 'CreateFigure', false, ...
+                        'ShowLegend', false, 'SvalMetric', acc_metric);
 
-
-%% (Figure 3c RETIRED 2026-08-03, Max: the C4 metric curves are integrated
-%  directly into the per-triplet accuracy figure above -- abrik_accuracy_analysis
-%  overlays eq.(14)/eq.(6.1) whenever the CSV carries the columns. The standalone
-%  comparison helper abrik_metric_comparison.m remains available if wanted.)
-
-%% === Figure 3c: Per-triplet accuracy on CurlCurl_0 (metric failure case) ===
-% 2026-08-11 (Max): its own figure, placed after the dense accuracy figure. The
-% smallest curl-curl operator (11,083^2), densified so GESDD supplies the
-% reference. This is where the one-sided metric fails hardest.
-fig3c = figure('Name', 'ABRIK Per-Triplet Accuracy (CurlCurl\_0)', 'Position', [190 190 1200 560]);
+fig3c = figure('Name', 'ABRIK Per-Triplet Accuracy (CurlCurl_0)', 'Position', [190 190 1200 560]);
 ax3c = axes('Parent', fig3c); %#ok<NASGU>
-% 2026-10-08: 2026-10-05 campaign (5583168), 5 runs (the 20260811 CSV had 3).
-abrik_accuracy_analysis(fullfile(results_dir, '20261005_221330_ABRIK_accuracy_analysis_CurlCurl_0.csv'), 'CreateFigure', false);
+abrik_accuracy_analysis(fullfile(acc_dir, acc_files{3}), 'CreateFigure', false, 'SvalMetric', acc_metric);
 
 %% === Figure 4: Adversarial hard instance (Wishart lower bound) ===
 % Gapless spectrum sigma_i = sqrt(1 - (i/n)^2), n = 1000. Two budgets:
@@ -270,7 +269,8 @@ end
 % Superseded local run, kept for reference:
 % [T4, meta4] = parse_abrik_csv(fullfile(results_dir, '20260714_163000_ABRIK_speed_comparisons.csv'));
 
-%% === Figure 5: Adaptive termination, Rob's design (B2, red 656) ===
+%% === Historical adaptive comparison, August 2026 ===
+% Only the sweep rows support Section 4.3. Generate Table 3 with bench/table3.py.
 % Sparse CurlCurl_3, b=4: non-adaptive sweep vs the adaptive driver at Rob's
 % exact absolute tolerances (1e-5 / 1e-10, b38ca8e negative-arg mode).
 fig5 = figure('Name', 'ABRIK Adaptive Termination (B2)', 'Position', [210 210 1250 560]);

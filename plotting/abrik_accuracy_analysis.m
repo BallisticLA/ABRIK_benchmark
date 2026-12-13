@@ -4,7 +4,7 @@ function [] = abrik_accuracy_analysis(csv_path, options)
         options.CreateFigure (1,1) logical = true
         options.ShowLabels (1,1) logical = true
         options.ShowLegend (1,1) logical = true
-        options.SvalMetric (1,1) string {mustBeMember(options.SvalMetric, ["pythagorean", "relative"])} = "pythagorean"
+        options.SvalMetric (1,1) string {mustBeMember(options.SvalMetric, ["pythagorean", "relative", "rayleigh"])} = "pythagorean"
     end
 % ABRIK_ACCURACY_ANALYSIS  Plot per-triplet accuracy metrics from
 % ABRIK_accuracy_analysis benchmark output.
@@ -13,6 +13,9 @@ function [] = abrik_accuracy_analysis(csv_path, options)
 %   1. Per-triplet SVD residual for ABRIK (blue circles)
 %   2. Singular value error (yellow crosses), see 'SvalMetric' below
 %   3. Singular vector angular difference via QR-based sin(angle) (purple diamonds)
+%
+% For Figures 1-2 use 'SvalMetric', 'rayleigh'. This selects the stored
+% quantity sval_rq before taking medians. It requires the 16-column CSV.
 %
 % Singular value error (2026-10-08, Rob): the default 'pythagorean' series is
 %   sqrt(s_i^2 - shat_i^2) / s_i,   s_i from GESDD, shat_i from ABRIK,
@@ -73,9 +76,17 @@ function [] = abrik_accuracy_analysis(csv_path, options)
     % Extract matrix name from path
     [~, mat_name, ~] = fileparts(input_matrix);
 
-    % --- Read data (auto-detect legacy 5-col vs new 6-col layout) ---
+    % The first non-comment line contains the column names.
     T_raw = readtable(csv_path, 'CommentStyle', '#');
-    if width(T_raw) == 13
+    if width(T_raw) == 16
+        expected = {'run', 'i', 'res_err_abrik', 'res_err_gesdd', ...
+            'sval_diff', 'svec_diff', 'res_sw_abrik', 'res_sw_gesdd', ...
+            'res_1s_abrik', 'res_1s_gesdd', 's_abrik', 's_gesdd', ...
+            'sval_pyth', 'rq_diff', 'sval_rq', 'rq_gap'};
+        assert(isequal(strtrim(strsplit(line, ',')), expected), ...
+               'Unexpected columns in the Rayleigh-quotient CSV.');
+        T_raw.Properties.VariableNames = expected;
+    elseif width(T_raw) == 13
         % 2026-10-08: + raw singular values and Rob's pythagorean sval error.
         T_raw.Properties.VariableNames = {'run', 'i', 'res_err_abrik', ...
             'res_err_gesdd', 'sval_diff', 'svec_diff', ...
@@ -98,7 +109,11 @@ function [] = abrik_accuracy_analysis(csv_path, options)
         T_raw.run = zeros(height(T_raw), 1);
     end
 
-    if options.SvalMetric == "pythagorean"
+    if options.SvalMetric == "rayleigh"
+        assert(ismember('sval_rq', T_raw.Properties.VariableNames), ...
+               'Rayleigh-quotient plots require the November 16-column format.');
+        T_raw.sval_diff = T_raw.sval_rq;
+    elseif options.SvalMetric == "pythagorean"
         if ~ismember('sval_pyth', T_raw.Properties.VariableNames)
             T_raw.sval_pyth = sqrt(T_raw.sval_diff .* abs(2 - T_raw.sval_diff));
         end

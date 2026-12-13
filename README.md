@@ -5,7 +5,14 @@ driver (Adaptive Blocked Randomized Incremental Krylov SVD): speed comparisons, 
 breakdowns, and accuracy analysis against Spectra SVD and RSVD, on dense and sparse inputs.
 The results here back the figures of the ABRIK manuscript.
 
-## How to run
+## Paper experiments
+
+See [Max’s TODO](TODO-Max.md) for the Xeon rerun and the accuracy files.
+Run `python3 bench/table3.py summarize results/20261212-spark` to reproduce
+the original Table 3. The August adaptive CSVs supply its fixed-budget
+comparison in Section 4.3.
+
+## Earlier benchmark suite
 
 1. **Benchmarks**: [`bench/run_benchmarks.sh`](bench/run_benchmarks.sh) drives the C++
    benchmark binaries built by RandLAPACK (`ABRIK_speed_comparisons`,
@@ -14,7 +21,9 @@ The results here back the figures of the ABRIK manuscript.
    to `results/`, and supports `--quick`. Input matrices are read from `matrices/` (not in
    git; see `.gitignore` for provenance).
 2. **Plots**: [`run_all.m`](run_all.m) (MATLAB) reads `results/` and exports 300-dpi PNGs
-   to `figures/`. Figure styling is centralized at the top of the script via `groot`
+   to `figures/`. It uses the Rayleigh-quotient metric when
+   `results/paper-accuracy/` is present. Otherwise it plots the older October data.
+   Figure styling is centralized at the top of the script via `groot`
    defaults and cleaned up on exit.
 
 ## Repository layout

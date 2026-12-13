@@ -1,0 +1,29 @@
+# ABRIK adaptive-termination benchmark
+# RANDLAPACK_GIT_COMMIT=b6be9f949eec3a97c8976f704a04980fd88aa3a7
+# Precision: double
+# Input matrix: CurlCurl_3.mtx
+# Input size: 1219574 x 1219574
+# Format: sparse
+# target_rank: 10
+# tol: 1e-10 (10^-10)
+# iters_start: 16  iters_step: 512  iters_max: 512
+# block_sizes: 4,
+# num_runs: 5 (distinct RNG seeds 0..num_runs-1)
+# sub_ratio: 1
+# adaptive_growth: 2
+# sweep = independent non-adaptive calls at increasing budgets; adaptive = one call with the driver growing its own budget, assessed_rank = target_rank
+# matvecs = krylov_iters * b_sz, initial block not counted; residual over the leading min(target_rank, triplets)
+# elapsed_us excludes the benchmark's residual evaluation; adaptive rows include the driver's own checks
+# status: sweep rows converged (tol met over target_rank triplets), running (budget exhausted), under_delivered (fewer than target_rank triplets) or BK's terminal state; adaptive rows the driver's termination reason, max_retries = it declined to certify tol, a valid outcome; failed = the call returned an error
+# residual = inf when the call failed or no triplet exists
+run, mode, b_sz, krylov_iters, matvecs, triplets, residual, elapsed_us, status
+0, sweep, 4, 16, 64, 32, 2.60105776e-01, 1592894, running
+0, adaptive, 4, 512, 2048, 1024, 2.27564962e-14, 190786949, converged
+1, sweep, 4, 16, 64, 32, 2.61480941e-01, 1588227, running
+1, adaptive, 4, 512, 2048, 1024, 2.28849223e-14, 190686230, converged
+2, sweep, 4, 16, 64, 32, 2.63432881e-01, 1735938, running
+2, adaptive, 4, 512, 2048, 1024, 2.22265506e-14, 191137799, converged
+3, sweep, 4, 16, 64, 32, 2.57304767e-01, 1584858, running
+3, adaptive, 4, 512, 2048, 1024, 2.10312237e-14, 190829177, converged
+4, sweep, 4, 16, 64, 32, 2.60998246e-01, 1579889, running
+4, adaptive, 4, 512, 2048, 1024, 2.17992690e-14, 191033110, converged
