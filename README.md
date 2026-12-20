@@ -7,7 +7,13 @@ The results here back the figures of the ABRIK manuscript.
 
 ## Paper experiments
 
-See [Max’s TODO](TODO-Max.md) for the Xeon rerun and the accuracy files.
+Follow [Max’s TODO](TODO-Max.md) to build the [instrumented benchmark](bench/actual_matvecs.patch),
+run the Xeon experiments and recover the accuracy files. Use [matvecs.py](bench/matvecs.py)
+for the new speed comparisons. It checks for the `solver-v1` counting convention.
+With the four inputs in `results/paper-speed/`, MATLAB's `run_all` plots measured
+counts for all three methods. Without that directory it plots nominal budgets
+from the archived July runs. The breakdowns in Figures 7–8 use nominal budgets.
+
 Run `python3 bench/table3.py summarize results/20261212-spark` to reproduce
 the original Table 3. The August adaptive CSVs supply its fixed-budget
 comparison in Section 4.3.

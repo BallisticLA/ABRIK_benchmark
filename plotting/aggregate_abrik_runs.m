@@ -28,19 +28,23 @@ function T_agg = aggregate_abrik_runs(T, varargin)
     p = inputParser;
     addParameter(p, 'TimeReduction', 'median');
     addParameter(p, 'ErrReduction',  'median');
+    addParameter(p, 'GroupByCount', false);
     parse(p, varargin{:});
     time_fn = pick_reducer(p.Results.TimeReduction);
     err_fn  = pick_reducer(p.Results.ErrReduction);
 
-    [G, methods, b_sz, total_matvecs] = findgroups(T.method, T.b_sz, T.total_matvecs);
+    if p.Results.GroupByCount
+        % Split a checkpoint when the seeds actually used different amounts of work.
+        [G, methods, b_sz, total_matvecs, actual_agg] = findgroups( ...
+            T.method, T.b_sz, T.total_matvecs, T.actual_matvecs);
+    else
+        [G, methods, b_sz, total_matvecs] = findgroups(T.method, T.b_sz, T.total_matvecs);
+        % A varying count has no single value for the time panel.
+        actual_agg = splitapply(@common_count, T.actual_matvecs, G);
+    end
     err_agg     = splitapply(@(x) err_fn(double(x)),       T.err,        G);
     elapsed_agg = splitapply(@(x) round(time_fn(double(x))), T.elapsed_us, G);
     n_runs      = splitapply(@numel, T.err, G);
-    % Carried through so the requested-versus-actual comparison survives aggregation.
-    % Reduced with the TIME reducer, not the error reducer: it is a cost measurement.
-    % Equals total_matvecs for every method except Spectra, and for any file written
-    % before the column existed.
-    actual_agg  = splitapply(@(x) round(time_fn(double(x))), T.actual_matvecs, G);
     % 2026-09 columns, carried so a plotter can mask or mark points whose residual covers
     % fewer than target_rank triplets: the smallest coverage in the group, and the status
     % of its first row (-1 and "" for files that predate the columns).
@@ -60,6 +64,11 @@ function T_agg = aggregate_abrik_runs(T, varargin)
         status_agg, ...
         'VariableNames', {'run', 'method', 'b_sz', 'total_matvecs', 'actual_matvecs', ...
                           'err', 'elapsed_us', 'n_runs', 'k_res', 'status'});
+end
+
+function x = common_count(v)
+    x = v(1);
+    if any(v ~= x), x = int64(-1); end
 end
 
 function f = pick_reducer(name)

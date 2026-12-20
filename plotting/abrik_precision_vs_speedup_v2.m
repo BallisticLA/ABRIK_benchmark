@@ -1,7 +1,7 @@
 %{
 Paper-ready convergence plot: 2x1 layout (single column, two rows).
 
-  Row 1: digits of accuracy vs total matrix-vector products
+  Row 1: digits of accuracy vs measured solver matvecs (nominal budget for legacy data)
   Row 2: digits of accuracy vs wall-clock time (seconds)
 
 Six curves per subplot:
@@ -10,7 +10,7 @@ Six curves per subplot:
   - RSVD (largest b_sz)   (1 curve)
 
 The reader traces horizontally at a target accuracy to compare which method
-reaches it with fewer matvecs / less wall time.
+reaches it sooner. Compare work only for solver-v1 files.
 
 Usage:
   abrik_precision_vs_speedup_v2('path/to/file.csv')
@@ -29,11 +29,18 @@ function abrik_precision_vs_speedup_v2(arg1, arg2, nvargs)
         [T, meta] = parse_abrik_csv(arg1);
     end
 
-    % Reduce across multi-run CSVs to one row per (method, b_sz, total_matvecs).
-    % For single-run (legacy) CSVs this is a no-op: every group has n_runs=1.
-    % Time uses best-of-N (min): timing noise only ever adds wall-clock, so the
-    % minimum is the cleanest cost estimate and matches the breakdown plot's
-    % select_best_runs. Err stays median (robust to occasional RNG spikes).
+    % Only solver-v1 includes initialization and singular-vector recovery.
+    measured = isfield(meta, 'measured') && meta.measured;
+    if measured
+        T = T(T.status ~= "failed" & T.k_res > 0 & isfinite(T.err) & T.err > 0, :);
+        work = aggregate_abrik_runs(T, 'GroupByCount', true);
+        work.x = work.actual_matvecs;
+        axis_label = 'Matrix-vector products';
+    else
+        work = aggregate_abrik_runs(T);
+        work.x = work.total_matvecs;
+        axis_label = 'Nominal matvec budget';
+    end
     T = aggregate_abrik_runs(T, 'TimeReduction', 'min');
 
     parent = nvargs.Parent;
@@ -67,12 +74,16 @@ function abrik_precision_vs_speedup_v2(arg1, arg2, nvargs)
     % ---- Row 1: digits vs total matvecs ----
     ax1 = nexttile(tl);
     hold(ax1, 'on'); grid(ax1, 'on');
-    plot_all_curves(ax1, T, abrik_bsizes, largest_rsvd_b, ...
+    [h_handles, leg_labels] = plot_all_curves(ax1, work, abrik_bsizes, largest_rsvd_b, ...
                     colors, markers, spectra_color, rsvd_color, 'matvecs');
     ylabel(ax1, 'Digits of accuracy');
-    xlabel(ax1, 'Matrix-vector products');
+    xlabel(ax1, axis_label);
     set(ax1, 'XScale', 'log');
-    mv_ticks = unique(double(T.total_matvecs(T.total_matvecs > 0)));
+    mv_ticks = unique(double(work.x(work.x > 0)));
+    if measured
+        % Each series has its own abscissae. Use a common logarithmic grid.
+        mv_ticks = 2.^(ceil(log2(min(mv_ticks))):floor(log2(max(mv_ticks))));
+    end
     % Paper polish (2026-08-03): on a log axis, adjacent checkpoint labels
     % collide when their ratio is small (e.g. 16384 next to 20000). Keep every
     % tick mark but blank the EARLIER label of any pair closer than 1.25x.
@@ -85,7 +96,7 @@ function abrik_precision_vs_speedup_v2(arg1, arg2, nvargs)
     % ---- Row 2: digits vs wall-clock time ----
     ax2 = nexttile(tl);
     hold(ax2, 'on'); grid(ax2, 'on');
-    [h_handles, leg_labels] = plot_all_curves(ax2, T, abrik_bsizes, largest_rsvd_b, ...
+    plot_all_curves(ax2, T, abrik_bsizes, largest_rsvd_b, ...
                     colors, markers, spectra_color, rsvd_color, 'time');
     ylabel(ax2, 'Digits of accuracy');
     xlabel(ax2, 'Time (s)');
@@ -101,9 +112,10 @@ function abrik_precision_vs_speedup_v2(arg1, arg2, nvargs)
     % the plotted methods; otherwise a full-SVD reference stretches the axis toward
     % ~16 digits and flattens adversarial cases where the methods reach only a
     % couple of digits.
-    all_err = T.err(T.err > 0 & isfinite(T.err) & T.method ~= "GESDD");
+    all_err = [T.err(T.method ~= "GESDD"); work.err(work.method ~= "GESDD")];
+    all_err = all_err(all_err > 0 & isfinite(all_err));
     if ~isempty(all_err)
-        yl = [max(-0.5, min(log10(1 ./ all_err)) - 0.5), ...
+        yl = [min(log10(1 ./ all_err)) - 0.5, ...
               max(log10(1 ./ all_err)) + 0.5];
         ylim(ax1, yl); ylim(ax2, yl);
     end
@@ -119,7 +131,7 @@ function abrik_precision_vs_speedup_v2(arg1, arg2, nvargs)
     end
     title_parts{end+1} = ternary(meta.is_sparse, 'sparse', 'dense');
     if meta.budget > 0
-        title_parts{end+1} = sprintf('budget=%d mv', meta.budget);
+        title_parts{end+1} = sprintf('nominal budget=%d', meta.budget);
     end
     title(tl, strjoin(title_parts, '  |  '), 'FontSize', 19, 'Interpreter', 'none');
 end
@@ -136,10 +148,7 @@ function [handles, labels] = plot_all_curves(ax, T, abrik_bsizes, largest_rsvd_b
         b = abrik_bsizes(i);
         rows = T(T.method == "ABRIK" & T.b_sz == b, :);
         rows = sortrows(rows, 'total_matvecs');
-        % ABRIK is drawn at the matvecs it spent: 2026-09 files record the checkpoint budget
-        % in total_matvecs and the spent count in actual_matvecs, which differ when BK
-        % stopped before the checkpoint (older files hold the spent count in both).
-        [x, y] = curve_xy(rows, mode, 'actual_matvecs');
+        [x, y] = curve_xy(rows, mode);
         ci = min(i, size(colors, 1));
         mk = markers{min(i, numel(markers))};
         handles(i) = plot(ax, x, y, mk, 'Color', colors(ci,:), ...
@@ -166,17 +175,16 @@ function [handles, labels] = plot_all_curves(ax, T, abrik_bsizes, largest_rsvd_b
 end
 
 %% -----------------------------------------------------------------------
-function [x, y] = curve_xy(rows, mode, xcol)
-% Returns (x, y) for a convergence curve. Skips rows with err <= 0 or non-finite.
-% xcol names the matvec column used on the x axis (default total_matvecs).
-    if nargin < 3, xcol = 'total_matvecs'; end
+function [x, y] = curve_xy(rows, mode)
     mask = rows.err > 0 & isfinite(rows.err);
     rows = rows(mask, :);
     y = log10(1 ./ rows.err);
     if strcmp(mode, 'matvecs')
-        x = double(rows.(xcol));
+        x = double(rows.x);
     else
-        x = double(rows.elapsed_us) / 1e6;  % microseconds -> seconds
+        x = double(rows.elapsed_us) / 1e6;
+        y = y(x > 0);
+        x = x(x > 0);
     end
 end
 

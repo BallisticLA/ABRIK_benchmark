@@ -98,7 +98,7 @@ function abrik_runtime_breakdown(filename, options)
         bplot(k).FaceAlpha = 0.8;
     end
 
-    % X-axis: matrix-vector products = b_sz * num_matmuls
+    % Nominal budget omits the initial sketch product.
     mvps = Data(:, 1) .* Data(:, 2);
     set(gca, 'XTickLabel', mvps);
 
@@ -128,7 +128,7 @@ function abrik_runtime_breakdown(filename, options)
         title_parts{end+1} = sprintf('b = %d', b_sz_show);
         title(strjoin(title_parts, '  |  '), 'Interpreter', 'none');
         ylabel('Runtime %');
-        xlabel('Matrix-vector products');
+        xlabel('Nominal matvec budget');
     end
 end
 

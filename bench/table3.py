@@ -166,15 +166,14 @@ def output(*args):
     return subprocess.check_output(args, text=True, env=dict(os.environ, LC_ALL="C")).strip()
 
 
-def run(source, exe, matrix, folder):
-    source, exe, matrix = source.resolve(), exe.resolve(), matrix.absolute()
-    require(not folder.exists(), f"Choose a new output directory. {folder} already exists.")
-    require(exe.is_file() and os.access(exe, os.X_OK), f"Missing executable {exe}")
+def check_source(source):
     for repo, pin in [(source, RL), (source / "RandBLAS", RB)]:
         require(output("git", "-C", repo, "rev-parse", "HEAD") == pin, f"Expected {repo} at {pin}")
         require(not output("git", "-C", repo, "status", "--porcelain", "-uno"),
                 f"Tracked changes in {repo}")
-    require(matrix.name == MATRIX and sha(matrix) == MATRIX_SHA, "Check CurlCurl_3.mtx and its SHA-256")
+
+
+def xeon_environment(exe):
     require(hasattr(os, "sched_getaffinity"), "Launch the experiment on the Linux compute node")
     cpus = os.sched_getaffinity(0)
     topology = output("lscpu", "-p=CPU,CORE,SOCKET")
@@ -185,19 +184,28 @@ def run(source, exe, matrix, folder):
     env = dict(os.environ, **THREADS, RANDLAPACK_GIT_COMMIT=RL)
     for name in ("KMP_AFFINITY", "GOMP_CPU_AFFINITY", "MKL_DOMAIN_NUM_THREADS", "OMP_THREAD_LIMIT"):
         env.pop(name, None)
-    commands = [command(exe, *case, destination=folder.resolve()) for case in CASES]
     info = {
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "source_commit": RL, "randblas_commit": RB, "binary_sha256": sha(exe),
-        "matrix_sha256": MATRIX_SHA, "script_sha256": sha(Path(__file__)),
         "job_id": os.getenv("SLURM_JOB_ID"), "allowed_cpus": sorted(cpus),
         "cpu": output("lscpu").splitlines(), "numa_before_launch": output("numactl", "--show").splitlines(),
         "compiler_on_path": output("g++", "--version").splitlines()[0],
         "libraries": output("ldd", exe).splitlines(), "thread_settings": THREADS,
-        "commands": commands,
     }
     if not any("6430" in line for line in info["cpu"]):
         print("WARNING: verify the CPU against Table 1 before quoting these times.", file=sys.stderr)
+    return env, info
+
+
+def run(source, exe, matrix, folder):
+    source, exe, matrix = source.resolve(), exe.resolve(), matrix.absolute()
+    require(not folder.exists(), f"Choose a new output directory. {folder} already exists.")
+    require(exe.is_file() and os.access(exe, os.X_OK), f"Missing executable {exe}")
+    check_source(source)
+    require(matrix.name == MATRIX and sha(matrix) == MATRIX_SHA, "Check CurlCurl_3.mtx and its SHA-256")
+    env, info = xeon_environment(exe)
+    commands = [command(exe, *case, destination=folder.resolve()) for case in CASES]
+    info.update(matrix_sha256=MATRIX_SHA, script_sha256=sha(Path(__file__)), commands=commands)
     folder.mkdir(parents=True)
     manifest = folder / "manifest.json"
     manifest.write_text(json.dumps(info, indent=2) + "\n")

@@ -66,21 +66,29 @@ tg1 = uitabgroup(fig1);
 % plot_abrik_in_tab(tab, results_dir, '20260508_013025_ABRIK_speed_comparisons.csv');
 % (Second CurlCurl_4 run of the same sweep: 20260508_012821, kept in the ISAAC mirror.)
 
-% --- 2026-07-30/31 REBUILT CAMPAIGN (SPR campus-bigmem, fresh clone @2b9b388,
-%     threads=SLURM_CPUS_PER_TASK, --exclusive, num_runs=5, b_sz={4,8,16,32}).
-%     Fixes the thread-oversubscription and ai-tenn-reaper defects of the May runs;
-%     paper set above kept intact until these are reviewed. ---
-tab = uitab(tg1, 'Title', 'Mat 1 (10k) 07-30');
-plot_abrik_in_tab(tab, results_dir, '20260730_122832_ABRIK_speed_comparisons.csv');
-
-tab = uitab(tg1, 'Title', 'Mat 6 (10k) 07-30');
-plot_abrik_in_tab(tab, results_dir, '20260730_124019_ABRIK_speed_comparisons.csv');
-
-% tab = uitab(tg1, 'Title', 'CurlCurl 807k 07-31');   % dropped with CurlCurl_2 (see above)
-% plot_abrik_in_tab(tab, results_dir, '20260731_024710_ABRIK_speed_comparisons.csv');
-
-tab = uitab(tg1, 'Title', 'CurlCurl 2.4M 07-31');
-plot_abrik_in_tab(tab, results_dir, '20260731_035131_ABRIK_speed_comparisons.csv');
+% The July CSVs report nominal budgets. Never substitute one of them into
+% the new comparison, even if a measured run is missing.
+speed_dir = fullfile(results_dir, 'paper-speed');
+if isfolder(speed_dir)
+    cases = {'mat1', 'mat6', 'curlcurl2', 'curlcurl4'};
+    if isfolder(fullfile(speed_dir, 'clustered')), cases{end+1} = 'clustered'; end
+    for i = 1:numel(cases)
+        files = dir(fullfile(speed_dir, cases{i}, '*_ABRIK_speed_comparisons.csv'));
+        assert(numel(files) == 1, 'Expected one measured CSV for %s.', cases{i});
+        [T, meta] = parse_abrik_csv(fullfile(files.folder, files.name));
+        assert(meta.measured, 'Missing solver-v1 counts for %s.', cases{i});
+        tab = uitab(tg1, 'Title', ['Measured ' cases{i}]);
+        abrik_precision_vs_speedup_v2(T, meta, 'Parent', tab);
+    end
+else
+    warning('Using the July speed comparisons. The upper panels show nominal budgets.');
+    tab = uitab(tg1, 'Title', 'Mat 1 (10k) 07-30');
+    plot_abrik_in_tab(tab, results_dir, '20260730_122832_ABRIK_speed_comparisons.csv');
+    tab = uitab(tg1, 'Title', 'Mat 6 (10k) 07-30');
+    plot_abrik_in_tab(tab, results_dir, '20260730_124019_ABRIK_speed_comparisons.csv');
+    tab = uitab(tg1, 'Title', 'CurlCurl 2.4M 07-31');
+    plot_abrik_in_tab(tab, results_dir, '20260731_035131_ABRIK_speed_comparisons.csv');
+end
 
 % --- June 17 SPR reruns (b_sz = {1, 4, 16}, RSVD b=16, num_runs=10): superseded for the
 %     paper by the May 8 sweep above; kept for reference. ---

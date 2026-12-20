@@ -1,16 +1,46 @@
 # ABRIK experiments for the paper
 
-Max, could you rerun the adaptive experiment on the machine you used for the speed comparisons and track down the November accuracy files?
-I checked the July and August CSVs against the current draft. We already have the data for Figures 4–8 and Table 2, as well as the comparison on `CurlCurl_2` in §4.2.
+Max, could you rerun the speed comparisons and the adaptive experiment on the dual Xeon Gold 6430 node, and track down the November accuracy files?
+The July and August measurements give us times and residuals, but we need new runs to plot accuracy against the number of matrix-vector products.
+
+## Measure the work in Figures 4–6
+
+- [ ] Use the [build below](#build-the-benchmarks) with GCC 13.4 and oneMKL 2025.3. From the root of this repository set `data` to the directory containing the original `ABRIK_test_mat1.bin`, `ABRIK_test_mat6.bin`, `CurlCurl_2.mtx` and `CurlCurl_4.mtx`. The build sets `rl` and `bin`.
+- [ ] Give one process all 64 physical cores on an exclusive node. Both runners set the thread counts and use `numactl --interleave=all`. The speed comparisons use five runs, ten requested triplets, Householder QR and block sizes 4, 8, 16 and 32. Include CurlCurl_2 for §4.2.
+
+```bash
+python3 bench/matvecs.py build "$rl" "$bin"
+ABRIK_SPEED_BIN="$bin/ABRIK_speed_counted" python3 -B bench/test_matvecs.py
+speed=results/paper-speed
+python3 bench/matvecs.py run "$bin/ABRIK_speed_counted" "$data" "$speed" mat1 mat6 curlcurl2 curlcurl4
+```
+
+The build applies [this patch](bench/actual_matvecs.patch) to the speed benchmark at `b6be9f94`, builds a separate executable and reverses the patch. Use a clean checkout and finish the build before starting Table 3.
+You can give the runner one matrix per job. Each case needs a fresh output directory under `$speed`.
+
+- [ ] Rerun the clustered example for Table 2 with `ABRIK_test_wishart_10k.bin` in `$data`. This job goes to a nominal budget of 20,000. The four above go to 4,096.
+
+```bash
+python3 bench/matvecs.py run "$bin/ABRIK_speed_counted" "$data" "$speed" clustered
+```
+
+- [ ] In MATLAB, run `addpath('bench'), test_speed_plot` to check both axis conventions, then `run_all` once all four comparisons are in place. For a single CSV you can also use Python with Matplotlib 3.6 or later.
+
+```bash
+mkdir -p figures
+python3 bench/matvecs.py plot "$speed"/mat1/*_ABRIK_speed_comparisons.csv figures/mat1.png
+```
+
+In a file marked `solver-v1`, `total_matvecs` is the nominal budget and `actual_matvecs` counts products through the formation of both sets of singular vectors. We exclude residual evaluations.
+ABRIK includes the initial sketch product once per run at each block size. Spectra counts two products per Gram application and one per recovered vector. RSVD counts the columns it actually processes in every pass.
+Earlier files with an `actual_matvecs` column omit some of this work.
+
+- [ ] Check the first point where each method attains a median residual below 1e-10 over all ten triplets (`k_res`). Inspect any early stops or failures. The upper plots take the median residual separately for each measured count at a checkpoint. The lower plots use the median residual and minimum time at each nominal budget. As in July, the Spectra timer ends before vector recovery.
+- [ ] Update the abstract, §§3–5, Figures 4–6 and Table 2 from the same runs. The November version of BK differs from July's. Keep each count with its own residual and time. Figures 7–8 can keep the July runtime breakdowns with their nominal budgets.
 
 ## Rerun Table 3
 
-- [ ] Run the four cases on an exclusive node with two Xeon Gold 6430s, using the same GCC 13.4 and oneMKL 2025.3 setup as in Table 1.
-  Give one process all 64 physical cores across both sockets. The script sets the OpenMP and MKL thread counts and runs each case under `numactl --interleave=all`.
-
-Use the [build below](#build-the-benchmarks) or an equivalent build at `b6be9f94`.
-From the root of this repository, set `rl` to the RandLAPACK checkout, `bin` to the directory containing the executables and `data` to the directory containing [CurlCurl_3.mtx](https://sparse.tamu.edu/MM/Bodendiek/CurlCurl_3.tar.gz).
-The scripts use Python 3.8 or later and the standard library. You can inspect the arguments with `python3 bench/table3.py plan`.
+- [ ] Use the same node and thread settings as above. Put [CurlCurl_3.mtx](https://sparse.tamu.edu/MM/Bodendiek/CurlCurl_3.tar.gz) in `$data`. You can inspect the arguments with `python3 bench/table3.py plan`.
 
 ```bash
 out="results/$(date -u +%Y%m%d-%H%M%S)-xeon"
@@ -42,14 +72,14 @@ mkdir "$acc"
 
 ## Archive the measurements
 
-- [ ] Commit the four Xeon CSVs, logs, manifest, summary and table rows together on this branch. Add the build command, compiler flags and library versions. Check the logs, manifest and CSV headers for private paths before publishing. You can reproduce the table with `python3 bench/table3.py summarize "$out"`.
+- [ ] Commit the raw speed and adaptive CSVs, logs, manifests, summary and table rows on this branch. Keep the original July and August files. Add the build command, compiler flags and library versions. Check the logs, manifest and CSV headers for private paths before publishing. You can reproduce the table with `python3 bench/table3.py summarize "$out"`.
 - [ ] Include the accuracy files and any changes needed to reproduce the November plots. If you still have the original input hashes, dense generation scripts and seeds, CurlCurl_0 conversion command, Figure 3 PDF export or July and August job scripts, please include those too.
 - [ ] Once the numbers agree with the paper, tag the archive and cite that revision in §3.2.
 
 ## Build the benchmarks
 
 The [November benchmark](https://github.com/BallisticLA/RandLAPACK/tree/b6be9f949eec3a97c8976f704a04980fd88aa3a7/benchmark) uses the installed RandLAPACK headers.
-Use a fresh installation so the executable and checkout agree. Load GCC, oneMKL and CMake 3.24 or newer before running the [installer](https://github.com/BallisticLA/RandLAPACK/blob/b6be9f949eec3a97c8976f704a04980fd88aa3a7/docs/INSTALL_SCRIPT.md).
+Use Python 3.8 or later and a fresh installation so the executable and checkout agree. Load GCC, oneMKL and CMake 3.24 or newer before running the [installer](https://github.com/BallisticLA/RandLAPACK/blob/b6be9f949eec3a97c8976f704a04980fd88aa3a7/docs/INSTALL_SCRIPT.md).
 
 ```bash
 rl="$PWD/../RandLAPACK-abrik-paper"

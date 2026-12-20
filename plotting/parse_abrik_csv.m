@@ -1,30 +1,14 @@
 %{
-Parses the ABRIK benchmark CSV (budgeted checkpointing format).
-
-Supports two CSV column layouts (auto-detected from the header line):
-  Legacy (pre-2026-05-27):
-    method, b_sz, total_matvecs, err, elapsed_us
-  Multi-run (2026-05-27 onward, num_runs CLI arg):
-    run, method, b_sz, total_matvecs, err, elapsed_us
-
-Returns a table T with columns:
-  run           (int64; always present; 0 for legacy single-run files)
-  method        (string)
-  b_sz          (int64)
-  total_matvecs (int64)
-  err           (double)
-  elapsed_us    (int64)
-
-and a meta struct with fields:
-  input_matrix, input_size, target_rank, budget, num_runs, block_sizes, is_sparse
-
-Usage:
-  [T, meta] = parse_abrik_csv('path/to/file.csv')
+Read a speed comparison. Only files marked solver-v1 count products
+through the returned triplets for all three methods. Older actual_matvecs
+fields are partial counts. A missing count is represented by -1.
+Use meta.measured to choose the axis, even for nine-column files.
 %}
 function [T, meta] = parse_abrik_csv(filename)
 
     % ---- Parse '#'-prefixed metadata ----
     meta = struct();
+    meta.measured = false;
     meta.input_matrix = "";
     meta.input_size   = "";
     meta.target_rank  = 0;
@@ -42,7 +26,11 @@ function [T, meta] = parse_abrik_csv(filename)
     while ~feof(fid)
         line = fgetl(fid);
         if ~startsWith(strtrim(line), '#'), break; end
-        if contains(line, 'Input matrix:')
+        if strcmp(strtrim(line), '# Matvec accounting: solver-v1')
+            meta.measured = true;
+        elseif startsWith(strtrim(line), '# Matvec accounting:')
+            error('parse_abrik_csv:Accounting', 'Unknown counting convention in %s', filename);
+        elseif contains(line, 'Input matrix:')
             tok = regexp(line, 'Input matrix:\s*(.*)', 'tokens');
             meta.input_matrix = strtrim(tok{1}{1});
         elseif contains(line, 'Input size:')
@@ -98,10 +86,14 @@ function [T, meta] = parse_abrik_csv(filename)
         break;
     end
 
+    if meta.measured
+        expected = 'run,method,b_sz,total_matvecs,actual_matvecs,err,elapsed_us,k_res,status';
+        assert(strcmp(regexprep(trimmed, '\s+', ''), expected), 'Unexpected solver-v1 header.');
+    end
     if has_run_col && has_kres_col
         % run, method, b_sz, total_matvecs, actual_matvecs, err, elapsed_us, k_res, status
         % k_res = triplets the residual covers; status = why BK stopped (ABRIK) or done/failed.
-        C = textscan(fid2, '%d %s %d %d %d %f %d64 %d %s', 'Delimiter', ',', ...
+        C = textscan(fid2, '%d %s %d %d64 %d64 %f %d64 %d %s', 'Delimiter', ',', ...
                      'CollectOutput', false, 'CommentStyle', '#');
         run_col       = int64(C{1});
         methods       = string(C{2});
@@ -133,7 +125,7 @@ function [T, meta] = parse_abrik_csv(filename)
         matvecs_col   = int64(C{4});
         err_col       = C{5};
         elapsed_col   = int64(C{6});
-        actual_col    = matvecs_col;   % pre-2026-08 files: no separate measurement
+        actual_col    = -ones(size(matvecs_col), 'int64');
     else
         % method, b_sz, total_matvecs, err, elapsed_us (legacy)
         C = textscan(fid2, '%s %d %d %f %d64', 'Delimiter', ',', ...
@@ -144,12 +136,14 @@ function [T, meta] = parse_abrik_csv(filename)
         err_col       = C{4};
         elapsed_col   = int64(C{5});
         run_col       = zeros(numel(methods), 1, 'int64');
-        actual_col    = matvecs_col;   % legacy files: no separate measurement
+        actual_col    = -ones(size(matvecs_col), 'int64');
     end
 
-    % actual_matvecs is always present in the returned table, equal to total_matvecs for
-    % files written before the column existed, so downstream code can read it
-    % unconditionally. Spectra rows, and RSVD rows in 2026-09 files, differ from it.
+    methods = strtrim(methods);
+    if meta.measured
+        assert(all(ismember(["ABRIK","Spectra","RSVD"], methods)), 'Incomplete solver comparison.');
+        assert(all(actual_col(methods ~= "GESDD") > 0), 'Missing actual matvec count.');
+    end
     % k_res and status are likewise always present: -1 and "" for files that predate them.
     if ~exist('k_res_col', 'var')
         k_res_col  = -ones(numel(methods), 1, 'int64');
