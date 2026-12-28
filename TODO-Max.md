@@ -3,10 +3,30 @@
 Max, could you rerun the speed comparisons and the adaptive experiment on the dual Xeon Gold 6430 node, and track down the November accuracy files?
 The July and August measurements give us times and residuals, but we need new runs to plot accuracy against the number of matrix-vector products.
 
+## Before submitting jobs on ISAAC
+
+- [ ] From the repository root, set `data` to the directory containing the original inputs. Please save the three dense binaries below outside scratch and share a copy with Riley, even if you finish all the runs on ISAAC. The generators draw random orthogonal factors, and Matrix 6 also has a random spectrum. Keep the binaries out of Git and commit their checksums so we can verify the copies.
+
+```bash
+mkdir -p results
+(cd "$data" && sha256sum ABRIK_test_mat1.bin ABRIK_test_mat6.bin ABRIK_test_wishart_10k.bin) > results/dense-inputs.sha256
+```
+
+- [ ] Put `CurlCurl_2.mtx` and `CurlCurl_4.mtx` in `$data`. Use the [build below](#build-the-benchmarks) with GCC 13.4 and oneMKL 2025.3. The build sets `rl` and `bin`.
+- [ ] Allow extra Slurm wall time for setup, residual checks and variation between runs. The July and August CSVs give the following approximate totals for all five repetitions, counting only the last cumulative ABRIK time for each run and block size.
+
+| Speed comparison | Timed work |
+| --- | ---: |
+| Matrix 1 | 11 min |
+| Matrix 6 | 20 min |
+| CurlCurl_2 | 1 h 03 min |
+| CurlCurl_4 | 3 h 37 min |
+| Clustered spectrum | 6 h 24 min |
+
 ## Measure the work in Figures 4–6
 
-- [ ] Use the [build below](#build-the-benchmarks) with GCC 13.4 and oneMKL 2025.3. From the root of this repository set `data` to the directory containing the original `ABRIK_test_mat1.bin`, `ABRIK_test_mat6.bin`, `CurlCurl_2.mtx` and `CurlCurl_4.mtx`. The build sets `rl` and `bin`.
 - [ ] Give one process all 64 physical cores on an exclusive node. Both runners set the thread counts and use `numactl --interleave=all`. The speed comparisons use five runs, ten requested triplets, Householder QR and block sizes 4, 8, 16 and 32. Include CurlCurl_2 for §4.2.
+- [ ] Keep the hardware and memory measurements with each job. Both runners save `lscpu` and `numactl --show` in their manifests. Also capture `numactl --hardware` on the compute node and, if available, the DIMM sizes, channel placement and configured speed. Record peak resident memory for each case by running one matrix per job and prefixing the Python run command with `/usr/bin/time -v`. Save stderr in the job log. Slurm's `MaxRSS` for the compute step is another option.
 
 ```bash
 python3 bench/matvecs.py build "$rl" "$bin"
@@ -30,6 +50,14 @@ python3 bench/matvecs.py run "$bin/ABRIK_speed_counted" "$data" "$speed" cluster
 mkdir -p figures
 python3 bench/matvecs.py plot "$speed"/mat1/*_ABRIK_speed_comparisons.csv figures/mat1.png
 ```
+
+- [ ] Copy the measured plots from `figures/` to the paper's `figures/figs_new/` under the names used by `ex_article.tex`. Check the upper axes in the rebuilt PDF to make sure the July plots have been replaced. CurlCurl_2 supplies the comparison in §4.2 and the clustered run supplies Table 2.
+
+| Figure | MATLAB export | Filename in the paper |
+| --- | --- | --- |
+| 4 | `perf_Measured_mat1.png` | `perf_Mat_1__10k_dense_.png` |
+| 5 | `perf_Measured_mat6.png` | `perf_Mat_6__10k_dense_.png` |
+| 6 | `perf_Measured_curlcurl4.png` | `perf_CurlCurl_2_4M.png` |
 
 In a file marked `solver-v1`, `total_matvecs` is the nominal budget and `actual_matvecs` counts products through the formation of both sets of singular vectors. We exclude residual evaluations.
 ABRIK includes the initial sketch product once per run at each block size. Spectra counts two products per Gram application and one per recovered vector. RSVD counts the columns it actually processes in every pass.
@@ -73,7 +101,7 @@ mkdir "$acc"
 ## Archive the measurements
 
 - [ ] Commit the raw speed and adaptive CSVs, logs, manifests, summary and table rows on this branch. Keep the original July and August files. Add the build command, compiler flags and library versions. Check the logs, manifest and CSV headers for private paths before publishing. You can reproduce the table with `python3 bench/table3.py summarize "$out"`.
-- [ ] Include the accuracy files and any changes needed to reproduce the November plots. If you still have the original input hashes, dense generation scripts and seeds, CurlCurl_0 conversion command, Figure 3 PDF export or July and August job scripts, please include those too.
+- [ ] Include the accuracy files and any changes needed to reproduce the November plots. If you still have earlier input hashes, dense generation scripts and seeds, CurlCurl_0 conversion command, Figure 3 PDF export or July and August job scripts, please include those too.
 - [ ] Once the numbers agree with the paper, tag the archive and cite that revision in §3.2.
 
 ## Build the benchmarks
