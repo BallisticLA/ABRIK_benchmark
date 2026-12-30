@@ -1,5 +1,37 @@
 # ABRIK experiments for the paper
 
+## Max’s TODO — repeat the complete December 28–29 campaign on ISAAC
+
+Max, please rerun **every stage** of the [December Xeon campaign](results/20261228-xeon/) on ISAAC, including the last jobs that finished December 30 UTC. Use the [25-row job table](results/20261228-xeon/derived/jobs.csv) as your checklist and the [per-job logs](results/20261228-xeon/logs/) for exact commands. The earlier plan below is historical. In particular, run accuracy from scratch and put **all** outputs in a fresh `results/YYYYMMDD-isaac/` tree, including speed and accuracy. Preserve the December archive.
+
+### Before timing anything
+
+- [ ] Match the [machine and build record](results/20261228-xeon/MACHINE.md) where possible, including source revisions, GCC 13.4, oneMKL 2025.3 ILP64 with GNU threading, compiler flags and counted speed patch. Start with the [build commands below](#build-the-benchmarks). Record every difference.
+- [ ] **Make sure RandBLAS actually uses MKL sparse BLAS. Stop if either check below fails.** The [December installer log](results/20261228-xeon/setup/install.log) reported `Checking for MKL sparse BLAS ... FALSE` despite MKL linkage. Flag this backend change when comparing results.
+  1. Load oneMKL before a clean build. Check that `$MKLROOT/include/mkl_spblas.h` is readable, BLAS++ exports `BLAS_HAVE_MKL` and `RandBLAS_USE_MKL_SPARSE=ON` in the RandBLAS configuration. Save the [detection](https://github.com/BallisticLA/RandBLAS/blob/c8882c51c6c11e3e2c0c82a311d1de6cc08cb195/CMake/MKL_sparse.cmake) log showing `Checking for MKL sparse BLAS ... TRUE` and the header path. Verify that the installed `RandBLAS/config.h` used by the benchmark defines `RandBLAS_HAS_MKL`. If detection fails, check which BLAS++ package CMake found and its exported definitions, correct the package or header search paths and rebuild from clean caches. Save any necessary patch.
+  2. Run a short untimed sparse CurlCurl case with the production binary. Save a debugger backtrace or call trace showing a RandBLAS multiply reaching an MKL sparse multiply routine. Dense MKL linkage alone cannot establish this. Remove tracing for all measurements.
+- [ ] Verify the [original inputs](results/20261228-xeon/README.md#inputs-and-reproduction) with `python3 -B bench/xeon2026/check_inputs.py "$data"` and compare SHA-256 digests. Reuse the exact dense draws.
+- [ ] Reserve an exclusive dual-socket node with headroom above the observed 300.28 GiB peak. Run one job at a time, preferably on the same node. Match the [thread environment](bench/xeon2026/record/environment.sh), 64 physical cores spread 32 per socket and NUMA interleaving. Verify actual placement inside the Slurm step.
+
+### Run and reconcile the full grid
+
+Adapt the [recorded scripts](bench/xeon2026/record/) for ISAAC paths, Slurm and fresh phase markers. Preserve seeds, sketches, tolerances, budgets, repeats and measured product counts. Compare coverage against the [run index](results/20261228-xeon/README.md) and [grids](results/20261228-xeon/GRIDS.md).
+
+- [ ] Table 3 adaptive runs and both independent CurlCurl_3 fixed-budget sweeps (1e−5 and 1e−10).
+- [ ] Accuracy on Matrices 1 and 6 and dense CurlCurl_0. Export all four spectra, including the clustered matrix.
+- [ ] Counted speed on Matrices 1 and 6, CurlCurl_2, CurlCurl_4 and the clustered matrix. Keep all 1,593 scheduled rows, including failures. Run the [RSVD diagnostic](results/20261228-xeon/CLUSTERED.md) separately and retain the [dense timing diagnostic](results/20261228-xeon/review/dense-timing/) as a separate check.
+- [ ] All 54 December breakdown configurations, including the four longer CurlCurl_3 jobs in `recovered/`. Match the six sparse and nine dense repetitions per configuration.
+
+### Return a reproducible ISAAC archive
+
+- [ ] Match the December [setup](results/20261228-xeon/setup/) and [checks](results/20261228-xeon/checks/) for each node. Capture CPU, caches, SMT, NUMA, DIMM layout and speed, bandwidth trials, frequency policy, OS, kernel, memory settings, loaded modules and tool versions. Save build commands, caches, logs, tests, revisions, diffs and hashes of inputs, sources, installed headers, binaries and loaded libraries. Note anything ISAAC prevents you from measuring.
+- [ ] Save Slurm scripts, job IDs, allocation, limits and accounting. For each stage keep the manifest, exact command, relevant environment, UTC boundaries, exit status, stdout, stderr and GNU time -v report. Reproduce every job-table column. Sample worker affinity, page placement, library mappings, CPU use, throttling, swaps and OOM counters during the run.
+- [ ] Preserve raw files, failed attempts and retries separately. Publish a run index, machine record, job table, derived CSVs, numerical report, provenance map and SHA-256 inventory alongside the logs. Keep large binaries outside Git and redact credentials. Adapt the [verifier](bench/xeon2026/verify.py) to ISAAC paths and observations, retaining grid and integrity checks. Report actual failures even if they differ from December. Commit the archive and validation output and send Riley the revision.
+
+---
+
+## Earlier plan (superseded)
+
 Max, could you rerun the speed comparisons and the adaptive experiment on the dual Xeon Gold 6430 node, and track down the November accuracy files?
 The July and August measurements give us times and residuals, but we need new runs to plot accuracy against the number of matrix-vector products.
 
