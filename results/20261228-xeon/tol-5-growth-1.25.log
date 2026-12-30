@@ -1,0 +1,23 @@
+ABRIK adaptive benchmark: 1219574 x 1219574, target_rank 10, tol 1.000e-05
+
+=== run 0, block size 4 ===
+  sweep  b=4 iters=  16  triplets=   32  res=2.601e-01  t=1512008 us  [running]
+  ADAPT  b=4 iters= 304  triplets=  608  res=4.680e-06  t=56301858 us  [converged]
+
+=== run 1, block size 4 ===
+  sweep  b=4 iters=  16  triplets=   32  res=2.615e-01  t=1468790 us  [running]
+  ADAPT  b=4 iters= 304  triplets=  608  res=4.057e-06  t=55543707 us  [converged]
+
+=== run 2, block size 4 ===
+  sweep  b=4 iters=  16  triplets=   32  res=2.634e-01  t=1486930 us  [running]
+  ADAPT  b=4 iters= 380  triplets=  760  res=9.329e-09  t=74317718 us  [converged]
+
+=== run 3, block size 4 ===
+  sweep  b=4 iters=  16  triplets=   32  res=2.573e-01  t=1478929 us  [running]
+  ADAPT  b=4 iters= 380  triplets=  760  res=8.701e-09  t=74157476 us  [converged]
+
+=== run 4, block size 4 ===
+  sweep  b=4 iters=  16  triplets=   32  res=2.610e-01  t=1481982 us  [running]
+  ADAPT  b=4 iters= 304  triplets=  608  res=2.609e-06  t=55434321 us  [converged]
+
+Wrote $CAMPAIGN/record/results/table3/20261228_215246_ABRIK_adaptive_hard.csv

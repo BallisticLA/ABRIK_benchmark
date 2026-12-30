@@ -1,0 +1,161 @@
+Measurement gate 2026-12-28T21:52:38Z
+blas_ilp64=1
+OK
+CurlCurl_0.mtx: OK
+CurlCurl_2.mtx: OK
+CurlCurl_3.mtx: OK
+CurlCurl_4.mtx: OK
+ABRIK_test_cc0_dense.bin: OK
+ABRIK_test_mat1.bin: OK
+ABRIK_test_mat6.bin: OK
+ABRIK_test_wishart_10k.bin: OK
+ABRIK_speed_counted: OK
+ABRIK_adaptive_hard: OK
+ABRIK_accuracy_analysis: OK
+bench/check_accuracy.py: OK
+bench/matvecs.py: OK
+bench/table3.py: OK
+bench/test_matvecs.py: OK
+bench/test_paper.py: OK
+bench/actual_matvecs.patch: OK
+TODO-Max.md: OK
+benchmark/bench_ABRIK/ABRIK_accuracy_analysis.cc: OK
+benchmark/bench_ABRIK/ABRIK_adaptive_hard.cc: OK
+benchmark/bench_ABRIK/ABRIK_orth_pilot.cc: OK
+benchmark/bench_ABRIK/ABRIK_runtime_breakdown.cc: OK
+benchmark/bench_ABRIK/ABRIK_speed_comparisons.cc: OK
+benchmark/CMakeLists.txt: OK
+install.sh: OK
+installers/install.sh: OK
+Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+MKL max threads 64, OMP max threads 64, OMP places 64
+thread 0 CPU 64 package 0 core 0
+thread 1 CPU 65 package 0 core 1
+thread 2 CPU 66 package 0 core 2
+thread 3 CPU 67 package 0 core 3
+thread 4 CPU 68 package 0 core 4
+thread 5 CPU 69 package 0 core 5
+thread 6 CPU 70 package 0 core 6
+thread 7 CPU 71 package 0 core 8
+thread 8 CPU 72 package 0 core 9
+thread 9 CPU 73 package 0 core 10
+thread 10 CPU 74 package 0 core 11
+thread 11 CPU 75 package 0 core 12
+thread 12 CPU 76 package 0 core 13
+thread 13 CPU 77 package 0 core 14
+thread 14 CPU 78 package 0 core 15
+thread 15 CPU 79 package 0 core 16
+thread 16 CPU 80 package 0 core 18
+thread 17 CPU 81 package 0 core 19
+thread 18 CPU 82 package 0 core 20
+thread 19 CPU 83 package 0 core 22
+thread 20 CPU 84 package 0 core 23
+thread 21 CPU 85 package 0 core 24
+thread 22 CPU 86 package 0 core 25
+thread 23 CPU 87 package 0 core 26
+thread 24 CPU 88 package 0 core 27
+thread 25 CPU 89 package 0 core 28
+thread 26 CPU 90 package 0 core 29
+thread 27 CPU 91 package 0 core 31
+thread 28 CPU 92 package 0 core 32
+thread 29 CPU 93 package 0 core 33
+thread 30 CPU 94 package 0 core 34
+thread 31 CPU 31 package 0 core 35
+thread 32 CPU 32 package 1 core 0
+thread 33 CPU 97 package 1 core 1
+thread 34 CPU 98 package 1 core 2
+thread 35 CPU 35 package 1 core 3
+thread 36 CPU 100 package 1 core 4
+thread 37 CPU 37 package 1 core 6
+thread 38 CPU 102 package 1 core 7
+thread 39 CPU 103 package 1 core 8
+thread 40 CPU 104 package 1 core 9
+thread 41 CPU 41 package 1 core 10
+thread 42 CPU 42 package 1 core 11
+thread 43 CPU 107 package 1 core 12
+thread 44 CPU 108 package 1 core 13
+thread 45 CPU 45 package 1 core 15
+thread 46 CPU 110 package 1 core 16
+thread 47 CPU 47 package 1 core 17
+thread 48 CPU 48 package 1 core 18
+thread 49 CPU 49 package 1 core 19
+thread 50 CPU 50 package 1 core 20
+thread 51 CPU 51 package 1 core 21
+thread 52 CPU 52 package 1 core 22
+thread 53 CPU 53 package 1 core 24
+thread 54 CPU 118 package 1 core 25
+thread 55 CPU 119 package 1 core 26
+thread 56 CPU 120 package 1 core 27
+thread 57 CPU 121 package 1 core 29
+thread 58 CPU 122 package 1 core 30
+thread 59 CPU 123 package 1 core 31
+thread 60 CPU 124 package 1 core 32
+thread 61 CPU 125 package 1 core 33
+thread 62 CPU 126 package 1 core 34
+thread 63 CPU 127 package 1 core 35
+Distinct physical cores: 64, per socket: 32, 32
+2026-12-28T21:52:43.405893+00:00 Preflight passed
+2026-12-28T21:52:43.407064+00:00 Starting table3
+2026-12-28T22:24:28.429361+00:00 Completed table3 exit 0 seconds 1905.0
+    $10^{-5}$ & $2$ & $5$ & $512$ & $6$ & $2172$ & $8.5\times10^{-15}$ & $101.4$--$101.8$ \\
+    $10^{-5}$ & $1.25$ & $3$ & $304$ & $14$ & $1500$ & $4.1\times10^{-6}$ & $55.4$--$56.3$ \\
+    $10^{-5}$ & $1.25$ & $2$ & $380$ & $15$ & $1824$ & $9.0\times10^{-9}$ & $74.2$--$74.3$ \\
+    \hline
+    $10^{-10}$ & $2$ & $5$ & $512$ & $6$ & $2172$ & $8.5\times10^{-15}$ & $101.5$--$102.1$ \\
+    $10^{-10}$ & $1.25$ & $5$ & $475$ & $16$ & $2224$ & $3.4\times10^{-14}$ & $100.8$--$101.2$ \\
+ 1e-5  August sweep stops for seeds 0-4: [304, 304, 320, 320, 304]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 304: seeds [0, 1, 4]
+  growth 1.25, iteration 380: seeds [2, 3]
+  Percent time saved with 1.25 by seed: 44.67, 45.46, 26.87, 27.01, 45.31
+1e-10  August sweep stops for seeds 0-4: [416, 416, 432, 432, 416]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 475: seeds [0, 1, 2, 3, 4]
+  Percent time saved with 1.25 by seed: 0.91, 0.68, 0.86, 0.73, 0.59
+
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-28T22:24:28.586373+00:00 Starting accuracy-mat1
+2026-12-28T22:27:52.073434+00:00 Completed accuracy-mat1 exit 0 seconds 203.5
+Check mat1.csv against input ABRIK_test_mat1.bin
+
+$CAMPAIGN/record/results/paper-accuracy/mat1.csv  max rq_gap = 2.40079595e-15
+rq_diff range -2.07985634e-28 to 0.754036841, 52 outside [0, 2]
+2026-12-28T22:27:53.299043+00:00 Starting accuracy-mat6
+2026-12-28T22:32:06.229041+00:00 Completed accuracy-mat6 exit 0 seconds 252.9
+Check mat6.csv against input ABRIK_test_mat6.bin
+
+$CAMPAIGN/record/results/paper-accuracy/mat6.csv  max rq_gap = 1.981525e-15
+rq_diff range 1.35111696e-21 to 0.842992854, 0 outside [0, 2]
+2026-12-28T22:32:07.445384+00:00 Starting accuracy-curlcurl0
+2026-12-28T22:36:10.266756+00:00 Completed accuracy-curlcurl0 exit 0 seconds 242.8
+Check curlcurl0.csv against input ABRIK_test_cc0_dense.bin
+
+$CAMPAIGN/record/results/paper-accuracy/curlcurl0.csv  max rq_gap = 2.6715011e-15
+rq_diff range -5.3486668e-26 to 0.769708276, 68 outside [0, 2]
+2026-12-28T22:36:11.918485+00:00 Accuracy verified
+2026-12-28T22:36:11.920766+00:00 Starting speed-mat1
+2026-12-28T23:16:07.932649+00:00 Completed speed-mat1 exit 0 seconds 2396.0
+2026-12-28T23:16:07.950185+00:00 mat1 301 speed rows verified
+2026-12-28T23:16:07.951062+00:00 Starting speed-mat6
+2026-12-28T23:49:56.841964+00:00 Completed speed-mat6 exit 0 seconds 2028.9
+2026-12-28T23:49:56.859166+00:00 mat6 301 speed rows verified
+2026-12-28T23:49:56.860033+00:00 Starting speed-curlcurl2
+2026-12-29T01:20:47.832850+00:00 Completed speed-curlcurl2 exit 0 seconds 5451.0
+2026-12-29T01:20:47.850217+00:00 curlcurl2 300 speed rows verified
+2026-12-29T01:20:47.850980+00:00 Starting speed-curlcurl4
+2026-12-29T06:13:59.603964+00:00 Completed speed-curlcurl4 exit 0 seconds 17591.8
+2026-12-29T06:13:59.622146+00:00 curlcurl4 300 speed rows verified
+2026-12-29T06:13:59.622912+00:00 Starting speed-clustered
+2026-12-29T14:28:05.420824+00:00 Completed speed-clustered exit 1 seconds 29645.8
+2026-12-29T14:28:05.420954+00:00 FAILED clustered
+Traceback (most recent call last):
+  File "$CAMPAIGN/record/scripts/campaign.py", line 160, in main
+    speed(name)
+  File "$CAMPAIGN/record/scripts/campaign.py", line 139, in speed
+    execute("speed-" + case, ["python3", "-B", "bench/matvecs.py", "run",
+  File "$CAMPAIGN/record/scripts/campaign.py", line 68, in execute
+    p.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['/usr/bin/time', '-v', '-o', PosixPath('$CAMPAIGN/record/logs/speed-clustered.time'), 'python3', '-B', 'bench/matvecs.py', 'run', '$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_speed_counted', '$CAMPAIGN/data', '$CAMPAIGN/record/results/paper-speed', 'clustered']' returned non-zero exit status 1.
+2026-12-29T14:28:05.427506+00:00 Finished campaign. Failed stages: ['clustered']

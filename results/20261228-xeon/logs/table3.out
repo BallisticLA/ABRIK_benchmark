@@ -1,0 +1,19 @@
+numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_adaptive_hard double $CAMPAIGN/record/results/table3 CurlCurl_3.mtx 10 -5 16 512 400 5 1 4 1 1.25
+numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_adaptive_hard double $CAMPAIGN/record/results/table3 CurlCurl_3.mtx 10 -5 16 512 512 5 1 4 1 2
+numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_adaptive_hard double $CAMPAIGN/record/results/table3 CurlCurl_3.mtx 10 -10 16 512 512 5 1 4 1 2
+numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_adaptive_hard double $CAMPAIGN/record/results/table3 CurlCurl_3.mtx 10 -10 16 512 400 5 1 4 1 1.25
+    $10^{-5}$ & $2$ & $5$ & $512$ & $6$ & $2172$ & $8.5\times10^{-15}$ & $101.4$--$101.8$ \\
+    $10^{-5}$ & $1.25$ & $3$ & $304$ & $14$ & $1500$ & $4.1\times10^{-6}$ & $55.4$--$56.3$ \\
+    $10^{-5}$ & $1.25$ & $2$ & $380$ & $15$ & $1824$ & $9.0\times10^{-9}$ & $74.2$--$74.3$ \\
+    \hline
+    $10^{-10}$ & $2$ & $5$ & $512$ & $6$ & $2172$ & $8.5\times10^{-15}$ & $101.5$--$102.1$ \\
+    $10^{-10}$ & $1.25$ & $5$ & $475$ & $16$ & $2224$ & $3.4\times10^{-14}$ & $100.8$--$101.2$ \\
+1e-5  August sweep stops for seeds 0-4: [304, 304, 320, 320, 304]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 304: seeds [0, 1, 4]
+  growth 1.25, iteration 380: seeds [2, 3]
+  Percent time saved with 1.25 by seed: 44.67, 45.46, 26.87, 27.01, 45.31
+1e-10  August sweep stops for seeds 0-4: [416, 416, 432, 432, 416]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 475: seeds [0, 1, 2, 3, 4]
+  Percent time saved with 1.25 by seed: 0.91, 0.68, 0.86, 0.73, 0.59

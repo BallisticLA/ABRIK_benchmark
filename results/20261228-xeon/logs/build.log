@@ -1,0 +1,171 @@
+triad 1: 181.71 GB/s (logical bytes)
+triad 2: 202.20 GB/s (logical bytes)
+triad 3: 259.20 GB/s (logical bytes)
+triad 4: 277.86 GB/s (logical bytes)
+triad 5: 279.69 GB/s (logical bytes)
+triad 6: 280.96 GB/s (logical bytes)
+triad 7: 278.36 GB/s (logical bytes)
+triad 8: 277.56 GB/s (logical bytes)
+triad 9: 280.95 GB/s (logical bytes)
+triad 10: 280.70 GB/s (logical bytes)
+sample 9.5708
+Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+MKL max threads 64, OMP max threads 64, OMP places 64
+thread 0 CPU 64 package 0 core 0
+thread 1 CPU 65 package 0 core 1
+thread 2 CPU 66 package 0 core 2
+thread 3 CPU 67 package 0 core 3
+thread 4 CPU 68 package 0 core 4
+thread 5 CPU 69 package 0 core 5
+thread 6 CPU 70 package 0 core 6
+thread 7 CPU 71 package 0 core 8
+thread 8 CPU 8 package 0 core 9
+thread 9 CPU 73 package 0 core 10
+thread 10 CPU 74 package 0 core 11
+thread 11 CPU 75 package 0 core 12
+thread 12 CPU 76 package 0 core 13
+thread 13 CPU 77 package 0 core 14
+thread 14 CPU 14 package 0 core 15
+thread 15 CPU 15 package 0 core 16
+thread 16 CPU 80 package 0 core 18
+thread 17 CPU 81 package 0 core 19
+thread 18 CPU 82 package 0 core 20
+thread 19 CPU 83 package 0 core 22
+thread 20 CPU 84 package 0 core 23
+thread 21 CPU 85 package 0 core 24
+thread 22 CPU 86 package 0 core 25
+thread 23 CPU 87 package 0 core 26
+thread 24 CPU 88 package 0 core 27
+thread 25 CPU 89 package 0 core 28
+thread 26 CPU 90 package 0 core 29
+thread 27 CPU 91 package 0 core 31
+thread 28 CPU 92 package 0 core 32
+thread 29 CPU 93 package 0 core 33
+thread 30 CPU 94 package 0 core 34
+thread 31 CPU 95 package 0 core 35
+thread 32 CPU 96 package 1 core 0
+thread 33 CPU 97 package 1 core 1
+thread 34 CPU 98 package 1 core 2
+thread 35 CPU 99 package 1 core 3
+thread 36 CPU 100 package 1 core 4
+thread 37 CPU 101 package 1 core 6
+thread 38 CPU 102 package 1 core 7
+thread 39 CPU 103 package 1 core 8
+thread 40 CPU 104 package 1 core 9
+thread 41 CPU 105 package 1 core 10
+thread 42 CPU 106 package 1 core 11
+thread 43 CPU 107 package 1 core 12
+thread 44 CPU 44 package 1 core 13
+thread 45 CPU 109 package 1 core 15
+thread 46 CPU 46 package 1 core 16
+thread 47 CPU 47 package 1 core 17
+thread 48 CPU 48 package 1 core 18
+thread 49 CPU 113 package 1 core 19
+thread 50 CPU 114 package 1 core 20
+thread 51 CPU 115 package 1 core 21
+thread 52 CPU 116 package 1 core 22
+thread 53 CPU 53 package 1 core 24
+thread 54 CPU 118 package 1 core 25
+thread 55 CPU 119 package 1 core 26
+thread 56 CPU 120 package 1 core 27
+thread 57 CPU 121 package 1 core 29
+thread 58 CPU 122 package 1 core 30
+thread 59 CPU 123 package 1 core 31
+thread 60 CPU 124 package 1 core 32
+thread 61 CPU 125 package 1 core 33
+thread 62 CPU 126 package 1 core 34
+thread 63 CPU 127 package 1 core 35
+Distinct physical cores: 64, per socket: 32, 32
+Mon Dec 28 21:49:01 UTC 2026
+Note: gcc 13.3.0 is the reference version; found 13.4.0.
+
+Dependency discovery:
+
+[1/11] Fetching BLAS++ (2628ac538fee95417429c846f09f1017c764a2a8) ... done (1s)
+[2/11] Configuring BLAS++ ... done (requested int64)
+[3/11] Building and installing BLAS++ ... done (9s)
+[4/11] Fetching and configuring LAPACK++ (047cb8c999866f3b8558de7d5ea2165e108835b5) ... done (4s)
+[5/11] Building and installing LAPACK++ ... done (41s)
+[6/11] Fetching Random123 (v1.14.0) ... done (1s)
+[7/11] Configuring RandLAPACK ... done (1s)
+[8/11] Building and installing RandLAPACK ... done (0s)
+[9/11] Verifying the install links and runs ... done (3s)
+[10/11] Configuring benchmarks ... done (6s)
+[11/11] Building benchmarks ... done (74s)
+
+RandLAPACK installed successfully.
+
+  Backend            mkl, ILP64 (64-bit BLAS integers)
+  GPU support        disabled
+  OpenMP             enabled
+  Project layout     $CAMPAIGN/RandNLA-abrik-paper
+  Installed library  $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install
+  Benchmarks         $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build
+  Full build log     $CAMPAIGN/RandNLA-abrik-paper/install.log
+
+  Run the test suite:
+    ctest --test-dir $CAMPAIGN/RandNLA-abrik-paper/build/RandLAPACK-build
+
+  Consume from CMake with:
+    -DRandLAPACK_DIR=$CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandLAPACK
+
+  The benchmark scripts expect two environment variables. This script
+  does not edit your shell config; add them yourself if needed:
+    export RANDNLA_PROJECT_DIR="$CAMPAIGN/RandNLA-abrik-paper"
+    export RANDNLA_PROJECT_GPU_AVAIL="none"
+  (or re-run with --modify-rc)
+
+[ 50%] Built target ryu
+[ 75%] Built target dragonbox_to_chars
+[ 87%] Building CXX object CMakeFiles/ABRIK_speed_comparisons.dir/bench_ABRIK/ABRIK_speed_comparisons.cc.o
+[100%] Linking CXX executable ABRIK_speed_comparisons
+[100%] Built target ABRIK_speed_comparisons
+$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_speed_counted
+benchmark/bench_ABRIK/ABRIK_accuracy_analysis.cc: OK
+benchmark/bench_ABRIK/ABRIK_adaptive_hard.cc: OK
+benchmark/bench_ABRIK/ABRIK_orth_pilot.cc: OK
+benchmark/bench_ABRIK/ABRIK_runtime_breakdown.cc: OK
+benchmark/bench_ABRIK/ABRIK_speed_comparisons.cc: OK
+benchmark/CMakeLists.txt: OK
+install.sh: OK
+installers/install.sh: OK
+bench/check_accuracy.py: OK
+bench/matvecs.py: OK
+bench/table3.py: OK
+bench/test_matvecs.py: OK
+bench/test_paper.py: OK
+bench/actual_matvecs.patch: OK
+TODO-Max.md: OK
+test_full_width (__main__.Driver.test_full_width) ... ok
+test_launcher (__main__.Driver.test_launcher) ... Running tiny in /tmp/tmppos3b3pi/results/tiny
+ok
+test_rank_loss (__main__.Driver.test_rank_loss) ... ok
+test_inputs (__main__.PlotData.test_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.525s
+
+OK
+test_invalid_runs (__main__.PaperTests.test_invalid_runs) ... ok
+test_reference (__main__.PaperTests.test_reference) ... ok
+test_runner_replay (__main__.PaperTests.test_runner_replay)
+Replay the four Spark files in a temporary directory, without a cluster. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.041s
+
+OK
+export OMP_NUM_THREADS=64 MKL_NUM_THREADS=64 OMP_PLACES=cores OMP_PROC_BIND=spread OMP_DYNAMIC=FALSE MKL_DYNAMIC=FALSE OMP_MAX_ACTIVE_LEVELS=1
+export RANDLAPACK_GIT_COMMIT=b6be9f949eec3a97c8976f704a04980fd88aa3a7
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -5 16 512 400 5 1 4 1 1.25
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -5 16 512 512 5 1 4 1 2
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -10 16 512 512 5 1 4 1 2
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -10 16 512 400 5 1 4 1 1.25
+ff7261550d1c297d9d06d6175736bdd06c3dd842fbe82ba5aff61bc093c72d72  ABRIK_speed_counted
+e5d20ded2e20e2b92f6b09bc712f53eb8a6ded8cf1abe1fecc9c887c4fcda7c1  ABRIK_adaptive_hard
+2f6db023acd283ff2e5fadc789b54e95f6b49eb406f0cd6479db9f9e7e3557a1  ABRIK_accuracy_analysis
+RandLAPACK b6be9f949eec3a97c8976f704a04980fd88aa3a7
+blaspp 2628ac538fee95417429c846f09f1017c764a2a8
+lapackpp 047cb8c999866f3b8558de7d5ea2165e108835b5
+ecc90f647e0155121039a0262e6b1919089fb928b83fb67058bd352034ea3917  RandLAPACK/drivers/rl_abrik.hh
+Mon Dec 28 21:52:29 UTC 2026

@@ -1,0 +1,25 @@
+Mon Dec 28 22:24:43 UTC 2026
+Last stages
+2026-12-28T21:52:43.407064+00:00 Starting table3
+2026-12-28T22:24:28.429361+00:00 Completed table3 exit 0 seconds 1905.0
+2026-12-28T22:24:28.586373+00:00 Starting accuracy-mat1
+    PID     ELAPSED     TIME %CPU   RSS NLWP COMMAND
+ 139122       00:15 00:07:34 2996 1586992 28 ABRIK_accuracy_
+Worker CPU sets
+awk: cmd. line:1: fatal: cannot open file `/proc/139122/task/227044/status' for reading: No such file or directory
+0,64 22,86 43,107
+Memory policies and resident pages on each socket
+interleave:0-1 224
+nodes 196982 199951
+Loaded numerical libraries
+$CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/libblaspp.so.2.0.0
+$CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/liblapackpp.so.2.0.0
+$CAMPAIGN/gcc-13.4.0/lib64/libgomp.so.1.0.0
+$CAMPAIGN/venv/lib/libmkl_avx512.so.2
+$CAMPAIGN/venv/lib/libmkl_core.so.2
+$CAMPAIGN/venv/lib/libmkl_gf_ilp64.so.2
+$CAMPAIGN/venv/lib/libmkl_gnu_thread.so.2
+$CAMPAIGN/venv/lib/libmkl_vml_avx512.so.2
+               total        used        free      shared  buff/cache   available
+Mem:           503Gi        19Gi       469Gi       6.2Mi        17Gi       483Gi
+Swap:          8.0Gi          0B       8.0Gi

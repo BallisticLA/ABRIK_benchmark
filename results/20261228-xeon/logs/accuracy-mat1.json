@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-28T22:24:28.585991+00:00",
+  "command": [
+    "numactl",
+    "--interleave=all",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_accuracy_analysis",
+    "double",
+    "$CAMPAIGN/record/results/20261228-222428-accuracy",
+    "ABRIK_test_mat1.bin",
+    "10000",
+    "10000",
+    "16",
+    "32",
+    "5"
+  ],
+  "cwd": "$CAMPAIGN/data",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-28T22:27:52.072118+00:00",
+  "seconds": 203.4857559699999,
+  "returncode": 0,
+  "time_sha256": "0d8aad12d444f7163464ff7a347a801926c01defde1bdff0927bab839711abe4"
+}

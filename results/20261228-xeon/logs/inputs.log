@@ -1,0 +1,18 @@
+Mon Dec 28 21:44:20 UTC 2026
+CurlCurl_0.mtx: OK
+CurlCurl_2.mtx: OK
+CurlCurl_3.mtx: OK
+CurlCurl_4.mtx: OK
+ABRIK_test_cc0_dense.bin: OK
+ABRIK_test_mat1.bin: OK
+ABRIK_test_mat6.bin: OK
+ABRIK_test_wishart_10k.bin: OK
+ABRIK_test_cc0_dense.bin 11083 11083 982663128 bytes
+ABRIK_test_mat1.bin 10000 10000 800000016 bytes
+ABRIK_test_mat6.bin 10000 10000 800000016 bytes
+ABRIK_test_wishart_10k.bin 10000 10000 800000016 bytes
+CurlCurl_0.mtx 11083 11083 62213 %%MatrixMarket matrix coordinate real symmetric
+CurlCurl_2.mtx 806529 806529 4864159 %%MatrixMarket matrix coordinate real symmetric
+CurlCurl_3.mtx 1219574 1219574 7382096 %%MatrixMarket matrix coordinate real symmetric
+CurlCurl_4.mtx 2380515 2380515 14448191 %%MatrixMarket matrix coordinate real symmetric
+Mon Dec 28 21:44:56 UTC 2026

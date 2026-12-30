@@ -1,0 +1,9 @@
+1e-5  August sweep stops for seeds 0-4: [304, 304, 320, 320, 304]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 304: seeds [0, 1, 4]
+  growth 1.25, iteration 380: seeds [2, 3]
+  Percent time saved with 1.25 by seed: 44.67, 45.46, 26.87, 27.01, 45.31
+1e-10  August sweep stops for seeds 0-4: [416, 416, 432, 432, 416]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 475: seeds [0, 1, 2, 3, 4]
+  Percent time saved with 1.25 by seed: 0.91, 0.68, 0.86, 0.73, 0.59

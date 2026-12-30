@@ -1,0 +1,49 @@
+{
+  "case": "clustered",
+  "disposition": "Completed grid with solver failures. Original strict checker rejected it.",
+  "runner_exit": 1,
+  "runner_finished_utc": "2026-12-29T14:28:05.419827+00:00",
+  "rows": 391,
+  "statuses": {
+    "budget": 233,
+    "saturated": 10,
+    "norm_converged": 7,
+    "done": 138,
+    "failed": 3
+  },
+  "failures": [
+    {
+      "run": 0,
+      "nominal": 20000,
+      "actual": 39984,
+      "elapsed_us": 18040323,
+      "k_res": 0,
+      "residual": "inf",
+      "status": "failed"
+    },
+    {
+      "run": 2,
+      "nominal": 20000,
+      "actual": 39984,
+      "elapsed_us": 18363147,
+      "k_res": 0,
+      "residual": "inf",
+      "status": "failed"
+    },
+    {
+      "run": 3,
+      "nominal": 20000,
+      "actual": 39984,
+      "elapsed_us": 18153028,
+      "k_res": 0,
+      "residual": "inf",
+      "status": "failed"
+    }
+  ],
+  "csv": "20261229_061402_ABRIK_speed_comparisons.csv",
+  "csv_sha256": "d19164072cab4258bc91659c923d88ebd5cc97733dfb7d16ee4b8d1b57dfc86a",
+  "initial_manifest_sha256": "69d77132cb8ef5e1b2a290a5df7ea69ad46e70b82c1274d8a0b31c8aa5a560ab",
+  "native_log_sha256": "669a9a3403fb53da7cc0d1712dabb6e2c010abbb70c6a21c335de527714812f5",
+  "stderr_sha256": "130137324a843b6daa5e8bcec546bccd1a13d32fb11654a4229250fefce9778a",
+  "review_script_sha256": "aa3bc98febb073fdbc9c2dac7a92482576eaab17cc2ed9f02549a97e8e934d99"
+}

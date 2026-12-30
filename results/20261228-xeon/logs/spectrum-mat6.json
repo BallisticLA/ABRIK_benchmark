@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-29T14:39:55.358338+00:00",
+  "command": [
+    "numactl",
+    "--interleave=all",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/export_spectrum",
+    "ABRIK_test_mat6.bin",
+    "10000",
+    "$CAMPAIGN/record/results/additional/spectrum-mat6/values.csv"
+  ],
+  "cwd": "$CAMPAIGN/data",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-29T14:40:05.008771+00:00",
+  "seconds": 9.6503504420034,
+  "returncode": 0,
+  "time_sha256": "bb12f91b900ff6d5707a4086f125cd967fa7bddc3c5399e0c6946acb7b9b7f77"
+}

@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-29T16:29:36.486208+00:00",
+  "command": [
+    "numactl",
+    "--interleave=all",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_runtime_breakdown",
+    "double",
+    "$CAMPAIGN/record/results/additional/breakdown-cc3-b32",
+    "CurlCurl_3.mtx",
+    "6",
+    "1",
+    "7",
+    "32",
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "64",
+    "128",
+    "1",
+    "0"
+  ],
+  "cwd": "$CAMPAIGN/data",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-29T17:24:58.970075+00:00",
+  "seconds": 3322.483773819011,
+  "returncode": 0,
+  "time_sha256": "0bcc508a86d9803aff5aed97d200ae5070e92f3659e5ff9667f524b4ca64e57b"
+}

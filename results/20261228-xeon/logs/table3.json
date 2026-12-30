@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-28T21:52:43.406615+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "bench/table3.py",
+    "run",
+    "$CAMPAIGN/RandLAPACK-abrik-paper",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_adaptive_hard",
+    "$CAMPAIGN/data/CurlCurl_3.mtx",
+    "$CAMPAIGN/record/results/table3"
+  ],
+  "cwd": "$CAMPAIGN/ABRIK_benchmark",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-28T22:24:28.428357+00:00",
+  "seconds": 1905.0212789460002,
+  "returncode": 0,
+  "time_sha256": "7fe3b23dbd760b8eaf649bb2e6eaf1cb1cf9e6917a162eae06e0a5a92ac170a5"
+}

@@ -1,0 +1,60 @@
+Mon Dec 28 21:43:48 UTC 2026
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+
+100 52.4M  100 52.4M    0     0   105M      0 --:--:-- --:--:-- --:--:--  105M
+cmake-3.31.8-linux-x86_64.tar.gz: OK
+cmake version 3.31.8
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0 84.4M    0  383k    0     0   448k      0  0:03:12 --:--:--  0:03:12  448k
+  1 84.4M    1  911k    0     0   499k      0  0:02:53  0:00:01  0:02:52  499k
+  1 84.4M    1 1535k    0     0   537k      0  0:02:40  0:00:02  0:02:38  537k
+  2 84.4M    2 2079k    0     0   543k      0  0:02:39  0:00:03  0:02:36  543k
+  3 84.4M    3 2703k    0     0   556k      0  0:02:35  0:00:04  0:02:31  556k
+  3 84.4M    3 3211k    0     0   550k      0  0:02:36  0:00:05  0:02:31  568k
+  4 84.4M    4 3815k    0     0   555k      0  0:02:35  0:00:06  0:02:29  576k
+  5 84.4M    5 4379k    0     0   559k      0  0:02:34  0:00:07  0:02:27  571k
+  5 84.4M    5 4975k    0     0   561k      0  0:02:34  0:00:08  0:02:26  574k
+  6 84.4M    6 5503k    0     0   559k      0  0:02:34  0:00:09  0:02:25  562k
+  7 84.4M    7 6111k    0     0   562k      0  0:02:33  0:00:10  0:02:23  575k
+  9 84.4M    9 8239k    0     0   695k      0  0:02:04  0:00:11  0:01:53  889k
+ 38 84.4M   38 32.8M    0     0  2610k      0  0:00:33  0:00:12  0:00:21 5804k
+ 71 84.4M   71 60.2M    0     0  4463k      0  0:00:19  0:00:13  0:00:06 11.1M
+100 84.4M  100 84.4M    0     0  5891k      0  0:00:14  0:00:14 --:--:-- 16.3M
+gcc-13.4.0.tar.xz: OK
+Mon Dec 28 21:44:17 UTC 2026
+libtool: link: $CAMPAIGN/sources/build-gcc/./gcc/xgcc -B$CAMPAIGN/sources/build-gcc/./gcc/ -B$CAMPAIGN/gcc-13.4.0/x86_64-pc-linux-gnu/bin/ -B$CAMPAIGN/gcc-13.4.0/x86_64-pc-linux-gnu/lib/ -isystem $CAMPAIGN/gcc-13.4.0/x86_64-pc-linux-gnu/include -isystem $CAMPAIGN/gcc-13.4.0/x86_64-pc-linux-gnu/sys-include    -shared  -fPIC -DPIC  .libs/aatree.o .libs/alloc.o .libs/alloc_c.o .libs/alloc_cpp.o .libs/barrier.o .libs/beginend.o .libs/clone.o .libs/eh_cpp.o .libs/local.o .libs/query.o .libs/retry.o .libs/rwlock.o .libs/useraction.o .libs/util.o .libs/sjlj.o .libs/tls.o .libs/method-serial.o .libs/method-gl.o .libs/method-ml.o .libs/x86_sse.o .libs/x86_avx.o .libs/futex.o    -mrtm -pthread -mshstk -Wl,-O1 -Wl,--version-script -Wl,../../../gcc-13.4.0/libitm/libitm.map   -Wl,-soname -Wl,libitm.so.1 -o .libs/libitm.so.1.0.0
+libtool: link: (cd ".libs" && rm -f "libitm.so.1" && ln -s "libitm.so.1.0.0" "libitm.so.1")
+libtool: link: (cd ".libs" && rm -f "libitm.so" && ln -s "libitm.so.1.0.0" "libitm.so")
+libtool: link: ar rc .libs/libitm.a  aatree.o alloc.o alloc_c.o alloc_cpp.o barrier.o beginend.o clone.o eh_cpp.o local.o query.o retry.o rwlock.o useraction.o util.o sjlj.o tls.o method-serial.o method-gl.o method-ml.o x86_sse.o x86_avx.o futex.o
+libtool: link: ranlib .libs/libitm.a
+libtool: link: ( cd ".libs" && rm -f "libitm.la" && ln -s "../libitm.la" "libitm.la" )
+make[4]: Leaving directory '$CAMPAIGN/sources/build-gcc/x86_64-pc-linux-gnu/libitm'
+make[3]: Leaving directory '$CAMPAIGN/sources/build-gcc/x86_64-pc-linux-gnu/libitm'
+make[2]: Leaving directory '$CAMPAIGN/sources/build-gcc/x86_64-pc-linux-gnu/libitm'
+make[1]: Leaving directory '$CAMPAIGN/sources/build-gcc'
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/vmsdbg.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/vmsdbg.h
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/vr-values.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/vr-values.h
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/vtable-verify.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/vtable-verify.h
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/wide-int-bitmask.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/wide-int-bitmask.h
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/wide-int-print.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/wide-int-print.h
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/wide-int.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/wide-int.h
+/usr/bin/install -c -m 644 ../../gcc-13.4.0/gcc/xcoff.h $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/xcoff.h
+/usr/bin/install -c -m 644 b-header-vars $CAMPAIGN/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0/plugin/include/b-header-vars
+make[2]: Leaving directory '$CAMPAIGN/sources/build-gcc/gcc'
+make[1]: Leaving directory '$CAMPAIGN/sources/build-gcc'
+g++ (GCC) 13.4.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Mon Dec 28 21:48:56 UTC 2026

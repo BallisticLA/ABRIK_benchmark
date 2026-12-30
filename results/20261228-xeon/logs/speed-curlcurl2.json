@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-28T23:49:56.859745+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "bench/matvecs.py",
+    "run",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_speed_counted",
+    "$CAMPAIGN/data",
+    "$CAMPAIGN/record/results/paper-speed",
+    "curlcurl2"
+  ],
+  "cwd": "$CAMPAIGN/ABRIK_benchmark",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-29T01:20:47.831987+00:00",
+  "seconds": 5450.971953893,
+  "returncode": 0,
+  "time_sha256": "78d031d8be4b3f7edb9980b8d473e994d459c915ba551f69b2d3c7b914532856"
+}

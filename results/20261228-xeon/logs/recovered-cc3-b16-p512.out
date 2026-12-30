@@ -1,0 +1,15 @@
+
+Block size 16, num matmuls 512. Run 0.
+
+Block size 16, num matmuls 512. Run 1.
+
+Block size 16, num matmuls 512. Run 2.
+
+Block size 16, num matmuls 512. Run 3.
+
+Block size 16, num matmuls 512. Run 4.
+
+Block size 16, num matmuls 512. Run 5.
+
+TOTAL BENCHMARK TIME: 3072.71 seconds
+Results: $CAMPAIGN/record/results/recovered/recovered-cc3-b16-p512/20261229_202151_ABRIK_runtime_breakdown.csv

@@ -1,0 +1,53 @@
+{
+  "purpose": "Independent timing diagnostic. Excluded from figures and paper summaries.",
+  "command": [
+    "numactl",
+    "--interleave=all",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_runtime_breakdown",
+    "double",
+    "$CAMPAIGN/record/review/dense-timing",
+    "ABRIK_test_mat1.bin",
+    "9",
+    "1",
+    "6",
+    "16",
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "64",
+    "1",
+    "0"
+  ],
+  "cwd": "$CAMPAIGN/data",
+  "binary_sha256": "fe2531b29efa646e3412cfb16800d4069ad30694398087609bea5a45ce88090c",
+  "matrix_sha256": "4e19d1786448c03d1baf08b71feefc508ab660023108fbb1e031baee9fe0e9bb",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "started_utc": "2026-12-30T00:51:28.414420+00:00",
+  "clock_ticks_per_second": 100,
+  "page_bytes": 4096,
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "initial_manifest_sha256": "be78ca5c7037e2e89fdddfc58782d7e7609f8c7ddc37be304e6c132faaf8ee41",
+  "seconds": 78.62742169899866,
+  "finished_utc": "2026-12-30T00:52:47.042031+00:00",
+  "returncode": 0,
+  "csv": "20261230_005130_ABRIK_runtime_breakdown.csv",
+  "rows": 54,
+  "files": {
+    "20261230_005130_ABRIK_runtime_breakdown.csv": "e04d5a4da53c544e9b9cb2f711e557dd458ab6f91f7349289f029dbc9952f081",
+    "dense-timing-check.py": "f41b98789880926c9f396f4f2081060287a791168b2ac897aff68b23143f8faa",
+    "samples.csv": "95335b57806c8983c7eaa69db196afc4f4fb3f67480d54ba1802748afc827300",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "caf6a0d63321b6a3015488af0fb03e4f8d07698224e91cbb1c8b81502ca56a95",
+    "time.txt": "3973045e83300e93fbfaf5e87357702fb5c0459d8851842f385a479006ed0f5e"
+  }
+}

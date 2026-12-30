@@ -1,0 +1,49 @@
+Matrix loaded: 10000 x 10000
+Running GESDD (once; deterministic)...
+GESDD: 99.24 s
+
+########## Run 1/5 ##########
+Running ABRIK (b_sz=16, num_matmuls=32)...
+ABRIK: 256 singular triplets, 0.73 s
+  Processed triplet 50 / 256
+  Processed triplet 100 / 256
+  Processed triplet 150 / 256
+  Processed triplet 200 / 256
+  Processed triplet 250 / 256
+
+########## Run 2/5 ##########
+Running ABRIK (b_sz=16, num_matmuls=32)...
+ABRIK: 256 singular triplets, 2.44 s
+  Processed triplet 50 / 256
+  Processed triplet 100 / 256
+  Processed triplet 150 / 256
+  Processed triplet 200 / 256
+  Processed triplet 250 / 256
+
+########## Run 3/5 ##########
+Running ABRIK (b_sz=16, num_matmuls=32)...
+ABRIK: 256 singular triplets, 2.67 s
+  Processed triplet 50 / 256
+  Processed triplet 100 / 256
+  Processed triplet 150 / 256
+  Processed triplet 200 / 256
+  Processed triplet 250 / 256
+
+########## Run 4/5 ##########
+Running ABRIK (b_sz=16, num_matmuls=32)...
+ABRIK: 256 singular triplets, 2.73 s
+  Processed triplet 50 / 256
+  Processed triplet 100 / 256
+  Processed triplet 150 / 256
+  Processed triplet 200 / 256
+  Processed triplet 250 / 256
+
+########## Run 5/5 ##########
+Running ABRIK (b_sz=16, num_matmuls=32)...
+ABRIK: 256 singular triplets, 2.63 s
+  Processed triplet 50 / 256
+  Processed triplet 100 / 256
+  Processed triplet 150 / 256
+  Processed triplet 200 / 256
+  Processed triplet 250 / 256
+Results written to: $CAMPAIGN/record/results/20261228-222428-accuracy/20261228_222757_ABRIK_accuracy_analysis.csv

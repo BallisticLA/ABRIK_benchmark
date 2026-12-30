@@ -1,0 +1,19 @@
+# These records and their reference files are verified by SHA-256.
+results/20261228-xeon/** text eol=lf
+results/paper-speed/** text eol=lf
+results/paper-accuracy/** text eol=lf
+results/dense-inputs.sha256 text eol=lf
+results/20260730_*_ABRIK_runtime_breakdown.csv text eol=lf
+bench/xeon2026/** text eol=lf
+bench/check_accuracy.py text eol=lf
+bench/matvecs.py text eol=lf
+bench/table3.py text eol=lf
+bench/actual_matvecs.patch text eol=lf
+
+# Keep the writers' exact spacing in list headers, DIMM fields and CMake output.
+results/20261228-xeon/**/*_ABRIK_*.csv whitespace=-blank-at-eol
+results/20261228-xeon/derived/figure-breakdowns/*.csv whitespace=-blank-at-eol
+results/paper-speed/*/202612*_ABRIK_speed_comparisons.csv whitespace=-blank-at-eol
+results/20261228-xeon/setup/hardware-probe.txt whitespace=-blank-at-eol
+results/20261228-xeon/setup/build/*.flags.make whitespace=-blank-at-eof
+results/20261228-xeon/setup/build/CMakeCache.txt whitespace=-blank-at-eof

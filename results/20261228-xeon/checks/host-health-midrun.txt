@@ -1,0 +1,32 @@
+Tue Dec 29 15:34:27 UTC 2026
+ 15:34:27 up 18:01,  2 users,  load average: 51.05, 50.73, 50.13
+/proc/sys/kernel/numa_balancing 1
+/sys/kernel/mm/transparent_hugepage/enabled always [madvise] never
+/sys/devices/system/cpu/online 0-127
+/sys/devices/system/cpu/intel_pstate/status active
+/sys/devices/system/cpu/intel_pstate/min_perf_pct 25
+/sys/devices/system/cpu/intel_pstate/max_perf_pct 100
+/sys/devices/system/cpu/intel_pstate/no_turbo 0
+/proc/sys/kernel/sched_autogroup_enabled 1
+scaling_governor (policies by value)
+    128 powersave
+scaling_driver (policies by value)
+    128 intel_pstate
+energy_performance_preference (policies by value)
+    128 balance_performance
+cpuinfo_max_freq (policies by value)
+    128 3200000
+base_frequency (policies by value)
+    128 1900000
+core_throttle_count (logical CPUs by value)
+    128 0
+package_throttle_count (logical CPUs by value)
+    128 0
+pswpin 0
+pswpout 0
+oom_kill 0
+Kernel warnings about resources or CPU health since measurement start (if any)
+-- No entries --
+Campaign processes
+    PID     ELAPSED %CPU   RSS NLWP COMMAND
+1255077       12:15 4543 15527344 64 ABRIK_runtime_b

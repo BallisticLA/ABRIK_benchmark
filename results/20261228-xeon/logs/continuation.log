@@ -1,0 +1,107 @@
+Waiting for the original queue to exit before auditing the full clustered grid. 2026-12-29T08:08:07Z
+Checking the specific solver rejection and the entire grid. 2026-12-29T14:28:12Z
+Original strict rejection confirmed. Full grid: 391 Exception seeds: [0, 2, 3]
+Original strict rejection confirmed. Full grid: 391 Exception seeds: [0, 2, 3]
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:28:27.191234+00:00 Starting diagnostic-rsvd
+2026-12-29T14:29:19.925391+00:00 Completed diagnostic-rsvd exit 0 seconds 52.7
+run,requested_rank,returned_k,products,solver_return,RF_chol_fail,QB_chol_fail,output_triplets_available
+0,10000,9984,39984,6,1,0,0
+2,10000,9984,39984,6,1,0,0
+3,10000,9984,39984,6,1,0,0
+
+Extension preflight at 2026-12-29T14:29:19Z
+$CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/libblaspp.so.2: OK
+$CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/liblapackpp.so.2: OK
+$CAMPAIGN/gcc-13.4.0/lib64/libgcc_s.so.1: OK
+$CAMPAIGN/gcc-13.4.0/lib64/libgomp.so.1: OK
+$CAMPAIGN/gcc-13.4.0/lib64/libstdc++.so.6: OK
+$CAMPAIGN/venv/lib/libmkl_core.so.2: OK
+$CAMPAIGN/venv/lib/libmkl_gf_ilp64.so.2: OK
+$CAMPAIGN/venv/lib/libmkl_gnu_thread.so.2: OK
+/lib/x86_64-linux-gnu/libc.so.6: OK
+/lib/x86_64-linux-gnu/libdl.so.2: OK
+/lib/x86_64-linux-gnu/libm.so.6: OK
+/lib/x86_64-linux-gnu/libpthread.so.0: OK
+Distinct physical cores: 64, per socket: 32, 32
++ $CAMPAIGN/gcc-13.4.0/bin/g++ -O3 -DNDEBUG -std=gnu++20 -fopenmp -DMKL_ILP64 -I$CAMPAIGN/venv/include $CAMPAIGN/record/scripts/spectrum.cc -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lm -lpthread -ldl -o $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/export_spectrum
++ numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/export_spectrum --test
+MKL threads 64
+DGESDD values-only test passed
+CurlCurl_0.mtx: OK
+CurlCurl_2.mtx: OK
+CurlCurl_3.mtx: OK
+CurlCurl_4.mtx: OK
+ABRIK_test_cc0_dense.bin: OK
+ABRIK_test_mat1.bin: OK
+ABRIK_test_mat6.bin: OK
+ABRIK_test_wishart_10k.bin: OK
+ABRIK_speed_counted: OK
+ABRIK_adaptive_hard: OK
+ABRIK_accuracy_analysis: OK
+ABRIK_runtime_breakdown: OK
+export_spectrum: OK
+bench/check_accuracy.py: OK
+bench/matvecs.py: OK
+bench/table3.py: OK
+bench/test_matvecs.py: OK
+bench/test_paper.py: OK
+bench/actual_matvecs.patch: OK
+TODO-Max.md: OK
+benchmark/bench_ABRIK/ABRIK_accuracy_analysis.cc: OK
+benchmark/bench_ABRIK/ABRIK_adaptive_hard.cc: OK
+benchmark/bench_ABRIK/ABRIK_orth_pilot.cc: OK
+benchmark/bench_ABRIK/ABRIK_runtime_breakdown.cc: OK
+benchmark/bench_ABRIK/ABRIK_speed_comparisons.cc: OK
+benchmark/CMakeLists.txt: OK
+install.sh: OK
+installers/install.sh: OK
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:29:26.232563+00:00 Starting breakdown-mat1
+2026-12-29T14:36:32.975013+00:00 Completed breakdown-mat1 exit 0 seconds 426.7
+2026-12-29T14:36:32.977868+00:00 breakdown-mat1 72 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:36:34.249811+00:00 Starting breakdown-mat6
+2026-12-29T14:39:43.141318+00:00 Completed breakdown-mat6 exit 0 seconds 188.9
+2026-12-29T14:39:43.143468+00:00 breakdown-mat6 72 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:39:44.298791+00:00 Starting spectrum-mat1
+2026-12-29T14:39:54.526763+00:00 Completed spectrum-mat1 exit 0 seconds 10.2
+2026-12-29T14:39:54.562556+00:00 spectrum-mat1 10000 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:39:55.358444+00:00 Starting spectrum-mat6
+2026-12-29T14:40:05.009706+00:00 Completed spectrum-mat6 exit 0 seconds 9.7
+2026-12-29T14:40:05.046356+00:00 spectrum-mat6 10000 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:40:05.817553+00:00 Starting spectrum-clustered
+2026-12-29T14:40:15.719679+00:00 Completed spectrum-clustered exit 0 seconds 9.9
+2026-12-29T14:40:15.756268+00:00 spectrum-clustered 10000 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:40:16.668597+00:00 Starting spectrum-curlcurl0
+2026-12-29T14:40:27.603199+00:00 Completed spectrum-curlcurl0 exit 0 seconds 10.9
+2026-12-29T14:40:27.642230+00:00 spectrum-curlcurl0 11083 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T14:40:28.004396+00:00 Starting breakdown-cc3-b4
+2026-12-29T15:22:11.087723+00:00 Completed breakdown-cc3-b4 exit 0 seconds 2503.1
+2026-12-29T15:22:11.089768+00:00 breakdown-cc3-b4 60 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T15:22:11.462626+00:00 Starting breakdown-cc3-b8
+2026-12-29T15:53:58.042153+00:00 Completed breakdown-cc3-b8 exit 0 seconds 1906.6
+2026-12-29T15:53:58.044082+00:00 breakdown-cc3-b8 54 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T15:53:58.414522+00:00 Starting breakdown-cc3-b16
+2026-12-29T16:29:36.117422+00:00 Completed breakdown-cc3-b16 exit 0 seconds 2137.7
+2026-12-29T16:29:36.119324+00:00 breakdown-cc3-b16 48 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T16:29:36.486325+00:00 Starting breakdown-cc3-b32
+2026-12-29T17:24:58.971062+00:00 Completed breakdown-cc3-b32 exit 0 seconds 3322.5
+2026-12-29T17:24:58.972860+00:00 breakdown-cc3-b32 42 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T17:24:59.343523+00:00 Starting sweep-5
+2026-12-29T18:05:53.609474+00:00 Completed sweep-5 exit 0 seconds 2454.3
+2026-12-29T18:05:53.612213+00:00 sweep-5 102 rows verified
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T18:05:54.067615+00:00 Starting sweep-10
+2026-12-29T19:19:28.041544+00:00 Completed sweep-10 exit 0 seconds 4414.0
+2026-12-29T19:19:28.044215+00:00 sweep-10 137 rows verified
+2026-12-29T19:19:28.044306+00:00 Finished extension. Failed stages: []

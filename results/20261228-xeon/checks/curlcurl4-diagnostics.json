@@ -1,0 +1,12 @@
+{
+  "rows": 300,
+  "full_grid": 300,
+  "omitted_after_stop": 0,
+  "statuses": {
+    "budget": 190,
+    "done": 110
+  },
+  "count_exceptions": [],
+  "log_matches": [],
+  "failed_calls": 0
+}

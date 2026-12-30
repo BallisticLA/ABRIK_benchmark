@@ -1,0 +1,23 @@
+	Command being timed: "numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_accuracy_analysis double $CAMPAIGN/record/results/20261228-222428-accuracy ABRIK_test_mat6.bin 10000 10000 16 32 5"
+	User time (seconds): 4929.65
+	System time (seconds): 511.54
+	Percent of CPU this job got: 2151%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:12.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5241420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4023967
+	Voluntary context switches: 4239755
+	Involuntary context switches: 638781
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

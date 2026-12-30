@@ -1,0 +1,9 @@
+test_invalid_runs (__main__.PaperTests.test_invalid_runs) ... ok
+test_reference (__main__.PaperTests.test_reference) ... ok
+test_runner_replay (__main__.PaperTests.test_runner_replay)
+Replay the four Spark files in a temporary directory, without a cluster. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.041s
+
+OK

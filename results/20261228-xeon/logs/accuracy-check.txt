@@ -1,0 +1,23 @@
+Check mat1.csv against input ABRIK_test_mat1.bin
+
+$CAMPAIGN/record/results/paper-accuracy/mat1.csv  max rq_gap = 2.40079595e-15
+rq_diff range -2.07985634e-28 to 0.754036841, 52 outside [0, 2]
+sval_rq: 116 median residuals below 1e-3, indices outside a factor of ten: []
+svec_diff: 116 median residuals below 1e-3, indices outside a factor of ten: []
+Check mat6.csv against input ABRIK_test_mat6.bin
+
+$CAMPAIGN/record/results/paper-accuracy/mat6.csv  max rq_gap = 1.981525e-15
+rq_diff range 1.35111696e-21 to 0.842992854, 0 outside [0, 2]
+sval_rq: 24 median residuals below 1e-3, indices outside a factor of ten: []
+svec_diff: 24 median residuals below 1e-3, indices outside a factor of ten: []
+Check curlcurl0.csv against input ABRIK_test_cc0_dense.bin
+
+$CAMPAIGN/record/results/paper-accuracy/curlcurl0.csv  max rq_gap = 2.6715011e-15
+rq_diff range -5.3486668e-26 to 0.769708276, 68 outside [0, 2]
+CurlCurl_0: i, median one-sided residual, two-sided residual, vector error, relative gap to next reference value
+1 1.7230645e-15 2.5084815e-15 1.8876403e-12 0.00014112377
+2 1.9367026e-15 2.9942454e-15 2.6113041e-12 0.00013082233
+3 1.8440933e-15 2.6938889e-15 4.0151537e-12 8.0652006e-05
+4 1.8525293e-15 2.9814636e-15 3.5875236e-12 6.2052058e-05
+5 1.8554829e-15 2.9909578e-15 3.9996894e-12 0.0001878026
+120 2.4266561e-15 0.12087913 0.98088201 0.027544087

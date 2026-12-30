@@ -7,16 +7,26 @@ The results here back the figures of the ABRIK manuscript.
 
 ## Paper experiments
 
-Follow [Max’s TODO](TODO-Max.md) to build the [instrumented benchmark](bench/actual_matvecs.patch),
-run the Xeon experiments and recover the accuracy files. Use [matvecs.py](bench/matvecs.py)
-for the new speed comparisons. It checks for the `solver-v1` counting convention.
-With the four inputs in `results/paper-speed/`, MATLAB's `run_all` plots measured
-counts for all three methods. Without that directory it plots nominal budgets
-from the archived July runs. The breakdowns in Figures 7–8 use nominal budgets.
+The [December 2026 Xeon archive](results/20261228-xeon/) contains the accuracy,
+speed, adaptive and fixed-budget runs, the measured spectra and 54 of the 56
+historical breakdown configurations. See the [machine and build record](results/20261228-xeon/MACHINE.md)
+for the dual Xeon Platinum 8452Y configuration and the [numerical report](results/20261228-xeon/REPORT.md)
+for results by figure and table. Three full-width RSVD calls on the clustered
+matrix failed. The [failure report](results/20261228-xeon/CLUSTERED.md) preserves
+the original rejection and a separate diagnostic replay.
 
-Run `python3 bench/table3.py summarize results/20261212-spark` to reproduce
-the original Table 3. The August adaptive CSVs supply its fixed-budget
-comparison in Section 4.3.
+Run `python3 -B bench/xeon2026/verify.py` to check the archive offline.
+For Table 3, run `python3 bench/table3.py summarize results/20261228-xeon`
+or use `results/20261212-spark` to recover the original Spark rows.
+Both summaries use the August reference. The [fresh sweeps](results/20261228-xeon/derived/sweep-stops.csv)
+give the fixed-budget comparison on the Xeon.
+
+MATLAB's `run_all` reads [accuracy](results/paper-accuracy/) and
+[measured speed](results/paper-speed/) from the Xeon run. It still selects the
+historical breakdown and adaptive files. The [new panel inputs](results/20261228-xeon/derived/figure-breakdowns/)
+use nominal budgets. See the [original instructions](TODO-Max.md) to build the
+[instrumented benchmark](bench/actual_matvecs.patch). For new runs, choose
+fresh destinations outside the archived directories.
 
 ## Earlier benchmark suite
 

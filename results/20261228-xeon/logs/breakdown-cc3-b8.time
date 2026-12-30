@@ -1,0 +1,23 @@
+	Command being timed: "numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_runtime_breakdown double $CAMPAIGN/record/results/additional/breakdown-cc3-b8 CurlCurl_3.mtx 6 1 9 8 2 4 8 16 32 64 128 256 512 1 0"
+	User time (seconds): 92405.00
+	System time (seconds): 1017.86
+	Percent of CPU this job got: 4900%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:46.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 78903256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 236212591
+	Voluntary context switches: 3547764
+	Involuntary context switches: 141659
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,44 @@
+{
+  "rows": 391,
+  "full_grid": 391,
+  "omitted_after_stop": 0,
+  "statuses": {
+    "budget": 233,
+    "saturated": 10,
+    "norm_converged": 7,
+    "done": 138,
+    "failed": 3
+  },
+  "count_exceptions": [
+    [
+      "ABRIK",
+      32,
+      1,
+      20000,
+      20016,
+      "short block"
+    ],
+    [
+      "ABRIK",
+      32,
+      2,
+      20000,
+      20016,
+      "short block"
+    ],
+    [
+      "ABRIK",
+      32,
+      4,
+      20000,
+      20016,
+      "short block"
+    ]
+  ],
+  "log_matches": [
+    "  mv_req=20000  mv_actual=39984  k_r=9984  err=inf  t=18040323 us",
+    "  mv_req=20000  mv_actual=39984  k_r=9984  err=inf  t=18363147 us",
+    "  mv_req=20000  mv_actual=39984  k_r=9984  err=inf  t=18153028 us"
+  ],
+  "failed_calls": 3
+}

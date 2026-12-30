@@ -1,0 +1,121 @@
+# ABRIK adaptive-termination benchmark
+# RANDLAPACK_GIT_COMMIT=b6be9f949eec3a97c8976f704a04980fd88aa3a7
+# Precision: double
+# Input matrix: CurlCurl_3.mtx
+# Input size: 1219574 x 1219574
+# Format: sparse
+# target_rank: 10
+# tol: 1e-05 (10^-5)
+# iters_start: 16  iters_step: 16  iters_max: 1024
+# block_sizes: 4, 
+# num_runs: 5 (distinct RNG seeds 0..num_runs-1)
+# sub_ratio: 1
+# adaptive_growth: 2
+# sweep = independent non-adaptive calls at increasing budgets; adaptive = one call with the driver growing its own budget, assessed_rank = target_rank
+# matvecs = krylov_iters * b_sz, initial block not counted; residual over the leading min(target_rank, triplets)
+# elapsed_us excludes the benchmark's residual evaluation; adaptive rows include the driver's own checks
+# status: sweep rows converged (tol met over target_rank triplets), running (budget exhausted), under_delivered (fewer than target_rank triplets) or BK's terminal state; adaptive rows the driver's termination reason, max_retries = it declined to certify tol, a valid outcome; failed = the call returned an error
+# residual = inf when the call failed or no triplet exists
+run, mode, b_sz, krylov_iters, matvecs, triplets, residual, elapsed_us, status
+0, sweep, 4, 16, 64, 32, 2.60105776e-01, 1508230, running
+0, sweep, 4, 32, 128, 64, 9.16083914e-02, 2951247, running
+0, sweep, 4, 48, 192, 96, 5.21858287e-02, 4525289, running
+0, sweep, 4, 64, 256, 128, 3.74009588e-02, 6094469, running
+0, sweep, 4, 80, 320, 160, 2.43716175e-02, 7864001, running
+0, sweep, 4, 96, 384, 192, 1.63034753e-02, 9636987, running
+0, sweep, 4, 112, 448, 224, 1.40083375e-02, 11452611, running
+0, sweep, 4, 128, 512, 256, 1.01159566e-02, 13449977, running
+0, sweep, 4, 144, 576, 288, 4.89056653e-03, 15305881, running
+0, sweep, 4, 160, 640, 320, 6.80821110e-03, 17426357, running
+0, sweep, 4, 176, 704, 352, 9.87055615e-03, 19607275, running
+0, sweep, 4, 192, 768, 384, 6.61057274e-03, 21819258, running
+0, sweep, 4, 208, 832, 416, 4.36028157e-03, 24367835, running
+0, sweep, 4, 224, 896, 448, 1.53112863e-03, 26978184, running
+0, sweep, 4, 240, 960, 480, 9.19428823e-04, 29520624, running
+0, sweep, 4, 256, 1024, 512, 1.99616538e-04, 32366059, running
+0, sweep, 4, 272, 1088, 544, 8.57370323e-05, 34834826, running
+0, sweep, 4, 288, 1152, 576, 2.30422838e-05, 37647178, running
+0, sweep, 4, 304, 1216, 608, 4.68032596e-06, 40574327, converged
+0, adaptive, 4, 512, 2048, 1024, 8.46549780e-15, 101665567, converged
+1, sweep, 4, 16, 64, 32, 2.61480941e-01, 1475825, running
+1, sweep, 4, 32, 128, 64, 9.34128361e-02, 2952737, running
+1, sweep, 4, 48, 192, 96, 5.22582427e-02, 4542419, running
+1, sweep, 4, 64, 256, 128, 3.69133808e-02, 6165190, running
+1, sweep, 4, 80, 320, 160, 2.27752258e-02, 7807625, running
+1, sweep, 4, 96, 384, 192, 1.59403257e-02, 9607237, running
+1, sweep, 4, 112, 448, 224, 1.24875743e-02, 11438778, running
+1, sweep, 4, 128, 512, 256, 1.01049645e-02, 13437617, running
+1, sweep, 4, 144, 576, 288, 5.27142610e-03, 15323905, running
+1, sweep, 4, 160, 640, 320, 9.42116103e-03, 17428148, running
+1, sweep, 4, 176, 704, 352, 5.10667390e-03, 19565179, running
+1, sweep, 4, 192, 768, 384, 3.59481362e-03, 21670015, running
+1, sweep, 4, 208, 832, 416, 2.86748254e-03, 24270667, running
+1, sweep, 4, 224, 896, 448, 5.43293629e-03, 26883802, running
+1, sweep, 4, 240, 960, 480, 1.24454926e-03, 29518311, running
+1, sweep, 4, 256, 1024, 512, 2.72663618e-04, 32326234, running
+1, sweep, 4, 272, 1088, 544, 1.06806540e-04, 34757492, running
+1, sweep, 4, 288, 1152, 576, 2.00753604e-05, 37618014, running
+1, sweep, 4, 304, 1216, 608, 4.05657994e-06, 40590142, converged
+1, adaptive, 4, 512, 2048, 1024, 8.52428250e-15, 101880453, converged
+2, sweep, 4, 16, 64, 32, 2.63432881e-01, 1490471, running
+2, sweep, 4, 32, 128, 64, 9.01288941e-02, 2935335, running
+2, sweep, 4, 48, 192, 96, 5.34114793e-02, 4549551, running
+2, sweep, 4, 64, 256, 128, 3.65915520e-02, 6169034, running
+2, sweep, 4, 80, 320, 160, 2.44871987e-02, 7855493, running
+2, sweep, 4, 96, 384, 192, 1.84254350e-02, 9584895, running
+2, sweep, 4, 112, 448, 224, 1.37482463e-02, 11377874, running
+2, sweep, 4, 128, 512, 256, 1.28169487e-02, 13484336, running
+2, sweep, 4, 144, 576, 288, 9.14800175e-03, 15369105, running
+2, sweep, 4, 160, 640, 320, 6.89014890e-03, 17394040, running
+2, sweep, 4, 176, 704, 352, 3.26651123e-03, 19480118, running
+2, sweep, 4, 192, 768, 384, 1.44690342e-03, 21715652, running
+2, sweep, 4, 208, 832, 416, 7.67171503e-04, 24276824, running
+2, sweep, 4, 224, 896, 448, 8.86674673e-03, 26890555, running
+2, sweep, 4, 240, 960, 480, 2.18110356e-03, 29407315, running
+2, sweep, 4, 256, 1024, 512, 6.07154675e-04, 32327426, running
+2, sweep, 4, 272, 1088, 544, 2.61950400e-04, 34738327, running
+2, sweep, 4, 288, 1152, 576, 8.65229057e-05, 37745594, running
+2, sweep, 4, 304, 1216, 608, 1.93836682e-05, 40612612, running
+2, sweep, 4, 320, 1280, 640, 5.09297091e-06, 43457487, converged
+2, adaptive, 4, 512, 2048, 1024, 8.81767742e-15, 102067412, converged
+3, sweep, 4, 16, 64, 32, 2.57304767e-01, 1490598, running
+3, sweep, 4, 32, 128, 64, 9.22541402e-02, 2949760, running
+3, sweep, 4, 48, 192, 96, 5.20902747e-02, 4560695, running
+3, sweep, 4, 64, 256, 128, 3.59344839e-02, 6091236, running
+3, sweep, 4, 80, 320, 160, 2.61203321e-02, 7847248, running
+3, sweep, 4, 96, 384, 192, 1.77536450e-02, 9632166, running
+3, sweep, 4, 112, 448, 224, 1.42897903e-02, 11420249, running
+3, sweep, 4, 128, 512, 256, 9.23497758e-03, 13370486, running
+3, sweep, 4, 144, 576, 288, 5.12559758e-03, 15309568, running
+3, sweep, 4, 160, 640, 320, 1.14693354e-02, 17395671, running
+3, sweep, 4, 176, 704, 352, 4.57807440e-03, 19488285, running
+3, sweep, 4, 192, 768, 384, 2.36385241e-03, 21777054, running
+3, sweep, 4, 208, 832, 416, 3.21489616e-03, 24297532, running
+3, sweep, 4, 224, 896, 448, 4.53790979e-03, 26899818, running
+3, sweep, 4, 240, 960, 480, 9.95587331e-04, 29550152, running
+3, sweep, 4, 256, 1024, 512, 3.86867866e-04, 32197079, running
+3, sweep, 4, 272, 1088, 544, 2.03939398e-04, 34914681, running
+3, sweep, 4, 288, 1152, 576, 1.05043923e-04, 37647747, running
+3, sweep, 4, 304, 1216, 608, 2.37363524e-05, 40677349, running
+3, sweep, 4, 320, 1280, 640, 5.64606449e-06, 43612873, converged
+3, adaptive, 4, 512, 2048, 1024, 8.61036335e-15, 101600646, converged
+4, sweep, 4, 16, 64, 32, 2.60998246e-01, 1498943, running
+4, sweep, 4, 32, 128, 64, 9.08259048e-02, 2976995, running
+4, sweep, 4, 48, 192, 96, 5.49336220e-02, 4491927, running
+4, sweep, 4, 64, 256, 128, 3.76390112e-02, 6129549, running
+4, sweep, 4, 80, 320, 160, 2.40846936e-02, 7845216, running
+4, sweep, 4, 96, 384, 192, 1.73465755e-02, 9601851, running
+4, sweep, 4, 112, 448, 224, 1.08899949e-02, 11373210, running
+4, sweep, 4, 128, 512, 256, 1.19400763e-02, 13440138, running
+4, sweep, 4, 144, 576, 288, 5.73142498e-03, 15329018, running
+4, sweep, 4, 160, 640, 320, 9.95385877e-03, 17427688, running
+4, sweep, 4, 176, 704, 352, 5.06374656e-03, 19531052, running
+4, sweep, 4, 192, 768, 384, 6.07234115e-03, 21800784, running
+4, sweep, 4, 208, 832, 416, 4.50714571e-03, 24243942, running
+4, sweep, 4, 224, 896, 448, 2.39908892e-03, 26886935, running
+4, sweep, 4, 240, 960, 480, 5.67163161e-04, 29407697, running
+4, sweep, 4, 256, 1024, 512, 1.66041496e-04, 32326106, running
+4, sweep, 4, 272, 1088, 544, 6.90568210e-05, 34786607, running
+4, sweep, 4, 288, 1152, 576, 1.18881348e-05, 37730969, running
+4, sweep, 4, 304, 1216, 608, 2.60927191e-06, 40574542, converged
+4, adaptive, 4, 512, 2048, 1024, 8.53362666e-15, 101695207, converged

@@ -1,0 +1,8 @@
+CurlCurl_0.mtx: OK
+CurlCurl_2.mtx: OK
+CurlCurl_3.mtx: OK
+CurlCurl_4.mtx: OK
+ABRIK_test_cc0_dense.bin: OK
+ABRIK_test_mat1.bin: OK
+ABRIK_test_mat6.bin: OK
+ABRIK_test_wishart_10k.bin: OK

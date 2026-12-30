@@ -1,0 +1,4 @@
+case,method,b,run,budget,actual,err,seconds,k_res,status
+clustered,RSVD,32,0,20000,39984,inf,18.040323,0,failed
+clustered,RSVD,32,2,20000,39984,inf,18.363147,0,failed
+clustered,RSVD,32,3,20000,39984,inf,18.153028,0,failed

@@ -1,0 +1,34 @@
+{
+  "started_utc": "2026-12-29T19:19:40.885804+00:00",
+  "command": [
+    "numactl",
+    "--interleave=all",
+    "$CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/ABRIK_runtime_breakdown",
+    "double",
+    "$CAMPAIGN/record/results/recovered/recovered-cc3-b8-p1024",
+    "CurlCurl_3.mtx",
+    "6",
+    "1",
+    "1",
+    "8",
+    "1024",
+    "1",
+    "0"
+  ],
+  "cwd": "$CAMPAIGN/data",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-29T20:21:49.410795+00:00",
+  "seconds": 3728.5245193989977,
+  "returncode": 0,
+  "time_sha256": "829472815f8e55df681b9bce6b5d0127cd2dd8e85ffd9c31e2d28aef7b6a050a"
+}

@@ -1,0 +1,9 @@
+From https://github.com/BallisticLA/RandLAPACK
+ * branch            b6be9f949eec3a97c8976f704a04980fd88aa3a7 -> FETCH_HEAD
+HEAD is now at b6be9f9 ABRIK_accuracy_analysis: singular-value error without the sqrt(eps) floor
+Submodule 'RandBLAS' (https://github.com/BallisticLA/RandBLAS) registered for path 'RandBLAS'
+Cloning into '$CAMPAIGN/RandLAPACK-abrik-paper/RandBLAS'...
+Submodule path 'RandBLAS': checked out 'c8882c51c6c11e3e2c0c82a311d1de6cc08cb195'
+ c8882c51c6c11e3e2c0c82a311d1de6cc08cb195 RandBLAS (1.1.0-58-gc8882c5)
+b6be9f9 ABRIK_accuracy_analysis: singular-value error without the sqrt(eps) floor
+c8882c5 Pin BLAS++/LAPACK++ to the BallisticLA forks; Windows: spaced oneMKL paths; correct the set -e comment (#199)

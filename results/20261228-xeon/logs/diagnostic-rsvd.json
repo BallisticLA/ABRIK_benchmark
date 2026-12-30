@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-29T14:28:27.190824+00:00",
+  "command": [
+    "numactl",
+    "--interleave=all",
+    "$CAMPAIGN/record/review/diagnostic/rsvd-diagnostic",
+    "ABRIK_test_wishart_10k.bin",
+    "$CAMPAIGN/record/review/diagnostic/replay.csv",
+    "0",
+    "2",
+    "3"
+  ],
+  "cwd": "$CAMPAIGN/data",
+  "thread_settings": {
+    "OMP_NUM_THREADS": "64",
+    "MKL_NUM_THREADS": "64",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_DYNAMIC": "FALSE",
+    "MKL_DYNAMIC": "FALSE",
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "source_commit": "b6be9f949eec3a97c8976f704a04980fd88aa3a7",
+  "numa_policy": "numactl --interleave=all",
+  "finished_utc": "2026-12-29T14:29:19.924452+00:00",
+  "seconds": 52.733191182000155,
+  "returncode": 0,
+  "time_sha256": "450f1077930a715112e72eb0b0402c8985815a7b1180d7762a909dae30d1a194"
+}

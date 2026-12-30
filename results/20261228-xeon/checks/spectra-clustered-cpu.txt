@@ -1,0 +1,7 @@
+PID 1110238 Clock ticks per process second: 100
+record/results/paper-speed/clustered/20261229_061402_ABRIK_speed_comparisons.csv
+2026-12-29T06:39:38.812939+00:00 latest completed row 0, Spectra, 0, 256, 252, 0.01723737793, 19592051, 10, done
+2026-12-29T06:39:58.821415+00:00 latest completed row 0, Spectra, 0, 512, 516, 0.00826919139, 40888087, 10, done
+seconds real, process CPU, average cores: 20.008464984995953 20.97 1.0480564109103365
+worker counts at start and end including main thread: 64 64
+CPU seconds of active persistent threads: [('1110238', 19.99)]

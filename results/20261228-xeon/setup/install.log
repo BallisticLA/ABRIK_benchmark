@@ -1,0 +1,1051 @@
+
+===============================================================
+RandLAPACK install started Mon Dec 28 21:49:01 UTC 2026
+===============================================================
+
+===== [1/11] Fetching BLAS++ (2628ac538fee95417429c846f09f1017c764a2a8) =====
+$ clone_pinned https://github.com/BallisticLA/blaspp.git $CAMPAIGN/RandNLA-abrik-paper/lib/blaspp 2628ac538fee95417429c846f09f1017c764a2a8
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: $CAMPAIGN/gcc-13.4.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using CMAKE_INSTALL_PREFIX = $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install
+
+-- Skipping CUDA search: gpu_backend = none
+
+-- Skipping HIP/ROCm search: gpu_backend = none
+
+-- Skipping oneMKL-SYCL search: gpu_backend = none
+
+-- Looking for OpenMP
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+
+-- Checking whether std::atomic requires libatomic
+   std::atomic links without -latomic               yes
+
+-- blaspp_id = 2628ac5
+
+-- Looking for BLAS libraries and options
+-- Using BLAS++ BLASFinder:
+   blas=mkl, blas_int=int64, blas_threaded=auto, blas_fortran=auto,
+   BLAS_LIBRARIES=
+Intel MKL ilp64, GNU threads (gomp), gfortran
+   libs:  -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core
+   -DBLAS_FORTRAN_ADD_ -DBLAS_ILP64                 yes
+   Found BLAS library: -lmkl_gf_ilp64;-lmkl_gnu_thread;-lmkl_core
+
+-- Checking BLAS library version
+-- Checking BLAS complex return type
+   BLAS (zdotc) returns complex (GNU gfortran convention)
+-- Checking BLAS float return type
+   BLAS (sdot) returns float as float (standard)
+-- Checking for CBLAS library
+-- Checking for CBLAS library -lcblas
+   CBLAS library not found. Tester cannot be built.
+
+-- Looking for LAPACK libraries and options (lapack = auto)
+   In BLAS library                                  yes
+   Found LAPACK library in BLAS library
+
+-- Configuring done (4.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: $CAMPAIGN/RandNLA-abrik-paper/build/blaspp-build-int64
+
+===== [3/11] Building and installing BLAS++ =====
+$ cmake --build $CAMPAIGN/RandNLA-abrik-paper/build/blaspp-build-int64 -j 8 --target install
+[  1%] Building CXX object CMakeFiles/blaspp.dir/src/asum.cc.o
+[  3%] Building CXX object CMakeFiles/blaspp.dir/src/axpy.cc.o
+[  3%] Building CXX object CMakeFiles/blaspp.dir/src/batch_gemm.cc.o
+[  4%] Building CXX object CMakeFiles/blaspp.dir/src/batch_hemm.cc.o
+[  5%] Building CXX object CMakeFiles/blaspp.dir/src/batch_her2k.cc.o
+[  7%] Building CXX object CMakeFiles/blaspp.dir/src/batch_symm.cc.o
+[  7%] Building CXX object CMakeFiles/blaspp.dir/src/batch_herk.cc.o
+[  8%] Building CXX object CMakeFiles/blaspp.dir/src/batch_syr2k.cc.o
+[ 10%] Building CXX object CMakeFiles/blaspp.dir/src/batch_syrk.cc.o
+[ 11%] Building CXX object CMakeFiles/blaspp.dir/src/batch_trmm.cc.o
+[ 12%] Building CXX object CMakeFiles/blaspp.dir/src/batch_trsm.cc.o
+[ 13%] Building CXX object CMakeFiles/blaspp.dir/src/copy.cc.o
+[ 14%] Building CXX object CMakeFiles/blaspp.dir/src/dot.cc.o
+[ 15%] Building CXX object CMakeFiles/blaspp.dir/src/gemm.cc.o
+[ 16%] Building CXX object CMakeFiles/blaspp.dir/src/gemv.cc.o
+[ 17%] Building CXX object CMakeFiles/blaspp.dir/src/ger.cc.o
+[ 18%] Building CXX object CMakeFiles/blaspp.dir/src/hemm.cc.o
+[ 20%] Building CXX object CMakeFiles/blaspp.dir/src/hemv.cc.o
+[ 21%] Building CXX object CMakeFiles/blaspp.dir/src/her.cc.o
+[ 22%] Building CXX object CMakeFiles/blaspp.dir/src/her2.cc.o
+[ 23%] Building CXX object CMakeFiles/blaspp.dir/src/her2k.cc.o
+[ 24%] Building CXX object CMakeFiles/blaspp.dir/src/herk.cc.o
+[ 25%] Building CXX object CMakeFiles/blaspp.dir/src/iamax.cc.o
+[ 26%] Building CXX object CMakeFiles/blaspp.dir/src/nrm2.cc.o
+[ 27%] Building CXX object CMakeFiles/blaspp.dir/src/rot.cc.o
+[ 28%] Building CXX object CMakeFiles/blaspp.dir/src/rotg.cc.o
+[ 30%] Building CXX object CMakeFiles/blaspp.dir/src/rotm.cc.o
+[ 31%] Building CXX object CMakeFiles/blaspp.dir/src/rotmg.cc.o
+[ 32%] Building CXX object CMakeFiles/blaspp.dir/src/scal.cc.o
+[ 33%] Building CXX object CMakeFiles/blaspp.dir/src/swap.cc.o
+[ 34%] Building CXX object CMakeFiles/blaspp.dir/src/symm.cc.o
+[ 35%] Building CXX object CMakeFiles/blaspp.dir/src/symv.cc.o
+[ 36%] Building CXX object CMakeFiles/blaspp.dir/src/syr.cc.o
+[ 37%] Building CXX object CMakeFiles/blaspp.dir/src/syr2.cc.o
+[ 38%] Building CXX object CMakeFiles/blaspp.dir/src/syr2k.cc.o
+[ 40%] Building CXX object CMakeFiles/blaspp.dir/src/syrk.cc.o
+[ 41%] Building CXX object CMakeFiles/blaspp.dir/src/trmm.cc.o
+[ 42%] Building CXX object CMakeFiles/blaspp.dir/src/trmv.cc.o
+[ 43%] Building CXX object CMakeFiles/blaspp.dir/src/trsm.cc.o
+[ 44%] Building CXX object CMakeFiles/blaspp.dir/src/trsv.cc.o
+[ 45%] Building CXX object CMakeFiles/blaspp.dir/src/util.cc.o
+[ 46%] Building CXX object CMakeFiles/blaspp.dir/src/version.cc.o
+[ 47%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_gemm.cc.o
+[ 48%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_gemm_group.cc.o
+[ 50%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_hemm.cc.o
+[ 51%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_her2k.cc.o
+[ 52%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_herk.cc.o
+[ 53%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_symm.cc.o
+[ 54%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_syr2k.cc.o
+[ 55%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_syrk.cc.o
+[ 56%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_trmm.cc.o
+[ 57%] Building CXX object CMakeFiles/blaspp.dir/src/device_batch_trsm.cc.o
+[ 58%] Building CXX object CMakeFiles/blaspp.dir/src/device_error.cc.o
+[ 60%] Building CXX object CMakeFiles/blaspp.dir/src/device_gemm.cc.o
+[ 61%] Building CXX object CMakeFiles/blaspp.dir/src/device_gemv.cc.o
+[ 62%] Building CXX object CMakeFiles/blaspp.dir/src/device_ger.cc.o
+[ 63%] Building CXX object CMakeFiles/blaspp.dir/src/device_hemm.cc.o
+[ 64%] Building CXX object CMakeFiles/blaspp.dir/src/device_hemv.cc.o
+[ 65%] Building CXX object CMakeFiles/blaspp.dir/src/device_her.cc.o
+[ 66%] Building CXX object CMakeFiles/blaspp.dir/src/device_her2.cc.o
+[ 67%] Building CXX object CMakeFiles/blaspp.dir/src/device_her2k.cc.o
+[ 68%] Building CXX object CMakeFiles/blaspp.dir/src/device_herk.cc.o
+[ 70%] Building CXX object CMakeFiles/blaspp.dir/src/device_iamax.cc.o
+[ 71%] Building CXX object CMakeFiles/blaspp.dir/src/device_queue.cc.o
+[ 72%] Building CXX object CMakeFiles/blaspp.dir/src/device_symm.cc.o
+[ 73%] Building CXX object CMakeFiles/blaspp.dir/src/device_symv.cc.o
+[ 74%] Building CXX object CMakeFiles/blaspp.dir/src/device_syr.cc.o
+[ 75%] Building CXX object CMakeFiles/blaspp.dir/src/device_syr2.cc.o
+[ 76%] Building CXX object CMakeFiles/blaspp.dir/src/device_syr2k.cc.o
+[ 77%] Building CXX object CMakeFiles/blaspp.dir/src/device_syrk.cc.o
+[ 78%] Building CXX object CMakeFiles/blaspp.dir/src/device_asum.cc.o
+[ 80%] Building CXX object CMakeFiles/blaspp.dir/src/device_axpy.cc.o
+[ 81%] Building CXX object CMakeFiles/blaspp.dir/src/device_dot.cc.o
+[ 82%] Building CXX object CMakeFiles/blaspp.dir/src/device_nrm2.cc.o
+[ 83%] Building CXX object CMakeFiles/blaspp.dir/src/device_scal.cc.o
+[ 84%] Building CXX object CMakeFiles/blaspp.dir/src/device_swap.cc.o
+[ 85%] Building CXX object CMakeFiles/blaspp.dir/src/device_copy.cc.o
+[ 86%] Building CXX object CMakeFiles/blaspp.dir/src/device_rot.cc.o
+[ 87%] Building CXX object CMakeFiles/blaspp.dir/src/device_rotg.cc.o
+[ 88%] Building CXX object CMakeFiles/blaspp.dir/src/device_rotm.cc.o
+[ 90%] Building CXX object CMakeFiles/blaspp.dir/src/device_rotmg.cc.o
+[ 91%] Building CXX object CMakeFiles/blaspp.dir/src/device_trmm.cc.o
+[ 92%] Building CXX object CMakeFiles/blaspp.dir/src/device_trmv.cc.o
+[ 93%] Building CXX object CMakeFiles/blaspp.dir/src/device_trsm.cc.o
+[ 94%] Building CXX object CMakeFiles/blaspp.dir/src/device_trsv.cc.o
+[ 95%] Building CXX object CMakeFiles/blaspp.dir/src/device_utils.cc.o
+[ 96%] Building CXX object CMakeFiles/blaspp.dir/src/cublas_wrappers.cc.o
+[ 97%] Building CXX object CMakeFiles/blaspp.dir/src/rocblas_wrappers.cc.o
+[ 98%] Building CXX object CMakeFiles/blaspp.dir/src/onemkl_wrappers.cc.o
+[100%] Linking CXX shared library libblaspp.so
+[100%] Built target blaspp
+Install the project...
+-- Install configuration: "Release"
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/libblaspp.so.2.0.0
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/libblaspp.so.2
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/libblaspp.so
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/rotm.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/rot.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/fortran.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/her2.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/swap.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/asum.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/config.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/wrappers.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/dotu.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/dot.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/axpy.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/iamax.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/syr2k.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/trsv.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/rotmg.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/gemm.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/trmv.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/rotg.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/trsm.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/mangling.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/herk.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/util.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/trmm.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/symm.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/copy.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/syrk.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/device_blas.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/her.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/syr2.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/her2k.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/flops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/batch_common.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/counter.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/gemv.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/hemm.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/syr.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/nrm2.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/scal.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/hemv.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/symv.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/ger.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/geru.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/device.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/include/blas/defines.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/cmake/blaspp/blasppTargets.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/cmake/blaspp/blasppTargets-release.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/cmake/blaspp/blasppConfig.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/cmake/blaspp/blasppConfigVersion.cmake
+
+===== [4/11] Fetching and configuring LAPACK++ (047cb8c999866f3b8558de7d5ea2165e108835b5) =====
+$ configure_lapackpp
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: $CAMPAIGN/gcc-13.4.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using CMAKE_INSTALL_PREFIX = $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install
+
+-- No CUDA support: gpu_backend = none
+
+-- No HIP/ROCm support: gpu_backend = none
+
+-- No oneMKL-SYCL device support: gpu_backend = none
+
+-- lapackpp_id = 047cb8c
+-- Check for BLAS++
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+   Found BLAS++: $CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/cmake/blaspp
+
+-- Looking for LAPACK libraries and options
+   In BLAS library                                  yes
+   Found LAPACK library in BLAS library
+-- Checking LAPACK version
+   LAPACK version 3.12.01 (31201)
+-- Checking for XBLAS
+   Found XBLAS
+-- Checking for LAPACKE library
+-- Checking for LAPACKE library -llapacke64
+-- Checking for LAPACKE library -llapacke
+   LAPACKE library not found. Tester cannot be built.
+-- Configuring done (2.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: $CAMPAIGN/RandNLA-abrik-paper/build/lapackpp-build
+
+===== [5/11] Building and installing LAPACK++ =====
+$ cmake --build $CAMPAIGN/RandNLA-abrik-paper/build/lapackpp-build -j 8 --target install
+[  0%] Building CXX object CMakeFiles/lapackpp.dir/src/bdsdc.cc.o
+[  0%] Building CXX object CMakeFiles/lapackpp.dir/src/bbcsd.cc.o
+[  1%] Building CXX object CMakeFiles/lapackpp.dir/src/bdsqr.cc.o
+[  1%] Building CXX object CMakeFiles/lapackpp.dir/src/disna.cc.o
+[  1%] Building CXX object CMakeFiles/lapackpp.dir/src/bdsvdx.cc.o
+[  1%] Building CXX object CMakeFiles/lapackpp.dir/src/gbbrd.cc.o
+[  1%] Building CXX object CMakeFiles/lapackpp.dir/src/gbcon.cc.o
+[  1%] Building CXX object CMakeFiles/lapackpp.dir/src/gbequ.cc.o
+[  2%] Building CXX object CMakeFiles/lapackpp.dir/src/gbequb.cc.o
+[  2%] Building CXX object CMakeFiles/lapackpp.dir/src/gbrfs.cc.o
+[  2%] Building CXX object CMakeFiles/lapackpp.dir/src/gbrfsx.cc.o
+[  2%] Building CXX object CMakeFiles/lapackpp.dir/src/gbsv.cc.o
+[  3%] Building CXX object CMakeFiles/lapackpp.dir/src/gbsvx.cc.o
+[  3%] Building CXX object CMakeFiles/lapackpp.dir/src/gbtrf.cc.o
+[  3%] Building CXX object CMakeFiles/lapackpp.dir/src/gbtrs.cc.o
+[  3%] Building CXX object CMakeFiles/lapackpp.dir/src/gebak.cc.o
+[  4%] Building CXX object CMakeFiles/lapackpp.dir/src/gebal.cc.o
+[  4%] Building CXX object CMakeFiles/lapackpp.dir/src/gebrd.cc.o
+[  4%] Building CXX object CMakeFiles/lapackpp.dir/src/gecon.cc.o
+[  4%] Building CXX object CMakeFiles/lapackpp.dir/src/geequ.cc.o
+[  5%] Building CXX object CMakeFiles/lapackpp.dir/src/geequb.cc.o
+[  5%] Building CXX object CMakeFiles/lapackpp.dir/src/gees.cc.o
+[  5%] Building CXX object CMakeFiles/lapackpp.dir/src/geesx.cc.o
+[  5%] Building CXX object CMakeFiles/lapackpp.dir/src/geev.cc.o
+[  6%] Building CXX object CMakeFiles/lapackpp.dir/src/gehrd.cc.o
+[  6%] Building CXX object CMakeFiles/lapackpp.dir/src/gelq.cc.o
+[  6%] Building CXX object CMakeFiles/lapackpp.dir/src/gelq2.cc.o
+[  6%] Building CXX object CMakeFiles/lapackpp.dir/src/gelqf.cc.o
+[  7%] Building CXX object CMakeFiles/lapackpp.dir/src/gels.cc.o
+[  7%] Building CXX object CMakeFiles/lapackpp.dir/src/gelsd.cc.o
+[  7%] Building CXX object CMakeFiles/lapackpp.dir/src/gelss.cc.o
+[  7%] Building CXX object CMakeFiles/lapackpp.dir/src/gelsy.cc.o
+[  8%] Building CXX object CMakeFiles/lapackpp.dir/src/gemlq.cc.o
+[  8%] Building CXX object CMakeFiles/lapackpp.dir/src/gemqr.cc.o
+[  8%] Building CXX object CMakeFiles/lapackpp.dir/src/gemqrt.cc.o
+[  8%] Building CXX object CMakeFiles/lapackpp.dir/src/geql2.cc.o
+[  9%] Building CXX object CMakeFiles/lapackpp.dir/src/geqlf.cc.o
+[  9%] Building CXX object CMakeFiles/lapackpp.dir/src/geqp3.cc.o
+[  9%] Building CXX object CMakeFiles/lapackpp.dir/src/geqr.cc.o
+[  9%] Building CXX object CMakeFiles/lapackpp.dir/src/geqr2.cc.o
+[ 10%] Building CXX object CMakeFiles/lapackpp.dir/src/geqrf.cc.o
+[ 10%] Building CXX object CMakeFiles/lapackpp.dir/src/geqrfp.cc.o
+[ 10%] Building CXX object CMakeFiles/lapackpp.dir/src/geqrt.cc.o
+[ 10%] Building CXX object CMakeFiles/lapackpp.dir/src/geqrt2.cc.o
+[ 11%] Building CXX object CMakeFiles/lapackpp.dir/src/geqrt3.cc.o
+[ 11%] Building CXX object CMakeFiles/lapackpp.dir/src/gerfs.cc.o
+[ 11%] Building CXX object CMakeFiles/lapackpp.dir/src/gerfsx.cc.o
+[ 11%] Building CXX object CMakeFiles/lapackpp.dir/src/gerq2.cc.o
+[ 12%] Building CXX object CMakeFiles/lapackpp.dir/src/gerqf.cc.o
+[ 12%] Building CXX object CMakeFiles/lapackpp.dir/src/gesdd.cc.o
+[ 12%] Building CXX object CMakeFiles/lapackpp.dir/src/gesv.cc.o
+[ 12%] Building CXX object CMakeFiles/lapackpp.dir/src/gesvd.cc.o
+[ 13%] Building CXX object CMakeFiles/lapackpp.dir/src/gesvdx.cc.o
+[ 13%] Building CXX object CMakeFiles/lapackpp.dir/src/gesvx.cc.o
+[ 13%] Building CXX object CMakeFiles/lapackpp.dir/src/getf2.cc.o
+[ 13%] Building CXX object CMakeFiles/lapackpp.dir/src/getrf.cc.o
+[ 14%] Building CXX object CMakeFiles/lapackpp.dir/src/getrf2.cc.o
+[ 14%] Building CXX object CMakeFiles/lapackpp.dir/src/getri.cc.o
+[ 14%] Building CXX object CMakeFiles/lapackpp.dir/src/getrs.cc.o
+[ 14%] Building CXX object CMakeFiles/lapackpp.dir/src/getsls.cc.o
+[ 15%] Building CXX object CMakeFiles/lapackpp.dir/src/ggbak.cc.o
+[ 15%] Building CXX object CMakeFiles/lapackpp.dir/src/ggbal.cc.o
+[ 15%] Building CXX object CMakeFiles/lapackpp.dir/src/gges.cc.o
+[ 15%] Building CXX object CMakeFiles/lapackpp.dir/src/gges3.cc.o
+[ 16%] Building CXX object CMakeFiles/lapackpp.dir/src/ggesx.cc.o
+[ 16%] Building CXX object CMakeFiles/lapackpp.dir/src/ggev.cc.o
+[ 16%] Building CXX object CMakeFiles/lapackpp.dir/src/ggev3.cc.o
+[ 16%] Building CXX object CMakeFiles/lapackpp.dir/src/ggglm.cc.o
+[ 17%] Building CXX object CMakeFiles/lapackpp.dir/src/gghrd.cc.o
+[ 17%] Building CXX object CMakeFiles/lapackpp.dir/src/gglse.cc.o
+[ 17%] Building CXX object CMakeFiles/lapackpp.dir/src/ggqrf.cc.o
+[ 17%] Building CXX object CMakeFiles/lapackpp.dir/src/ggrqf.cc.o
+[ 18%] Building CXX object CMakeFiles/lapackpp.dir/src/ggsvd3.cc.o
+[ 18%] Building CXX object CMakeFiles/lapackpp.dir/src/ggsvp3.cc.o
+[ 18%] Building CXX object CMakeFiles/lapackpp.dir/src/gtcon.cc.o
+[ 18%] Building CXX object CMakeFiles/lapackpp.dir/src/gtrfs.cc.o
+[ 19%] Building CXX object CMakeFiles/lapackpp.dir/src/gtsv.cc.o
+[ 19%] Building CXX object CMakeFiles/lapackpp.dir/src/gtsvx.cc.o
+[ 19%] Building CXX object CMakeFiles/lapackpp.dir/src/gttrf.cc.o
+[ 19%] Building CXX object CMakeFiles/lapackpp.dir/src/gttrs.cc.o
+[ 20%] Building CXX object CMakeFiles/lapackpp.dir/src/hbev_2stage.cc.o
+[ 20%] Building CXX object CMakeFiles/lapackpp.dir/src/hbevd_2stage.cc.o
+[ 20%] Building CXX object CMakeFiles/lapackpp.dir/src/hbev.cc.o
+[ 20%] Building CXX object CMakeFiles/lapackpp.dir/src/hbevd.cc.o
+[ 21%] Building CXX object CMakeFiles/lapackpp.dir/src/hbevx_2stage.cc.o
+[ 21%] Building CXX object CMakeFiles/lapackpp.dir/src/hbevx.cc.o
+[ 21%] Building CXX object CMakeFiles/lapackpp.dir/src/hbgst.cc.o
+[ 21%] Building CXX object CMakeFiles/lapackpp.dir/src/hbgv.cc.o
+[ 22%] Building CXX object CMakeFiles/lapackpp.dir/src/hbgvd.cc.o
+[ 22%] Building CXX object CMakeFiles/lapackpp.dir/src/hbgvx.cc.o
+[ 22%] Building CXX object CMakeFiles/lapackpp.dir/src/hbtrd.cc.o
+[ 22%] Building CXX object CMakeFiles/lapackpp.dir/src/hecon_rk.cc.o
+[ 23%] Building CXX object CMakeFiles/lapackpp.dir/src/hecon.cc.o
+[ 23%] Building CXX object CMakeFiles/lapackpp.dir/src/heequb.cc.o
+[ 23%] Building CXX object CMakeFiles/lapackpp.dir/src/heev_2stage.cc.o
+[ 23%] Building CXX object CMakeFiles/lapackpp.dir/src/heev.cc.o
+[ 24%] Building CXX object CMakeFiles/lapackpp.dir/src/heevd_2stage.cc.o
+[ 24%] Building CXX object CMakeFiles/lapackpp.dir/src/heevd.cc.o
+[ 24%] Building CXX object CMakeFiles/lapackpp.dir/src/heevr_2stage.cc.o
+[ 24%] Building CXX object CMakeFiles/lapackpp.dir/src/heevr.cc.o
+[ 25%] Building CXX object CMakeFiles/lapackpp.dir/src/heevx_2stage.cc.o
+[ 25%] Building CXX object CMakeFiles/lapackpp.dir/src/heevx.cc.o
+[ 25%] Building CXX object CMakeFiles/lapackpp.dir/src/hegst.cc.o
+[ 25%] Building CXX object CMakeFiles/lapackpp.dir/src/hegv_2stage.cc.o
+[ 26%] Building CXX object CMakeFiles/lapackpp.dir/src/hegv.cc.o
+[ 26%] Building CXX object CMakeFiles/lapackpp.dir/src/hegvd.cc.o
+[ 26%] Building CXX object CMakeFiles/lapackpp.dir/src/hegvx.cc.o
+[ 26%] Building CXX object CMakeFiles/lapackpp.dir/src/herfs.cc.o
+[ 27%] Building CXX object CMakeFiles/lapackpp.dir/src/herfsx.cc.o
+[ 27%] Building CXX object CMakeFiles/lapackpp.dir/src/hesv_aa.cc.o
+[ 27%] Building CXX object CMakeFiles/lapackpp.dir/src/hesv_rk.cc.o
+[ 27%] Building CXX object CMakeFiles/lapackpp.dir/src/hesv_rook.cc.o
+[ 28%] Building CXX object CMakeFiles/lapackpp.dir/src/hesv.cc.o
+[ 28%] Building CXX object CMakeFiles/lapackpp.dir/src/hesvx.cc.o
+[ 28%] Building CXX object CMakeFiles/lapackpp.dir/src/heswapr.cc.o
+[ 28%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrd_2stage.cc.o
+[ 29%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrd.cc.o
+[ 29%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrf_aa.cc.o
+[ 29%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrf_rk.cc.o
+[ 29%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrf_rook.cc.o
+[ 30%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrf.cc.o
+[ 30%] Building CXX object CMakeFiles/lapackpp.dir/src/hetri_rk.cc.o
+[ 30%] Building CXX object CMakeFiles/lapackpp.dir/src/hetri.cc.o
+[ 30%] Building CXX object CMakeFiles/lapackpp.dir/src/hetri2.cc.o
+[ 31%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrs_aa.cc.o
+[ 31%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrs_rk.cc.o
+[ 31%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrs_rook.cc.o
+[ 31%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrs.cc.o
+[ 32%] Building CXX object CMakeFiles/lapackpp.dir/src/hetrs2.cc.o
+[ 32%] Building CXX object CMakeFiles/lapackpp.dir/src/hfrk.cc.o
+[ 32%] Building CXX object CMakeFiles/lapackpp.dir/src/hgeqz.cc.o
+[ 32%] Building CXX object CMakeFiles/lapackpp.dir/src/hpcon.cc.o
+[ 33%] Building CXX object CMakeFiles/lapackpp.dir/src/hpev.cc.o
+[ 33%] Building CXX object CMakeFiles/lapackpp.dir/src/hpevd.cc.o
+[ 33%] Building CXX object CMakeFiles/lapackpp.dir/src/hpevx.cc.o
+[ 33%] Building CXX object CMakeFiles/lapackpp.dir/src/hpgst.cc.o
+[ 33%] Building CXX object CMakeFiles/lapackpp.dir/src/hpgv.cc.o
+[ 34%] Building CXX object CMakeFiles/lapackpp.dir/src/hpgvd.cc.o
+[ 34%] Building CXX object CMakeFiles/lapackpp.dir/src/hpgvx.cc.o
+[ 34%] Building CXX object CMakeFiles/lapackpp.dir/src/hprfs.cc.o
+[ 34%] Building CXX object CMakeFiles/lapackpp.dir/src/hpsv.cc.o
+[ 35%] Building CXX object CMakeFiles/lapackpp.dir/src/hpsvx.cc.o
+[ 35%] Building CXX object CMakeFiles/lapackpp.dir/src/hptrd.cc.o
+[ 35%] Building CXX object CMakeFiles/lapackpp.dir/src/hptrf.cc.o
+[ 35%] Building CXX object CMakeFiles/lapackpp.dir/src/hptri.cc.o
+[ 36%] Building CXX object CMakeFiles/lapackpp.dir/src/hptrs.cc.o
+[ 36%] Building CXX object CMakeFiles/lapackpp.dir/src/hseqr.cc.o
+[ 36%] Building CXX object CMakeFiles/lapackpp.dir/src/lacgv.cc.o
+[ 36%] Building CXX object CMakeFiles/lapackpp.dir/src/lacp2.cc.o
+[ 37%] Building CXX object CMakeFiles/lapackpp.dir/src/lacpy.cc.o
+[ 37%] Building CXX object CMakeFiles/lapackpp.dir/src/lae2.cc.o
+[ 37%] Building CXX object CMakeFiles/lapackpp.dir/src/laed4.cc.o
+[ 37%] Building CXX object CMakeFiles/lapackpp.dir/src/laev2.cc.o
+[ 38%] Building CXX object CMakeFiles/lapackpp.dir/src/lag2c.cc.o
+[ 38%] Building CXX object CMakeFiles/lapackpp.dir/src/lag2d.cc.o
+[ 38%] Building CXX object CMakeFiles/lapackpp.dir/src/lag2s.cc.o
+[ 38%] Building CXX object CMakeFiles/lapackpp.dir/src/lag2z.cc.o
+[ 39%] Building CXX object CMakeFiles/lapackpp.dir/src/lagge.cc.o
+[ 39%] Building CXX object CMakeFiles/lapackpp.dir/src/laghe.cc.o
+[ 39%] Building CXX object CMakeFiles/lapackpp.dir/src/lagsy.cc.o
+[ 39%] Building CXX object CMakeFiles/lapackpp.dir/src/langb.cc.o
+[ 40%] Building CXX object CMakeFiles/lapackpp.dir/src/lange.cc.o
+[ 40%] Building CXX object CMakeFiles/lapackpp.dir/src/langt.cc.o
+[ 40%] Building CXX object CMakeFiles/lapackpp.dir/src/lanhb.cc.o
+[ 40%] Building CXX object CMakeFiles/lapackpp.dir/src/lanhe.cc.o
+[ 41%] Building CXX object CMakeFiles/lapackpp.dir/src/lanhp.cc.o
+[ 41%] Building CXX object CMakeFiles/lapackpp.dir/src/lanhs.cc.o
+[ 41%] Building CXX object CMakeFiles/lapackpp.dir/src/lanht.cc.o
+[ 41%] Building CXX object CMakeFiles/lapackpp.dir/src/lansb.cc.o
+[ 42%] Building CXX object CMakeFiles/lapackpp.dir/src/lansp.cc.o
+[ 42%] Building CXX object CMakeFiles/lapackpp.dir/src/lanst.cc.o
+[ 42%] Building CXX object CMakeFiles/lapackpp.dir/src/lansy.cc.o
+[ 42%] Building CXX object CMakeFiles/lapackpp.dir/src/lantb.cc.o
+[ 43%] Building CXX object CMakeFiles/lapackpp.dir/src/lantp.cc.o
+[ 43%] Building CXX object CMakeFiles/lapackpp.dir/src/lantr.cc.o
+[ 43%] Building CXX object CMakeFiles/lapackpp.dir/src/lapmr.cc.o
+[ 43%] Building CXX object CMakeFiles/lapackpp.dir/src/lapmt.cc.o
+[ 44%] Building CXX object CMakeFiles/lapackpp.dir/src/lapy2.cc.o
+[ 44%] Building CXX object CMakeFiles/lapackpp.dir/src/lapy3.cc.o
+[ 44%] Building CXX object CMakeFiles/lapackpp.dir/src/larf.cc.o
+[ 44%] Building CXX object CMakeFiles/lapackpp.dir/src/larfb.cc.o
+[ 45%] Building CXX object CMakeFiles/lapackpp.dir/src/larfg.cc.o
+[ 45%] Building CXX object CMakeFiles/lapackpp.dir/src/larfgp.cc.o
+[ 45%] Building CXX object CMakeFiles/lapackpp.dir/src/larft.cc.o
+[ 45%] Building CXX object CMakeFiles/lapackpp.dir/src/larfx.cc.o
+[ 46%] Building CXX object CMakeFiles/lapackpp.dir/src/larfy.cc.o
+[ 46%] Building CXX object CMakeFiles/lapackpp.dir/src/larnv.cc.o
+[ 46%] Building CXX object CMakeFiles/lapackpp.dir/src/lartg.cc.o
+[ 46%] Building CXX object CMakeFiles/lapackpp.dir/src/lartgp.cc.o
+[ 47%] Building CXX object CMakeFiles/lapackpp.dir/src/lartgs.cc.o
+[ 47%] Building CXX object CMakeFiles/lapackpp.dir/src/lascl.cc.o
+[ 47%] Building CXX object CMakeFiles/lapackpp.dir/src/laset.cc.o
+[ 47%] Building CXX object CMakeFiles/lapackpp.dir/src/lasr.cc.o
+[ 48%] Building CXX object CMakeFiles/lapackpp.dir/src/lassq.cc.o
+[ 48%] Building CXX object CMakeFiles/lapackpp.dir/src/laswp.cc.o
+[ 48%] Building CXX object CMakeFiles/lapackpp.dir/src/lauum.cc.o
+[ 48%] Building CXX object CMakeFiles/lapackpp.dir/src/opgtr.cc.o
+[ 49%] Building CXX object CMakeFiles/lapackpp.dir/src/opmtr.cc.o
+[ 49%] Building CXX object CMakeFiles/lapackpp.dir/src/orcsd2by1.cc.o
+[ 49%] Building CXX object CMakeFiles/lapackpp.dir/src/orgbr.cc.o
+[ 49%] Building CXX object CMakeFiles/lapackpp.dir/src/orghr.cc.o
+[ 50%] Building CXX object CMakeFiles/lapackpp.dir/src/orglq.cc.o
+[ 50%] Building CXX object CMakeFiles/lapackpp.dir/src/orgql.cc.o
+[ 50%] Building CXX object CMakeFiles/lapackpp.dir/src/orgqr.cc.o
+[ 50%] Building CXX object CMakeFiles/lapackpp.dir/src/orgrq.cc.o
+[ 51%] Building CXX object CMakeFiles/lapackpp.dir/src/orgtr.cc.o
+[ 51%] Building CXX object CMakeFiles/lapackpp.dir/src/orhr_col.cc.o
+[ 51%] Building CXX object CMakeFiles/lapackpp.dir/src/ormbr.cc.o
+[ 51%] Building CXX object CMakeFiles/lapackpp.dir/src/ormhr.cc.o
+[ 52%] Building CXX object CMakeFiles/lapackpp.dir/src/ormlq.cc.o
+[ 52%] Building CXX object CMakeFiles/lapackpp.dir/src/ormql.cc.o
+[ 52%] Building CXX object CMakeFiles/lapackpp.dir/src/ormqr.cc.o
+[ 52%] Building CXX object CMakeFiles/lapackpp.dir/src/ormrq.cc.o
+[ 53%] Building CXX object CMakeFiles/lapackpp.dir/src/ormrz.cc.o
+[ 53%] Building CXX object CMakeFiles/lapackpp.dir/src/ormtr.cc.o
+[ 53%] Building CXX object CMakeFiles/lapackpp.dir/src/pbcon.cc.o
+[ 53%] Building CXX object CMakeFiles/lapackpp.dir/src/pbequ.cc.o
+[ 54%] Building CXX object CMakeFiles/lapackpp.dir/src/pbrfs.cc.o
+[ 54%] Building CXX object CMakeFiles/lapackpp.dir/src/pbstf.cc.o
+[ 54%] Building CXX object CMakeFiles/lapackpp.dir/src/pbsv.cc.o
+[ 54%] Building CXX object CMakeFiles/lapackpp.dir/src/pbsvx.cc.o
+[ 55%] Building CXX object CMakeFiles/lapackpp.dir/src/pbtrf.cc.o
+[ 55%] Building CXX object CMakeFiles/lapackpp.dir/src/pbtrs.cc.o
+[ 55%] Building CXX object CMakeFiles/lapackpp.dir/src/pftrf.cc.o
+[ 55%] Building CXX object CMakeFiles/lapackpp.dir/src/pftri.cc.o
+[ 56%] Building CXX object CMakeFiles/lapackpp.dir/src/pftrs.cc.o
+[ 56%] Building CXX object CMakeFiles/lapackpp.dir/src/pocon.cc.o
+[ 56%] Building CXX object CMakeFiles/lapackpp.dir/src/poequ.cc.o
+[ 56%] Building CXX object CMakeFiles/lapackpp.dir/src/poequb.cc.o
+[ 57%] Building CXX object CMakeFiles/lapackpp.dir/src/porfs.cc.o
+[ 57%] Building CXX object CMakeFiles/lapackpp.dir/src/porfsx.cc.o
+[ 57%] Building CXX object CMakeFiles/lapackpp.dir/src/posv.cc.o
+[ 57%] Building CXX object CMakeFiles/lapackpp.dir/src/posvx.cc.o
+[ 58%] Building CXX object CMakeFiles/lapackpp.dir/src/potf2.cc.o
+[ 58%] Building CXX object CMakeFiles/lapackpp.dir/src/potrf.cc.o
+[ 58%] Building CXX object CMakeFiles/lapackpp.dir/src/potrf2.cc.o
+[ 58%] Building CXX object CMakeFiles/lapackpp.dir/src/potri.cc.o
+[ 59%] Building CXX object CMakeFiles/lapackpp.dir/src/potrs.cc.o
+[ 59%] Building CXX object CMakeFiles/lapackpp.dir/src/ppcon.cc.o
+[ 59%] Building CXX object CMakeFiles/lapackpp.dir/src/ppequ.cc.o
+[ 59%] Building CXX object CMakeFiles/lapackpp.dir/src/pprfs.cc.o
+[ 60%] Building CXX object CMakeFiles/lapackpp.dir/src/ppsv.cc.o
+[ 60%] Building CXX object CMakeFiles/lapackpp.dir/src/ppsvx.cc.o
+[ 60%] Building CXX object CMakeFiles/lapackpp.dir/src/pptrf.cc.o
+[ 60%] Building CXX object CMakeFiles/lapackpp.dir/src/pptri.cc.o
+[ 61%] Building CXX object CMakeFiles/lapackpp.dir/src/pptrs.cc.o
+[ 61%] Building CXX object CMakeFiles/lapackpp.dir/src/pstrf.cc.o
+[ 61%] Building CXX object CMakeFiles/lapackpp.dir/src/ptcon.cc.o
+[ 61%] Building CXX object CMakeFiles/lapackpp.dir/src/pteqr.cc.o
+[ 62%] Building CXX object CMakeFiles/lapackpp.dir/src/ptrfs.cc.o
+[ 62%] Building CXX object CMakeFiles/lapackpp.dir/src/ptsv.cc.o
+[ 62%] Building CXX object CMakeFiles/lapackpp.dir/src/ptsvx.cc.o
+[ 62%] Building CXX object CMakeFiles/lapackpp.dir/src/pttrf.cc.o
+[ 63%] Building CXX object CMakeFiles/lapackpp.dir/src/pttrs.cc.o
+[ 63%] Building CXX object CMakeFiles/lapackpp.dir/src/sbev_2stage.cc.o
+[ 63%] Building CXX object CMakeFiles/lapackpp.dir/src/sbev.cc.o
+[ 63%] Building CXX object CMakeFiles/lapackpp.dir/src/sbevd_2stage.cc.o
+[ 64%] Building CXX object CMakeFiles/lapackpp.dir/src/sbevd.cc.o
+[ 64%] Building CXX object CMakeFiles/lapackpp.dir/src/sbevx_2stage.cc.o
+[ 64%] Building CXX object CMakeFiles/lapackpp.dir/src/sbevx.cc.o
+[ 64%] Building CXX object CMakeFiles/lapackpp.dir/src/sbgst.cc.o
+[ 65%] Building CXX object CMakeFiles/lapackpp.dir/src/sbgv.cc.o
+[ 65%] Building CXX object CMakeFiles/lapackpp.dir/src/sbgvd.cc.o
+[ 65%] Building CXX object CMakeFiles/lapackpp.dir/src/sbgvx.cc.o
+[ 65%] Building CXX object CMakeFiles/lapackpp.dir/src/sbtrd.cc.o
+[ 66%] Building CXX object CMakeFiles/lapackpp.dir/src/sfrk.cc.o
+[ 66%] Building CXX object CMakeFiles/lapackpp.dir/src/spcon.cc.o
+[ 66%] Building CXX object CMakeFiles/lapackpp.dir/src/spev.cc.o
+[ 66%] Building CXX object CMakeFiles/lapackpp.dir/src/spevd.cc.o
+[ 66%] Building CXX object CMakeFiles/lapackpp.dir/src/spevx.cc.o
+[ 67%] Building CXX object CMakeFiles/lapackpp.dir/src/spgst.cc.o
+[ 67%] Building CXX object CMakeFiles/lapackpp.dir/src/spgv.cc.o
+[ 67%] Building CXX object CMakeFiles/lapackpp.dir/src/spgvd.cc.o
+[ 67%] Building CXX object CMakeFiles/lapackpp.dir/src/spgvx.cc.o
+[ 68%] Building CXX object CMakeFiles/lapackpp.dir/src/sprfs.cc.o
+[ 68%] Building CXX object CMakeFiles/lapackpp.dir/src/spsv.cc.o
+[ 68%] Building CXX object CMakeFiles/lapackpp.dir/src/spsvx.cc.o
+[ 68%] Building CXX object CMakeFiles/lapackpp.dir/src/sptrd.cc.o
+[ 69%] Building CXX object CMakeFiles/lapackpp.dir/src/sptrf.cc.o
+[ 69%] Building CXX object CMakeFiles/lapackpp.dir/src/sptri.cc.o
+[ 69%] Building CXX object CMakeFiles/lapackpp.dir/src/sptrs.cc.o
+[ 69%] Building CXX object CMakeFiles/lapackpp.dir/src/stedc.cc.o
+[ 70%] Building CXX object CMakeFiles/lapackpp.dir/src/stegr.cc.o
+[ 70%] Building CXX object CMakeFiles/lapackpp.dir/src/stein.cc.o
+[ 70%] Building CXX object CMakeFiles/lapackpp.dir/src/stemr.cc.o
+[ 70%] Building CXX object CMakeFiles/lapackpp.dir/src/steqr.cc.o
+[ 71%] Building CXX object CMakeFiles/lapackpp.dir/src/sterf.cc.o
+[ 71%] Building CXX object CMakeFiles/lapackpp.dir/src/stev.cc.o
+[ 71%] Building CXX object CMakeFiles/lapackpp.dir/src/stevd.cc.o
+[ 71%] Building CXX object CMakeFiles/lapackpp.dir/src/stevr.cc.o
+[ 72%] Building CXX object CMakeFiles/lapackpp.dir/src/stevx.cc.o
+[ 72%] Building CXX object CMakeFiles/lapackpp.dir/src/sturm.cc.o
+[ 72%] Building CXX object CMakeFiles/lapackpp.dir/src/sycon.cc.o
+[ 72%] Building CXX object CMakeFiles/lapackpp.dir/src/sycon_rk.cc.o
+[ 73%] Building CXX object CMakeFiles/lapackpp.dir/src/syequb.cc.o
+[ 73%] Building CXX object CMakeFiles/lapackpp.dir/src/syev_2stage.cc.o
+[ 73%] Building CXX object CMakeFiles/lapackpp.dir/src/syev.cc.o
+[ 73%] Building CXX object CMakeFiles/lapackpp.dir/src/syevd_2stage.cc.o
+[ 74%] Building CXX object CMakeFiles/lapackpp.dir/src/syevd.cc.o
+[ 74%] Building CXX object CMakeFiles/lapackpp.dir/src/syevr_2stage.cc.o
+[ 74%] Building CXX object CMakeFiles/lapackpp.dir/src/syevr.cc.o
+[ 74%] Building CXX object CMakeFiles/lapackpp.dir/src/syevx_2stage.cc.o
+[ 75%] Building CXX object CMakeFiles/lapackpp.dir/src/syevx.cc.o
+[ 75%] Building CXX object CMakeFiles/lapackpp.dir/src/sygst.cc.o
+[ 75%] Building CXX object CMakeFiles/lapackpp.dir/src/sygv_2stage.cc.o
+[ 75%] Building CXX object CMakeFiles/lapackpp.dir/src/sygv.cc.o
+[ 76%] Building CXX object CMakeFiles/lapackpp.dir/src/sygvd.cc.o
+[ 76%] Building CXX object CMakeFiles/lapackpp.dir/src/sygvx.cc.o
+[ 76%] Building CXX object CMakeFiles/lapackpp.dir/src/syrfs.cc.o
+[ 76%] Building CXX object CMakeFiles/lapackpp.dir/src/syrfsx.cc.o
+[ 77%] Building CXX object CMakeFiles/lapackpp.dir/src/sysv_aa.cc.o
+[ 77%] Building CXX object CMakeFiles/lapackpp.dir/src/sysv_rk.cc.o
+[ 77%] Building CXX object CMakeFiles/lapackpp.dir/src/sysv_rook.cc.o
+[ 77%] Building CXX object CMakeFiles/lapackpp.dir/src/sysv.cc.o
+[ 78%] Building CXX object CMakeFiles/lapackpp.dir/src/sysvx.cc.o
+[ 78%] Building CXX object CMakeFiles/lapackpp.dir/src/syswapr.cc.o
+[ 78%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrd_2stage.cc.o
+[ 78%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrd.cc.o
+[ 79%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrf_aa.cc.o
+[ 79%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrf_rk.cc.o
+[ 79%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrf_rook.cc.o
+[ 79%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrf.cc.o
+[ 80%] Building CXX object CMakeFiles/lapackpp.dir/src/sytri_rk.cc.o
+[ 80%] Building CXX object CMakeFiles/lapackpp.dir/src/sytri.cc.o
+[ 80%] Building CXX object CMakeFiles/lapackpp.dir/src/sytri2.cc.o
+[ 80%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrs_aa.cc.o
+[ 81%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrs_rk.cc.o
+[ 81%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrs_rook.cc.o
+[ 81%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrs.cc.o
+[ 81%] Building CXX object CMakeFiles/lapackpp.dir/src/sytrs2.cc.o
+[ 82%] Building CXX object CMakeFiles/lapackpp.dir/src/tbcon.cc.o
+[ 82%] Building CXX object CMakeFiles/lapackpp.dir/src/tbrfs.cc.o
+[ 82%] Building CXX object CMakeFiles/lapackpp.dir/src/tbtrs.cc.o
+[ 82%] Building CXX object CMakeFiles/lapackpp.dir/src/tfsm.cc.o
+[ 83%] Building CXX object CMakeFiles/lapackpp.dir/src/tftri.cc.o
+[ 83%] Building CXX object CMakeFiles/lapackpp.dir/src/tfttp.cc.o
+[ 83%] Building CXX object CMakeFiles/lapackpp.dir/src/tfttr.cc.o
+[ 83%] Building CXX object CMakeFiles/lapackpp.dir/src/tgexc.cc.o
+[ 84%] Building CXX object CMakeFiles/lapackpp.dir/src/tgsen.cc.o
+[ 84%] Building CXX object CMakeFiles/lapackpp.dir/src/tgsja.cc.o
+[ 84%] Building CXX object CMakeFiles/lapackpp.dir/src/tgsyl.cc.o
+[ 84%] Building CXX object CMakeFiles/lapackpp.dir/src/tpcon.cc.o
+[ 85%] Building CXX object CMakeFiles/lapackpp.dir/src/tplqt.cc.o
+[ 85%] Building CXX object CMakeFiles/lapackpp.dir/src/tplqt2.cc.o
+[ 85%] Building CXX object CMakeFiles/lapackpp.dir/src/tpmlqt.cc.o
+[ 85%] Building CXX object CMakeFiles/lapackpp.dir/src/tpmqrt.cc.o
+[ 86%] Building CXX object CMakeFiles/lapackpp.dir/src/tpqrt.cc.o
+[ 86%] Building CXX object CMakeFiles/lapackpp.dir/src/tpqrt2.cc.o
+[ 86%] Building CXX object CMakeFiles/lapackpp.dir/src/tprfs.cc.o
+[ 86%] Building CXX object CMakeFiles/lapackpp.dir/src/tprfb.cc.o
+[ 87%] Building CXX object CMakeFiles/lapackpp.dir/src/tptri.cc.o
+[ 87%] Building CXX object CMakeFiles/lapackpp.dir/src/tptrs.cc.o
+[ 87%] Building CXX object CMakeFiles/lapackpp.dir/src/tpttf.cc.o
+[ 87%] Building CXX object CMakeFiles/lapackpp.dir/src/tpttr.cc.o
+[ 88%] Building CXX object CMakeFiles/lapackpp.dir/src/trcon.cc.o
+[ 88%] Building CXX object CMakeFiles/lapackpp.dir/src/trevc.cc.o
+[ 88%] Building CXX object CMakeFiles/lapackpp.dir/src/trevc3.cc.o
+[ 88%] Building CXX object CMakeFiles/lapackpp.dir/src/trexc.cc.o
+[ 89%] Building CXX object CMakeFiles/lapackpp.dir/src/trrfs.cc.o
+[ 89%] Building CXX object CMakeFiles/lapackpp.dir/src/trsen.cc.o
+[ 89%] Building CXX object CMakeFiles/lapackpp.dir/src/trtri.cc.o
+[ 89%] Building CXX object CMakeFiles/lapackpp.dir/src/trtrs.cc.o
+[ 90%] Building CXX object CMakeFiles/lapackpp.dir/src/trttf.cc.o
+[ 90%] Building CXX object CMakeFiles/lapackpp.dir/src/trttp.cc.o
+[ 90%] Building CXX object CMakeFiles/lapackpp.dir/src/tzrzf.cc.o
+[ 90%] Building CXX object CMakeFiles/lapackpp.dir/src/ungbr.cc.o
+[ 91%] Building CXX object CMakeFiles/lapackpp.dir/src/unghr.cc.o
+[ 91%] Building CXX object CMakeFiles/lapackpp.dir/src/unglq.cc.o
+[ 91%] Building CXX object CMakeFiles/lapackpp.dir/src/ungql.cc.o
+[ 91%] Building CXX object CMakeFiles/lapackpp.dir/src/ungqr.cc.o
+[ 92%] Building CXX object CMakeFiles/lapackpp.dir/src/ungrq.cc.o
+[ 92%] Building CXX object CMakeFiles/lapackpp.dir/src/ungtr.cc.o
+[ 92%] Building CXX object CMakeFiles/lapackpp.dir/src/unhr_col.cc.o
+[ 92%] Building CXX object CMakeFiles/lapackpp.dir/src/unmbr.cc.o
+[ 93%] Building CXX object CMakeFiles/lapackpp.dir/src/unmhr.cc.o
+[ 93%] Building CXX object CMakeFiles/lapackpp.dir/src/unmlq.cc.o
+[ 93%] Building CXX object CMakeFiles/lapackpp.dir/src/unmql.cc.o
+[ 93%] Building CXX object CMakeFiles/lapackpp.dir/src/unmqr.cc.o
+[ 94%] Building CXX object CMakeFiles/lapackpp.dir/src/unmrq.cc.o
+[ 94%] Building CXX object CMakeFiles/lapackpp.dir/src/unmrz.cc.o
+[ 94%] Building CXX object CMakeFiles/lapackpp.dir/src/unmtr.cc.o
+[ 94%] Building CXX object CMakeFiles/lapackpp.dir/src/upgtr.cc.o
+[ 95%] Building CXX object CMakeFiles/lapackpp.dir/src/upmtr.cc.o
+[ 95%] Building CXX object CMakeFiles/lapackpp.dir/src/util.cc.o
+[ 95%] Building CXX object CMakeFiles/lapackpp.dir/src/version.cc.o
+[ 95%] Building CXX object CMakeFiles/lapackpp.dir/src/cuda/cuda_common.cc.o
+[ 96%] Building CXX object CMakeFiles/lapackpp.dir/src/cuda/cuda_geqrf.cc.o
+[ 96%] Building CXX object CMakeFiles/lapackpp.dir/src/cuda/cuda_getrf.cc.o
+[ 96%] Building CXX object CMakeFiles/lapackpp.dir/src/cuda/cuda_potrf.cc.o
+[ 96%] Building CXX object CMakeFiles/lapackpp.dir/src/cuda/cuda_heevd.cc.o
+[ 97%] Building CXX object CMakeFiles/lapackpp.dir/src/rocm/rocm_geqrf.cc.o
+[ 97%] Building CXX object CMakeFiles/lapackpp.dir/src/rocm/rocm_getrf.cc.o
+[ 97%] Building CXX object CMakeFiles/lapackpp.dir/src/rocm/rocm_potrf.cc.o
+[ 97%] Building CXX object CMakeFiles/lapackpp.dir/src/rocm/rocm_heevd.cc.o
+[ 98%] Building CXX object CMakeFiles/lapackpp.dir/src/onemkl/onemkl_geqrf.cc.o
+[ 98%] Building CXX object CMakeFiles/lapackpp.dir/src/onemkl/onemkl_getrf.cc.o
+[ 98%] Building CXX object CMakeFiles/lapackpp.dir/src/onemkl/onemkl_potrf.cc.o
+[ 98%] Building CXX object CMakeFiles/lapackpp.dir/src/onemkl/onemkl_heevd.cc.o
+[ 99%] Building CXX object CMakeFiles/lapackpp.dir/src/stub/stub_geqrf.cc.o
+[ 99%] Building CXX object CMakeFiles/lapackpp.dir/src/stub/stub_getrf.cc.o
+[ 99%] Building CXX object CMakeFiles/lapackpp.dir/src/stub/stub_potrf.cc.o
+[ 99%] Building CXX object CMakeFiles/lapackpp.dir/src/stub/stub_heevd.cc.o
+[100%] Linking CXX shared library liblapackpp.so
+[100%] Built target lapackpp
+Install the project...
+-- Install configuration: "Release"
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/liblapackpp.so.2.0.0
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/liblapackpp.so.2
+-- Set non-toolchain portion of runtime path of "$CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/liblapackpp.so.2.0.0" to "$CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib"
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/liblapackpp.so
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/fortran.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/config.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/wrappers.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/mangling.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/util.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/flops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/device.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/include/lapack/defines.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/cmake/lapackpp/lapackppTargets.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/cmake/lapackpp/lapackppTargets-release.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/cmake/lapackpp/lapackppConfig.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/cmake/lapackpp/lapackppConfigVersion.cmake
+
+===== [6/11] Fetching Random123 (v1.14.0) =====
+$ clone_pinned https://github.com/DEShawResearch/Random123.git $CAMPAIGN/RandNLA-abrik-paper/install/random123 v1.14.0
+
+===== [7/11] Configuring RandLAPACK =====
+$ cmake -S $CAMPAIGN/RandLAPACK-abrik-paper -B $CAMPAIGN/RandNLA-abrik-paper/build/RandLAPACK-build -DCMAKE_BUILD_TYPE=Release -DRequireCUDA=OFF -Dlapackpp_DIR=$CAMPAIGN/RandNLA-abrik-paper/install/lapackpp-mkl-cpu-install/lib/cmake/lapackpp -Dblaspp_DIR=$CAMPAIGN/RandNLA-abrik-paper/install/blaspp-mkl-cpu-install/lib/cmake/blaspp -DRandom123_DIR=$CAMPAIGN/RandNLA-abrik-paper/install/random123/include/ -DCMAKE_INSTALL_PREFIX=$CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON -DBUILD_TESTS=OFF -DRandLAPACK_BUILD_TESTS=ON
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: $CAMPAIGN/gcc-13.4.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- CUDA support not required.
+-- Checking for OpenMP ...
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Checking for OpenMP ... TRUE
+-- RandLAPACK_VERSION_MAJOR=0
+-- RandLAPACK_VERSION_MINOR=1
+-- RandLAPACK_VERSION_PATCH=0
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- The C compiler identification is GNU 13.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: $CAMPAIGN/gcc-13.4.0/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+--
+-- RandBLAS version information
+--   The nominal version number is 1.1.0.
+--   The commit hash for the current RandBLAS source code is c8882c5.
+--   There have been 58 commits since the nominal version was assigned.
+--
+-- Found Random123: $CAMPAIGN/RandNLA-abrik-paper/install/random123/include
+-- Checking for OpenMP ...
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Checking for OpenMP ... TRUE
+-- Checking for MKL sparse BLAS ...
+-- Checking for MKL sparse BLAS ... FALSE
+--
+-- ---- RandBLAS configuration summary ----
+--   version            1.1.0 (c8882c5)
+--   build type         Release
+--   C++ standard       20
+--   install prefix     $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install
+--   BLAS++             non-MKL, ILP64 (64-bit BLAS integers)
+--   OpenMP             enabled
+--   MKL sparse BLAS    unavailable: BLAS++ was not built against MKL
+--   tests              not built (BUILD_TESTS=OFF)
+--   address sanitizer  OFF
+-- ----------------------------------------
+--
+-- Checking for regression tests ...
+-- Could NOT find GTest (missing: GTEST_LIBRARY GTEST_INCLUDE_DIR GTEST_MAIN_LIBRARY)
+CMake Warning at test/CMakeLists.txt:115 (message):
+  GTest not found - tests will be disabled.  Install GTest to enable
+  regression tests.
+
+
+-- Checking for regression tests ... FALSE
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_INSTALL_RPATH_USE_LINK_PATH
+
+
+-- Build files have been written to: $CAMPAIGN/RandNLA-abrik-paper/build/RandLAPACK-build
+
+===== [8/11] Building and installing RandLAPACK =====
+$ cmake --build $CAMPAIGN/RandNLA-abrik-paper/build/RandLAPACK-build -j 8 --target install
+Install the project...
+-- Install configuration: "Release"
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/config.h
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS.hh
+-- Up-to-date: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/skge.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/dense_skops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_skops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sksy.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/util.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/exceptions.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/random_gen.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/compilers.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/skve.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/spmm_dispatch.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/coo_matrix.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/csr_spmm_impl.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/coo_spmm_impl.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/sksp.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/csc_trsm_impl.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/conversions.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/csr_trsm_impl.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/csc_matrix.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/trsm_dispatch.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/csc_spmm_impl.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/csr_matrix.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/base.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/sparse_data/mkl_spmm_impl.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/comparison.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/linops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/lapack_like.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/samplers.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/benchmarking.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/sparse_data.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/testing/stats.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandBLAS/base.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandBLAS/RandBLAS.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandBLAS/FindRandom123.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandBLAS/RuntimeDLLs.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandBLAS/RandBLASConfig.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandBLAS/RandBLASConfigVersion.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/rl_config.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK.hh
+-- Up-to-date: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/gpu_functions
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/gpu_functions/rl_cuda_kernels.cuh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/gpu_functions/rl_cuda_macros.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/rl_exceptions.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/rl_blaspp.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_qb.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_determiter.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_cholqr.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_preconditioners.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_lsqr.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_syps.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_bk.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_orth.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_syrf.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_rpchol.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_restarted_pcg_ne.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_pcg_inner.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_rs.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/comps/rl_rf.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_vstack_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_transposed_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_sparse_views.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_sym_linops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_materialize.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_power_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_concepts.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_scaled_identity_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_composite_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_linops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_downdatable_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_dense_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_svd_residual.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/linops/rl_sparse_linop.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/rl_lapackpp.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/misc
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/misc/rl_pdkernels.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/misc/rl_util.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/misc/rl_thread_caps.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_iter_refine_lsq.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_scholqr3_linops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_cholqr_linops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_cqrrpt.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_krill.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_hqrrp.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_abrik.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_cqrrt.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_bqrrp.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_bqrrp_gpu.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_blendenpik.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_revd2.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_rsvd.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_cqrrpt_gpu.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/drivers/rl_cqrrt_linops.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/testing
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/testing/rl_memory_tracker.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/testing/rl_test_utils.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/testing/rl_gen.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/include/RandLAPACK/testing/rl_matrix_io.hh
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandLAPACK/RandLAPACKTargets.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandLAPACK/RandLAPACKConfig.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandLAPACK/RandLAPACKConfigVersion.cmake
+-- Installing: $CAMPAIGN/RandNLA-abrik-paper/install/RandLAPACK-install/lib/cmake/RandLAPACK/rl_runtime_dlls.cmake
+
+===== [9/11] Verifying the install links and runs =====
+$ verify_install
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: $CAMPAIGN/gcc-13.4.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- Found Random123: $CAMPAIGN/RandNLA-abrik-paper/install/random123/include
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: $CAMPAIGN/RandNLA-abrik-paper/build/conftest/build
+[ 50%] Building CXX object CMakeFiles/conftest.dir/conftest.cc.o
+[100%] Linking CXX executable conftest
+[100%] Built target conftest
+blas_ilp64=1
+OK
+
+===== [10/11] Configuring benchmarks =====
+$ configure_subproject benchmark $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: $CAMPAIGN/gcc-13.4.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Checking for OpenMP ...
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Checking for OpenMP ... TRUE
+-- Checking for RandLAPACK ...
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- Found Random123: $CAMPAIGN/RandNLA-abrik-paper/install/random123/include
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Done checking for RandLAPACK.
+-- Checking for CUDA ...
+-- Checking for CUDA ... FALSE
+-- The C compiler identification is GNU 13.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: $CAMPAIGN/gcc-13.4.0/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+--
+-- Configured Eigen 5.0.1
+--
+fast_matrix_market version 1.7.7
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test from_chars_int_supported
+-- Performing Test from_chars_int_supported - Success
+-- Performing Test from_chars_double_supported
+-- Performing Test from_chars_double_supported - Success
+-- Performing Test from_chars_long_double_supported
+-- Performing Test from_chars_long_double_supported - Success
+-- Performing Test to_chars_int_supported
+-- Performing Test to_chars_int_supported - Success
+-- Performing Test to_chars_double_supported
+-- Performing Test to_chars_double_supported - Success
+-- Performing Test to_chars_long_double_supported
+-- Performing Test to_chars_long_double_supported - Success
+std::from_chars<int> detected.
+std::to_chars<int> detected.
+std::to_chars<double> detected.
+std::to_chars<long double> detected.
+Using fast_float
+Using Dragonbox
+Using ryu
+-- RandLAPACK: added GEMM_flop_count benchmark
+-- RandLAPACK: added LAPACK_flop_count benchmark
+-- RandLAPACK: added Chol_check benchmark
+-- RandLAPACK: added convert_time benchmark
+-- RandLAPACK: added Gemm_vs_ormqr benchmark
+-- RandLAPACK: added basic_blas_speed benchmark
+-- RandLAPACK: added CQRRPT_speed_comparisons benchmark
+-- RandLAPACK: added CQRRPT_runtime_breakdown benchmark
+-- RandLAPACK: added CQRRPT_pivot_quality benchmark
+-- RandLAPACK: added CQRRPT_error_analysis benchmark
+-- RandLAPACK: added find_test_mat_spectrum benchmark
+-- RandLAPACK: added BQRRP_speed_comparisons_block_size benchmark
+-- RandLAPACK: added BQRRP_speed_comparisons_mat_size benchmark
+-- RandLAPACK: added BQRRP_runtime_breakdown benchmark
+-- RandLAPACK: added BQRRP_pivot_quality benchmark
+-- RandLAPACK: added HQRRP_runtime_breakdown benchmark
+-- RandLAPACK: added BQRRP_subroutines_speed benchmark
+-- RandLAPACK: added BQRRP_error_analysis benchmark
+-- RandLAPACK: added HQRRP_sanity_check benchmark
+-- RandLAPACK: added CQRRTO_linop_basic benchmark
+-- RandLAPACK: added CQRRTO_linop_applications benchmark
+-- RandBLAS has no MKL support; skipping toeplitz_ls_benchmark
+-- RandLAPACK: added ABRIK_runtime_breakdown benchmark
+-- RandLAPACK: added ABRIK_speed_comparisons benchmark
+-- RandLAPACK: added ABRIK_accuracy_analysis benchmark
+-- RandLAPACK: added ABRIK_adaptive_hard benchmark
+-- RandLAPACK: added ABRIK_orth_pilot benchmark
+-- Skipping GPU benchmarks (no CUDA toolkit, or RandLAPACK was built without CUDA)
+-- Configuring done (6.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build
+
+===== [11/11] Building benchmarks =====
+$ cmake --build $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build -j 8
+[  1%] Building CXX object CMakeFiles/GEMM_flop_count.dir/bench_general/GEMM_flop_count.cc.o
+[  5%] Building CXX object CMakeFiles/LAPACK_flop_count.dir/bench_general/LAPACK_flop_count.cc.o
+[  5%] Building CXX object CMakeFiles/Chol_check.dir/bench_general/Chol_check.cc.o
+[  6%] Building CXX object CMakeFiles/convert_time.dir/bench_general/convert_time.cc.o
+[  8%] Building CXX object CMakeFiles/Gemm_vs_ormqr.dir/bench_general/Gemm_vs_ormqr.cc.o
+[ 10%] Building CXX object CMakeFiles/basic_blas_speed.dir/bench_general/basic_blas_speed.cc.o
+[ 12%] Building CXX object CMakeFiles/CQRRPT_runtime_breakdown.dir/bench_CQRRPT/CQRRPT_runtime_breakdown.cc.o
+[ 13%] Building CXX object CMakeFiles/CQRRPT_speed_comparisons.dir/bench_CQRRPT/CQRRPT_speed_comparisons.cc.o
+[ 15%] Linking CXX executable convert_time
+[ 15%] Built target convert_time
+[ 17%] Building CXX object CMakeFiles/CQRRPT_pivot_quality.dir/bench_CQRRPT/CQRRPT_pivot_quality.cc.o
+[ 18%] Linking CXX executable Chol_check
+[ 18%] Built target Chol_check
+[ 20%] Building CXX object CMakeFiles/CQRRPT_error_analysis.dir/bench_CQRRPT/CQRRPT_error_analysis.cc.o
+[ 22%] Linking CXX executable Gemm_vs_ormqr
+[ 24%] Linking CXX executable GEMM_flop_count
+[ 24%] Built target Gemm_vs_ormqr
+[ 25%] Building CXX object CMakeFiles/find_test_mat_spectrum.dir/bench_BQRRP/find_test_mat_spectrum.cc.o
+[ 25%] Built target GEMM_flop_count
+[ 27%] Building CXX object CMakeFiles/BQRRP_speed_comparisons_block_size.dir/bench_BQRRP/BQRRP_speed_comparisons_block_size.cc.o
+[ 29%] Linking CXX executable basic_blas_speed
+[ 31%] Linking CXX executable LAPACK_flop_count
+[ 31%] Built target basic_blas_speed
+[ 32%] Building CXX object CMakeFiles/BQRRP_speed_comparisons_mat_size.dir/bench_BQRRP/BQRRP_speed_comparisons_mat_size.cc.o
+[ 32%] Built target LAPACK_flop_count
+[ 34%] Building CXX object CMakeFiles/BQRRP_runtime_breakdown.dir/bench_BQRRP/BQRRP_runtime_breakdown.cc.o
+[ 36%] Linking CXX executable CQRRPT_runtime_breakdown
+[ 37%] Linking CXX executable CQRRPT_speed_comparisons
+[ 37%] Built target CQRRPT_runtime_breakdown
+[ 39%] Building CXX object CMakeFiles/BQRRP_pivot_quality.dir/bench_BQRRP/BQRRP_pivot_quality.cc.o
+[ 39%] Built target CQRRPT_speed_comparisons
+[ 41%] Building CXX object CMakeFiles/HQRRP_runtime_breakdown.dir/bench_BQRRP/HQRRP_runtime_breakdown.cc.o
+[ 43%] Linking CXX executable CQRRPT_pivot_quality
+[ 44%] Linking CXX executable find_test_mat_spectrum
+[ 44%] Built target CQRRPT_pivot_quality
+[ 46%] Building CXX object CMakeFiles/BQRRP_subroutines_speed.dir/bench_BQRRP/BQRRP_subroutines_speed.cc.o
+[ 46%] Built target find_test_mat_spectrum
+[ 48%] Linking CXX executable BQRRP_speed_comparisons_mat_size
+[ 50%] Building CXX object CMakeFiles/BQRRP_error_analysis.dir/bench_BQRRP/BQRRP_error_analysis.cc.o
+[ 51%] Linking CXX executable CQRRPT_error_analysis
+[ 53%] Linking CXX executable BQRRP_speed_comparisons_block_size
+[ 53%] Built target BQRRP_speed_comparisons_mat_size
+[ 55%] Building CXX object CMakeFiles/HQRRP_sanity_check.dir/bench_BQRRP/HQRRP_sanity_check.cc.o
+[ 55%] Built target CQRRPT_error_analysis
+[ 56%] Building C object $CAMPAIGN/RandNLA-abrik-paper/build/fetchcontent-cache/fast_matrix_market-build/dependencies/ryu/CMakeFiles/ryu.dir/ryu/f2s.c.o
+[ 56%] Built target BQRRP_speed_comparisons_block_size
+[ 58%] Building CXX object $CAMPAIGN/RandNLA-abrik-paper/build/fetchcontent-cache/fast_matrix_market-build/dependencies/dragonbox/CMakeFiles/dragonbox_to_chars.dir/source/dragonbox_to_chars.cpp.o
+[ 60%] Building C object $CAMPAIGN/RandNLA-abrik-paper/build/fetchcontent-cache/fast_matrix_market-build/dependencies/ryu/CMakeFiles/ryu.dir/ryu/d2s.c.o
+[ 62%] Linking CXX static library libdragonbox_to_chars.a
+[ 63%] Linking CXX executable BQRRP_runtime_breakdown
+[ 63%] Built target dragonbox_to_chars
+[ 65%] Building CXX object CMakeFiles/ABRIK_orth_pilot.dir/bench_ABRIK/ABRIK_orth_pilot.cc.o
+[ 67%] Building C object $CAMPAIGN/RandNLA-abrik-paper/build/fetchcontent-cache/fast_matrix_market-build/dependencies/ryu/CMakeFiles/ryu.dir/ryu/d2fixed.c.o
+[ 67%] Built target BQRRP_runtime_breakdown
+[ 68%] Linking C static library libryu.a
+[ 68%] Built target ryu
+[ 70%] Building CXX object CMakeFiles/CQRRTO_linop_basic.dir/bench_CQRRTO_linops/CQRRTO_linop_basic.cc.o
+[ 72%] Building CXX object CMakeFiles/CQRRTO_linop_applications.dir/bench_CQRRTO_linops/CQRRTO_linop_applications.cc.o
+[ 74%] Linking CXX executable BQRRP_pivot_quality
+[ 74%] Built target BQRRP_pivot_quality
+[ 75%] Linking CXX executable HQRRP_runtime_breakdown
+[ 77%] Building CXX object CMakeFiles/ABRIK_runtime_breakdown.dir/bench_ABRIK/ABRIK_runtime_breakdown.cc.o
+[ 77%] Built target HQRRP_runtime_breakdown
+[ 79%] Building CXX object CMakeFiles/ABRIK_speed_comparisons.dir/bench_ABRIK/ABRIK_speed_comparisons.cc.o
+[ 81%] Linking CXX executable HQRRP_sanity_check
+[ 81%] Built target HQRRP_sanity_check
+[ 82%] Building CXX object CMakeFiles/ABRIK_accuracy_analysis.dir/bench_ABRIK/ABRIK_accuracy_analysis.cc.o
+[ 84%] Linking CXX executable BQRRP_error_analysis
+[ 86%] Linking CXX executable BQRRP_subroutines_speed
+[ 86%] Built target BQRRP_subroutines_speed
+[ 87%] Building CXX object CMakeFiles/ABRIK_adaptive_hard.dir/bench_ABRIK/ABRIK_adaptive_hard.cc.o
+[ 87%] Built target BQRRP_error_analysis
+[ 89%] Linking CXX executable ABRIK_orth_pilot
+[ 89%] Built target ABRIK_orth_pilot
+[ 91%] Linking CXX executable CQRRTO_linop_basic
+[ 91%] Built target CQRRTO_linop_basic
+[ 93%] Linking CXX executable ABRIK_runtime_breakdown
+[ 94%] Linking CXX executable ABRIK_accuracy_analysis
+[ 94%] Built target ABRIK_runtime_breakdown
+[ 94%] Built target ABRIK_accuracy_analysis
+[ 96%] Linking CXX executable ABRIK_adaptive_hard
+[ 96%] Built target ABRIK_adaptive_hard
+[ 98%] Linking CXX executable CQRRTO_linop_applications
+[ 98%] Built target CQRRTO_linop_applications
+[100%] Linking CXX executable ABRIK_speed_comparisons
+[100%] Built target ABRIK_speed_comparisons

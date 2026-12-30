@@ -1,0 +1,6 @@
+export OMP_NUM_THREADS=64 MKL_NUM_THREADS=64 OMP_PLACES=cores OMP_PROC_BIND=spread OMP_DYNAMIC=FALSE MKL_DYNAMIC=FALSE OMP_MAX_ACTIVE_LEVELS=1
+export RANDLAPACK_GIT_COMMIT=b6be9f949eec3a97c8976f704a04980fd88aa3a7
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -5 16 512 400 5 1 4 1 1.25
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -5 16 512 512 5 1 4 1 2
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -10 16 512 512 5 1 4 1 2
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -10 16 512 400 5 1 4 1 1.25

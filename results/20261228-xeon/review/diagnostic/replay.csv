@@ -1,0 +1,4 @@
+run,requested_rank,returned_k,products,solver_return,RF_chol_fail,QB_chol_fail,output_triplets_available
+0,10000,9984,39984,6,1,0,0
+2,10000,9984,39984,6,1,0,0
+3,10000,9984,39984,6,1,0,0

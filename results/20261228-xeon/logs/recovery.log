@@ -1,0 +1,24 @@
+Waiting for the two fixed-budget sweeps before four additional configurations. 2026-12-29T16:34:48Z
+Recovery preflight 2026-12-29T19:19:39Z
+Distinct physical cores: 64, per socket: 32, 32
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T19:19:40.886248+00:00 Starting recovered-cc3-b8-p1024
+2026-12-29T20:21:49.411767+00:00 Completed recovered-cc3-b8-p1024 exit 0 seconds 3728.5
+2026-12-29T20:21:49.414336+00:00 recovered-cc3-b8-p1024 6 rows verified
+2026-12-29T20:21:49.414401+00:00 recovered-cc3-b8-p1024 memory after {'MemTotal_KiB': 528013348, 'MemAvailable_KiB': 510344496, 'SwapTotal_KiB': 8388604, 'SwapFree_KiB': 8388604, 'Committed_AS_KiB': 341656, 'pswpin': 0, 'pswpout': 0, 'oom_kill': 0}
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T20:21:49.570768+00:00 Starting recovered-cc3-b16-p512
+2026-12-29T21:13:03.878300+00:00 Completed recovered-cc3-b16-p512 exit 0 seconds 3074.3
+2026-12-29T21:13:03.880464+00:00 recovered-cc3-b16-p512 6 rows verified
+2026-12-29T21:13:03.880528+00:00 recovered-cc3-b16-p512 memory after {'MemTotal_KiB': 528013348, 'MemAvailable_KiB': 510578108, 'SwapTotal_KiB': 8388604, 'SwapFree_KiB': 8388604, 'Committed_AS_KiB': 341664, 'pswpin': 0, 'pswpout': 0, 'oom_kill': 0}
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T21:13:04.038534+00:00 Starting recovered-cc3-b32-p256
+2026-12-29T22:18:54.143660+00:00 Completed recovered-cc3-b32-p256 exit 0 seconds 3950.1
+2026-12-29T22:18:54.145805+00:00 recovered-cc3-b32-p256 6 rows verified
+2026-12-29T22:18:54.145867+00:00 recovered-cc3-b32-p256 memory after {'MemTotal_KiB': 528013348, 'MemAvailable_KiB': 510419964, 'SwapTotal_KiB': 8388604, 'SwapFree_KiB': 8388604, 'Committed_AS_KiB': 341664, 'pswpin': 0, 'pswpout': 0, 'oom_kill': 0}
+WARNING: verify the CPU against Table 1 before quoting these times.
+2026-12-29T22:18:54.298746+00:00 Starting recovered-cc3-b16-p1024
+2026-12-30T00:50:58.227001+00:00 Completed recovered-cc3-b16-p1024 exit 0 seconds 9123.9
+2026-12-30T00:50:58.229128+00:00 recovered-cc3-b16-p1024 6 rows verified
+2026-12-30T00:50:58.229191+00:00 recovered-cc3-b16-p1024 memory after {'MemTotal_KiB': 528013348, 'MemAvailable_KiB': 510101860, 'SwapTotal_KiB': 8388604, 'SwapFree_KiB': 8388604, 'Committed_AS_KiB': 497460, 'pswpin': 0, 'pswpout': 0, 'oom_kill': 0}
+2026-12-30T00:50:58.229258+00:00 Finished recovery. Failed stages: []

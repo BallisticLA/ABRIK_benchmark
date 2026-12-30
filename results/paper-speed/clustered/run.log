@@ -1,0 +1,466 @@
+
+########## Run 1/5 ##########
+
+=== ABRIK b=4 (run 0) ===
+  mv_req=4  mv_actual=8  err=5.336167e-01  t=27082 us  [budget]
+  mv_req=8  mv_actual=12  err=3.836207e-01  t=57264 us  [budget]
+  mv_req=16  mv_actual=20  err=7.876755e-01  t=125400 us  [budget]
+  mv_req=32  mv_actual=36  err=5.245475e-01  t=272069 us  [budget]
+  mv_req=64  mv_actual=68  err=1.972252e-01  t=566197 us  [budget]
+  mv_req=128  mv_actual=132  err=7.431365e-02  t=1152726 us  [budget]
+  mv_req=256  mv_actual=260  err=2.754595e-02  t=2402096 us  [budget]
+  mv_req=512  mv_actual=516  err=1.022996e-02  t=5130631 us  [budget]
+  mv_req=1024  mv_actual=1028  err=3.571416e-03  t=12604373 us  [budget]
+  mv_req=2048  mv_actual=2052  err=1.316901e-03  t=28007290 us  [budget]
+  mv_req=4096  mv_actual=4100  err=4.329415e-04  t=60576680 us  [budget]
+  mv_req=8192  mv_actual=8196  err=1.475151e-04  t=138068989 us  [budget]
+  mv_req=16384  mv_actual=16388  err=2.207825e-05  t=345895167 us  [budget]
+  mv_req=20000  mv_actual=20004  err=1.639180e-14  t=540966607 us  [saturated]
+
+=== ABRIK b=8 (run 0) ===
+  mv_req=8  mv_actual=16  err=7.576863e-01  t=51631 us  [budget]
+  mv_req=16  mv_actual=24  err=5.441580e-01  t=102439 us  [budget]
+  mv_req=32  mv_actual=40  err=6.005439e-01  t=195564 us  [budget]
+  mv_req=64  mv_actual=72  err=2.488373e-01  t=387545 us  [budget]
+  mv_req=128  mv_actual=136  err=1.024732e-01  t=757688 us  [budget]
+  mv_req=256  mv_actual=264  err=3.942019e-02  t=1511842 us  [budget]
+  mv_req=512  mv_actual=520  err=1.483216e-02  t=3068375 us  [budget]
+  mv_req=1024  mv_actual=1032  err=5.135205e-03  t=6626191 us  [budget]
+  mv_req=2048  mv_actual=2056  err=1.819689e-03  t=16597629 us  [budget]
+  mv_req=4096  mv_actual=4104  err=6.708260e-04  t=38245354 us  [budget]
+  mv_req=8192  mv_actual=8200  err=2.311214e-04  t=89046140 us  [budget]
+  mv_req=16384  mv_actual=16392  err=5.511553e-05  t=227401658 us  [budget]
+  mv_req=20000  mv_actual=20008  err=1.648452e-14  t=387301113 us  [saturated]
+
+=== ABRIK b=16 (run 0) ===
+  mv_req=16  mv_actual=32  err=8.331900e-01  t=39820 us  [budget]
+  mv_req=32  mv_actual=48  err=5.991561e-01  t=71224 us  [budget]
+  mv_req=64  mv_actual=80  err=3.162682e-01  t=132801 us  [budget]
+  mv_req=128  mv_actual=144  err=1.457180e-01  t=260149 us  [budget]
+  mv_req=256  mv_actual=272  err=6.132181e-02  t=531078 us  [budget]
+  mv_req=512  mv_actual=528  err=2.373339e-02  t=1291939 us  [budget]
+  mv_req=1024  mv_actual=1040  err=8.758552e-03  t=4479401 us  [budget]
+  mv_req=2048  mv_actual=2064  err=3.068408e-03  t=11832565 us  [budget]
+  mv_req=4096  mv_actual=4112  err=1.112156e-03  t=28071427 us  [budget]
+  mv_req=8192  mv_actual=8208  err=3.498603e-04  t=66605366 us  [budget]
+  mv_req=16384  mv_actual=16400  err=7.533640e-05  t=168233502 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.691533e-14  t=294802666 us  [saturated]
+
+=== ABRIK b=32 (run 0) ===
+  mv_req=32  mv_actual=64  err=8.115548e-01  t=77762 us  [budget]
+  mv_req=64  mv_actual=96  err=5.850276e-01  t=157042 us  [budget]
+  mv_req=128  mv_actual=160  err=3.088675e-01  t=323735 us  [budget]
+  mv_req=256  mv_actual=288  err=1.427191e-01  t=656192 us  [budget]
+  mv_req=512  mv_actual=544  err=5.944777e-02  t=1361361 us  [budget]
+  mv_req=1024  mv_actual=1056  err=2.242318e-02  t=3137410 us  [budget]
+  mv_req=2048  mv_actual=2080  err=8.200169e-03  t=7223127 us  [budget]
+  mv_req=4096  mv_actual=4128  err=2.735847e-03  t=16439948 us  [budget]
+  mv_req=8192  mv_actual=8224  err=8.956465e-04  t=38603456 us  [budget]
+  mv_req=16384  mv_actual=16416  err=1.902835e-04  t=109624293 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.679747e-14  t=239192568 us  [norm_converged]
+
+=== Spectra (run 0) ===
+  mv_req=4  mv_actual=34  err=8.322295e-01  t=1911351 us
+  mv_req=8  mv_actual=34  err=8.322295e-01  t=1898603 us
+  mv_req=16  mv_actual=34  err=8.322295e-01  t=1899341 us
+  mv_req=32  mv_actual=42  err=3.912044e-01  t=2540931 us
+  mv_req=64  mv_actual=54  err=2.177668e-01  t=3506043 us
+  mv_req=128  mv_actual=120  err=5.408264e-02  t=8907379 us
+  mv_req=256  mv_actual=252  err=1.723738e-02  t=19592051 us
+  mv_req=512  mv_actual=516  err=8.269191e-03  t=40888087 us
+  mv_req=1024  mv_actual=1022  err=3.088422e-03  t=81854182 us
+  mv_req=2048  mv_actual=2056  err=1.410123e-03  t=165850573 us
+  mv_req=4096  mv_actual=4102  err=5.653928e-04  t=331593511 us
+  mv_req=8192  mv_actual=8194  err=2.741701e-04  t=662358346 us
+  mv_req=16384  mv_actual=16378  err=1.303503e-04  t=1317024970 us
+  mv_req=20000  mv_actual=20008  err=1.053844e-04  t=1613295849 us
+
+=== RSVD b=32 (run 0) ===
+  mv_req=4  mv_actual=8  k_r=2  err=2.124894e-01  t=38396 us
+  mv_req=8  mv_actual=16  k_r=4  err=3.004599e-01  t=58712 us
+  mv_req=16  mv_actual=32  k_r=8  err=4.255793e-01  t=55655 us
+  mv_req=32  mv_actual=64  k_r=16  err=4.699233e-01  t=67278 us
+  mv_req=64  mv_actual=128  k_r=32  err=4.583281e-01  t=61872 us
+  mv_req=128  mv_actual=256  k_r=64  err=4.485779e-01  t=99685 us
+  mv_req=256  mv_actual=512  k_r=128  err=4.337455e-01  t=199722 us
+  mv_req=512  mv_actual=1024  k_r=256  err=4.129385e-01  t=442868 us
+  mv_req=1024  mv_actual=2048  k_r=512  err=3.827133e-01  t=1382322 us
+  mv_req=2048  mv_actual=4096  k_r=1024  err=3.409723e-01  t=3115328 us
+  mv_req=4096  mv_actual=8192  k_r=2048  err=2.799680e-01  t=7874961 us
+  mv_req=8192  mv_actual=16384  k_r=4096  err=1.956247e-01  t=22080517 us
+  mv_req=16384  mv_actual=32768  k_r=8192  err=5.758782e-02  t=76268822 us
+  mv_req=20000  mv_actual=39984  k_r=9984  err=inf  t=18040323 us
+
+=== GESDD ===
+  err=1.479685e-14  t=93545052 us
+
+########## Run 2/5 ##########
+
+=== ABRIK b=4 (run 1) ===
+  mv_req=4  mv_actual=8  err=5.330129e-01  t=30585 us  [budget]
+  mv_req=8  mv_actual=12  err=3.847345e-01  t=57773 us  [budget]
+  mv_req=16  mv_actual=20  err=7.784477e-01  t=107499 us  [budget]
+  mv_req=32  mv_actual=36  err=5.255173e-01  t=192736 us  [budget]
+  mv_req=64  mv_actual=68  err=1.951152e-01  t=356879 us  [budget]
+  mv_req=128  mv_actual=132  err=7.517259e-02  t=707591 us  [budget]
+  mv_req=256  mv_actual=260  err=2.719880e-02  t=1701770 us  [budget]
+  mv_req=512  mv_actual=516  err=1.006549e-02  t=4488121 us  [budget]
+  mv_req=1024  mv_actual=1028  err=3.703490e-03  t=10409706 us  [budget]
+  mv_req=2048  mv_actual=2052  err=1.212205e-03  t=26183137 us  [budget]
+  mv_req=4096  mv_actual=4100  err=4.320819e-04  t=59402158 us  [budget]
+  mv_req=8192  mv_actual=8196  err=1.646653e-04  t=137379115 us  [budget]
+  mv_req=16384  mv_actual=16388  err=3.052571e-05  t=341185245 us  [budget]
+  mv_req=20000  mv_actual=20000  err=1.613238e-14  t=536988628 us  [norm_converged]
+
+=== ABRIK b=8 (run 1) ===
+  mv_req=8  mv_actual=16  err=7.562763e-01  t=33521 us  [budget]
+  mv_req=16  mv_actual=24  err=5.447583e-01  t=58764 us  [budget]
+  mv_req=32  mv_actual=40  err=5.981331e-01  t=107052 us  [budget]
+  mv_req=64  mv_actual=72  err=2.499495e-01  t=200087 us  [budget]
+  mv_req=128  mv_actual=136  err=1.017742e-01  t=391209 us  [budget]
+  mv_req=256  mv_actual=264  err=3.987252e-02  t=797964 us  [budget]
+  mv_req=512  mv_actual=520  err=1.445625e-02  t=1698211 us  [budget]
+  mv_req=1024  mv_actual=1032  err=5.175363e-03  t=5061755 us  [budget]
+  mv_req=2048  mv_actual=2056  err=1.958503e-03  t=15344660 us  [budget]
+  mv_req=4096  mv_actual=4104  err=6.396163e-04  t=36971154 us  [budget]
+  mv_req=8192  mv_actual=8200  err=1.947005e-04  t=88317115 us  [budget]
+  mv_req=16384  mv_actual=16392  err=5.176420e-05  t=226811025 us  [budget]
+  mv_req=20000  mv_actual=20000  err=1.674562e-14  t=386383709 us  [norm_converged]
+
+=== ABRIK b=16 (run 1) ===
+  mv_req=16  mv_actual=32  err=8.337059e-01  t=40133 us  [budget]
+  mv_req=32  mv_actual=48  err=6.001907e-01  t=72725 us  [budget]
+  mv_req=64  mv_actual=80  err=3.163607e-01  t=134537 us  [budget]
+  mv_req=128  mv_actual=144  err=1.471297e-01  t=260498 us  [budget]
+  mv_req=256  mv_actual=272  err=6.183262e-02  t=524189 us  [budget]
+  mv_req=512  mv_actual=528  err=2.390437e-02  t=1109709 us  [budget]
+  mv_req=1024  mv_actual=1040  err=8.758206e-03  t=3800386 us  [budget]
+  mv_req=2048  mv_actual=2064  err=3.067069e-03  t=11271871 us  [budget]
+  mv_req=4096  mv_actual=4112  err=1.062751e-03  t=27430656 us  [budget]
+  mv_req=8192  mv_actual=8208  err=3.412574e-04  t=65944603 us  [budget]
+  mv_req=16384  mv_actual=16400  err=7.260792e-05  t=168151809 us  [budget]
+  mv_req=20000  mv_actual=20000  err=1.699388e-14  t=309467375 us  [norm_converged]
+
+=== ABRIK b=32 (run 1) ===
+  mv_req=32  mv_actual=64  err=8.137024e-01  t=46180 us  [budget]
+  mv_req=64  mv_actual=96  err=5.871945e-01  t=84861 us  [budget]
+  mv_req=128  mv_actual=160  err=3.095185e-01  t=158873 us  [budget]
+  mv_req=256  mv_actual=288  err=1.430982e-01  t=323304 us  [budget]
+  mv_req=512  mv_actual=544  err=5.912941e-02  t=703249 us  [budget]
+  mv_req=1024  mv_actual=1056  err=2.271467e-02  t=1585223 us  [budget]
+  mv_req=2048  mv_actual=2080  err=8.340101e-03  t=4789061 us  [budget]
+  mv_req=4096  mv_actual=4128  err=2.857092e-03  t=16083717 us  [budget]
+  mv_req=8192  mv_actual=8224  err=8.363628e-04  t=44467468 us  [budget]
+  mv_req=16384  mv_actual=16416  err=1.621625e-04  t=119401219 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.684062e-14  t=251480147 us  [budget]
+
+=== Spectra (run 1) ===
+  mv_req=4  mv_actual=34  err=8.322295e-01  t=1896978 us
+  mv_req=8  mv_actual=34  err=8.322295e-01  t=1898536 us
+  mv_req=16  mv_actual=34  err=8.322295e-01  t=1896472 us
+  mv_req=32  mv_actual=42  err=3.912044e-01  t=2528888 us
+  mv_req=64  mv_actual=54  err=2.177668e-01  t=3512647 us
+  mv_req=128  mv_actual=120  err=5.408264e-02  t=8790122 us
+  mv_req=256  mv_actual=252  err=1.723738e-02  t=19276458 us
+  mv_req=512  mv_actual=516  err=8.269191e-03  t=40459281 us
+  mv_req=1024  mv_actual=1022  err=3.088422e-03  t=81108219 us
+  mv_req=2048  mv_actual=2056  err=1.410123e-03  t=164053414 us
+  mv_req=4096  mv_actual=4102  err=5.653928e-04  t=329349010 us
+  mv_req=8192  mv_actual=8194  err=2.741701e-04  t=660202873 us
+  mv_req=16384  mv_actual=16378  err=1.303503e-04  t=1323161985 us
+  mv_req=20000  mv_actual=20008  err=1.053844e-04  t=1614647227 us
+
+=== RSVD b=32 (run 1) ===
+  mv_req=4  mv_actual=8  k_r=2  err=2.145674e-01  t=34269 us
+  mv_req=8  mv_actual=16  k_r=4  err=3.018549e-01  t=53050 us
+  mv_req=16  mv_actual=32  k_r=8  err=4.271170e-01  t=59959 us
+  mv_req=32  mv_actual=64  k_r=16  err=4.702940e-01  t=68530 us
+  mv_req=64  mv_actual=128  k_r=32  err=4.600804e-01  t=61924 us
+  mv_req=128  mv_actual=256  k_r=64  err=4.476318e-01  t=100206 us
+  mv_req=256  mv_actual=512  k_r=128  err=4.329945e-01  t=195363 us
+  mv_req=512  mv_actual=1024  k_r=256  err=4.116264e-01  t=457801 us
+  mv_req=1024  mv_actual=2048  k_r=512  err=3.830855e-01  t=1451415 us
+  mv_req=2048  mv_actual=4096  k_r=1024  err=3.407520e-01  t=3148455 us
+  mv_req=4096  mv_actual=8192  k_r=2048  err=2.816865e-01  t=7797619 us
+  mv_req=8192  mv_actual=16384  k_r=4096  err=1.947755e-01  t=21350911 us
+  mv_req=16384  mv_actual=32768  k_r=8192  err=5.761570e-02  t=76680576 us
+  mv_req=20000  mv_actual=40000  k_r=10000  err=1.707100e-14  t=113638773 us
+
+########## Run 3/5 ##########
+
+=== ABRIK b=4 (run 2) ===
+  mv_req=4  mv_actual=8  err=5.347161e-01  t=29711 us  [budget]
+  mv_req=8  mv_actual=12  err=3.864309e-01  t=57461 us  [budget]
+  mv_req=16  mv_actual=20  err=7.758436e-01  t=105931 us  [budget]
+  mv_req=32  mv_actual=36  err=5.199685e-01  t=191998 us  [budget]
+  mv_req=64  mv_actual=68  err=1.979862e-01  t=365438 us  [budget]
+  mv_req=128  mv_actual=132  err=7.335739e-02  t=715271 us  [budget]
+  mv_req=256  mv_actual=260  err=2.790914e-02  t=1417063 us  [budget]
+  mv_req=512  mv_actual=516  err=1.011279e-02  t=3678347 us  [budget]
+  mv_req=1024  mv_actual=1028  err=3.628353e-03  t=9534369 us  [budget]
+  mv_req=2048  mv_actual=2052  err=1.314496e-03  t=25380516 us  [budget]
+  mv_req=4096  mv_actual=4100  err=4.941718e-04  t=58217023 us  [budget]
+  mv_req=8192  mv_actual=8196  err=1.438471e-04  t=136108717 us  [budget]
+  mv_req=16384  mv_actual=16388  err=3.303976e-05  t=344397495 us  [budget]
+  mv_req=20000  mv_actual=20004  err=1.617378e-14  t=539946908 us  [saturated]
+
+=== ABRIK b=8 (run 2) ===
+  mv_req=8  mv_actual=16  err=7.567702e-01  t=33039 us  [budget]
+  mv_req=16  mv_actual=24  err=5.471024e-01  t=58216 us  [budget]
+  mv_req=32  mv_actual=40  err=5.922229e-01  t=106451 us  [budget]
+  mv_req=64  mv_actual=72  err=2.535684e-01  t=201830 us  [budget]
+  mv_req=128  mv_actual=136  err=1.024368e-01  t=394367 us  [budget]
+  mv_req=256  mv_actual=264  err=3.925354e-02  t=806246 us  [budget]
+  mv_req=512  mv_actual=520  err=1.451377e-02  t=1692071 us  [budget]
+  mv_req=1024  mv_actual=1032  err=5.151864e-03  t=5233840 us  [budget]
+  mv_req=2048  mv_actual=2056  err=1.913055e-03  t=15143389 us  [budget]
+  mv_req=4096  mv_actual=4104  err=6.630236e-04  t=36845357 us  [budget]
+  mv_req=8192  mv_actual=8200  err=2.174706e-04  t=88445877 us  [budget]
+  mv_req=16384  mv_actual=16392  err=5.777900e-05  t=227317096 us  [budget]
+  mv_req=20000  mv_actual=20008  err=1.665339e-14  t=387249728 us  [saturated]
+
+=== ABRIK b=16 (run 2) ===
+  mv_req=16  mv_actual=32  err=8.355363e-01  t=40309 us  [budget]
+  mv_req=32  mv_actual=48  err=6.042336e-01  t=72383 us  [budget]
+  mv_req=64  mv_actual=80  err=3.170801e-01  t=133800 us  [budget]
+  mv_req=128  mv_actual=144  err=1.474038e-01  t=260403 us  [budget]
+  mv_req=256  mv_actual=272  err=6.163362e-02  t=526815 us  [budget]
+  mv_req=512  mv_actual=528  err=2.377497e-02  t=1133679 us  [budget]
+  mv_req=1024  mv_actual=1040  err=8.877768e-03  t=3509383 us  [budget]
+  mv_req=2048  mv_actual=2064  err=3.081464e-03  t=10229194 us  [budget]
+  mv_req=4096  mv_actual=4112  err=1.084468e-03  t=26258873 us  [budget]
+  mv_req=8192  mv_actual=8208  err=3.336504e-04  t=64794451 us  [budget]
+  mv_req=16384  mv_actual=16400  err=8.241369e-05  t=167024595 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.669585e-14  t=309092438 us  [saturated]
+
+=== ABRIK b=32 (run 2) ===
+  mv_req=32  mv_actual=64  err=8.122855e-01  t=45992 us  [budget]
+  mv_req=64  mv_actual=96  err=5.878746e-01  t=84299 us  [budget]
+  mv_req=128  mv_actual=160  err=3.088672e-01  t=160329 us  [budget]
+  mv_req=256  mv_actual=288  err=1.424323e-01  t=327378 us  [budget]
+  mv_req=512  mv_actual=544  err=5.931553e-02  t=916391 us  [budget]
+  mv_req=1024  mv_actual=1056  err=2.246315e-02  t=2988141 us  [budget]
+  mv_req=2048  mv_actual=2080  err=8.222267e-03  t=8074716 us  [budget]
+  mv_req=4096  mv_actual=4128  err=2.723351e-03  t=19709726 us  [budget]
+  mv_req=8192  mv_actual=8224  err=8.820049e-04  t=48233125 us  [budget]
+  mv_req=16384  mv_actual=16416  err=1.795968e-04  t=123459799 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.681781e-14  t=254269912 us  [budget]
+
+=== Spectra (run 2) ===
+  mv_req=4  mv_actual=34  err=8.322295e-01  t=1897369 us
+  mv_req=8  mv_actual=34  err=8.322295e-01  t=1896600 us
+  mv_req=16  mv_actual=34  err=8.322295e-01  t=1896728 us
+  mv_req=32  mv_actual=42  err=3.912044e-01  t=2546620 us
+  mv_req=64  mv_actual=54  err=2.177668e-01  t=3503272 us
+  mv_req=128  mv_actual=120  err=5.408264e-02  t=8747733 us
+  mv_req=256  mv_actual=252  err=1.723738e-02  t=19248780 us
+  mv_req=512  mv_actual=516  err=8.269191e-03  t=40438116 us
+  mv_req=1024  mv_actual=1022  err=3.088422e-03  t=80946450 us
+  mv_req=2048  mv_actual=2056  err=1.410123e-03  t=164256079 us
+  mv_req=4096  mv_actual=4102  err=5.653928e-04  t=328234612 us
+  mv_req=8192  mv_actual=8194  err=2.741701e-04  t=658320568 us
+  mv_req=16384  mv_actual=16378  err=1.303503e-04  t=1319131116 us
+  mv_req=20000  mv_actual=20008  err=1.053844e-04  t=1612309577 us
+
+=== RSVD b=32 (run 2) ===
+  mv_req=4  mv_actual=8  k_r=2  err=2.147404e-01  t=37833 us
+  mv_req=8  mv_actual=16  k_r=4  err=3.035238e-01  t=55752 us
+  mv_req=16  mv_actual=32  k_r=8  err=4.293645e-01  t=63368 us
+  mv_req=32  mv_actual=64  k_r=16  err=4.743624e-01  t=73472 us
+  mv_req=64  mv_actual=128  k_r=32  err=4.605496e-01  t=62447 us
+  mv_req=128  mv_actual=256  k_r=64  err=4.490296e-01  t=99120 us
+  mv_req=256  mv_actual=512  k_r=128  err=4.324834e-01  t=195169 us
+  mv_req=512  mv_actual=1024  k_r=256  err=4.118195e-01  t=454183 us
+  mv_req=1024  mv_actual=2048  k_r=512  err=3.819765e-01  t=1436851 us
+  mv_req=2048  mv_actual=4096  k_r=1024  err=3.411083e-01  t=3265228 us
+  mv_req=4096  mv_actual=8192  k_r=2048  err=2.812392e-01  t=8620344 us
+  mv_req=8192  mv_actual=16384  k_r=4096  err=1.948657e-01  t=20450495 us
+  mv_req=16384  mv_actual=32768  k_r=8192  err=5.724729e-02  t=76039922 us
+  mv_req=20000  mv_actual=39984  k_r=9984  err=inf  t=18363147 us
+
+########## Run 4/5 ##########
+
+=== ABRIK b=4 (run 3) ===
+  mv_req=4  mv_actual=8  err=5.382802e-01  t=30025 us  [budget]
+  mv_req=8  mv_actual=12  err=3.880513e-01  t=61813 us  [budget]
+  mv_req=16  mv_actual=20  err=7.787571e-01  t=111749 us  [budget]
+  mv_req=32  mv_actual=36  err=5.248730e-01  t=197085 us  [budget]
+  mv_req=64  mv_actual=68  err=1.964653e-01  t=364025 us  [budget]
+  mv_req=128  mv_actual=132  err=7.456698e-02  t=700876 us  [budget]
+  mv_req=256  mv_actual=260  err=2.766668e-02  t=1427442 us  [budget]
+  mv_req=512  mv_actual=516  err=1.014686e-02  t=2908156 us  [budget]
+  mv_req=1024  mv_actual=1028  err=3.509315e-03  t=7052784 us  [budget]
+  mv_req=2048  mv_actual=2052  err=1.287657e-03  t=19450240 us  [budget]
+  mv_req=4096  mv_actual=4100  err=4.235778e-04  t=52732780 us  [budget]
+  mv_req=8192  mv_actual=8196  err=1.373563e-04  t=130602339 us  [budget]
+  mv_req=16384  mv_actual=16388  err=2.915482e-05  t=342498413 us  [budget]
+  mv_req=20000  mv_actual=20004  err=1.621754e-14  t=539158558 us  [saturated]
+
+=== ABRIK b=8 (run 3) ===
+  mv_req=8  mv_actual=16  err=7.591374e-01  t=47931 us  [budget]
+  mv_req=16  mv_actual=24  err=5.458886e-01  t=99321 us  [budget]
+  mv_req=32  mv_actual=40  err=5.998317e-01  t=191536 us  [budget]
+  mv_req=64  mv_actual=72  err=2.486685e-01  t=374752 us  [budget]
+  mv_req=128  mv_actual=136  err=1.019016e-01  t=730434 us  [budget]
+  mv_req=256  mv_actual=264  err=3.987006e-02  t=1476388 us  [budget]
+  mv_req=512  mv_actual=520  err=1.430163e-02  t=3066078 us  [budget]
+  mv_req=1024  mv_actual=1032  err=5.343326e-03  t=6704437 us  [budget]
+  mv_req=2048  mv_actual=2056  err=1.800766e-03  t=16872570 us  [budget]
+  mv_req=4096  mv_actual=4104  err=6.610705e-04  t=38476656 us  [budget]
+  mv_req=8192  mv_actual=8200  err=2.184657e-04  t=89699943 us  [budget]
+  mv_req=16384  mv_actual=16392  err=4.363793e-05  t=227870994 us  [budget]
+  mv_req=20000  mv_actual=20008  err=1.654690e-14  t=386725157 us  [saturated]
+
+=== ABRIK b=16 (run 3) ===
+  mv_req=16  mv_actual=32  err=8.332876e-01  t=39936 us  [budget]
+  mv_req=32  mv_actual=48  err=5.985294e-01  t=71402 us  [budget]
+  mv_req=64  mv_actual=80  err=3.130481e-01  t=131781 us  [budget]
+  mv_req=128  mv_actual=144  err=1.475020e-01  t=254378 us  [budget]
+  mv_req=256  mv_actual=272  err=6.154255e-02  t=521120 us  [budget]
+  mv_req=512  mv_actual=528  err=2.388094e-02  t=1108442 us  [budget]
+  mv_req=1024  mv_actual=1040  err=8.735313e-03  t=3370837 us  [budget]
+  mv_req=2048  mv_actual=2064  err=3.179744e-03  t=10693411 us  [budget]
+  mv_req=4096  mv_actual=4112  err=1.050363e-03  t=26925055 us  [budget]
+  mv_req=8192  mv_actual=8208  err=3.273626e-04  t=65589534 us  [budget]
+  mv_req=16384  mv_actual=16400  err=7.116925e-05  t=168205216 us  [budget]
+  mv_req=20000  mv_actual=20000  err=1.681306e-14  t=310470266 us  [norm_converged]
+
+=== ABRIK b=32 (run 3) ===
+  mv_req=32  mv_actual=64  err=8.132360e-01  t=47282 us  [budget]
+  mv_req=64  mv_actual=96  err=5.873055e-01  t=86963 us  [budget]
+  mv_req=128  mv_actual=160  err=3.081791e-01  t=170901 us  [budget]
+  mv_req=256  mv_actual=288  err=1.427124e-01  t=341552 us  [budget]
+  mv_req=512  mv_actual=544  err=5.915533e-02  t=723966 us  [budget]
+  mv_req=1024  mv_actual=1056  err=2.265299e-02  t=1598744 us  [budget]
+  mv_req=2048  mv_actual=2080  err=8.160944e-03  t=6182172 us  [budget]
+  mv_req=4096  mv_actual=4128  err=2.831104e-03  t=17920404 us  [budget]
+  mv_req=8192  mv_actual=8224  err=8.605059e-04  t=46358239 us  [budget]
+  mv_req=16384  mv_actual=16416  err=1.710300e-04  t=121877533 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.681307e-14  t=253836306 us  [norm_converged]
+
+=== Spectra (run 3) ===
+  mv_req=4  mv_actual=34  err=8.322295e-01  t=1908020 us
+  mv_req=8  mv_actual=34  err=8.322295e-01  t=1907360 us
+  mv_req=16  mv_actual=34  err=8.322295e-01  t=1907558 us
+  mv_req=32  mv_actual=42  err=3.912044e-01  t=2541493 us
+  mv_req=64  mv_actual=54  err=2.177668e-01  t=3499523 us
+  mv_req=128  mv_actual=120  err=5.408264e-02  t=8775607 us
+  mv_req=256  mv_actual=252  err=1.723738e-02  t=19361677 us
+  mv_req=512  mv_actual=516  err=8.269191e-03  t=40256677 us
+  mv_req=1024  mv_actual=1022  err=3.088422e-03  t=80757819 us
+  mv_req=2048  mv_actual=2056  err=1.410123e-03  t=163616256 us
+  mv_req=4096  mv_actual=4102  err=5.653928e-04  t=328387633 us
+  mv_req=8192  mv_actual=8194  err=2.741701e-04  t=656981740 us
+  mv_req=16384  mv_actual=16378  err=1.303503e-04  t=1318015518 us
+  mv_req=20000  mv_actual=20008  err=1.053844e-04  t=1611004575 us
+
+=== RSVD b=32 (run 3) ===
+  mv_req=4  mv_actual=8  k_r=2  err=2.143271e-01  t=39267 us
+  mv_req=8  mv_actual=16  k_r=4  err=3.039245e-01  t=60618 us
+  mv_req=16  mv_actual=32  k_r=8  err=4.268452e-01  t=63901 us
+  mv_req=32  mv_actual=64  k_r=16  err=4.675230e-01  t=71218 us
+  mv_req=64  mv_actual=128  k_r=32  err=4.594759e-01  t=62843 us
+  mv_req=128  mv_actual=256  k_r=64  err=4.478818e-01  t=100339 us
+  mv_req=256  mv_actual=512  k_r=128  err=4.325504e-01  t=194747 us
+  mv_req=512  mv_actual=1024  k_r=256  err=4.117055e-01  t=448501 us
+  mv_req=1024  mv_actual=2048  k_r=512  err=3.822877e-01  t=1441730 us
+  mv_req=2048  mv_actual=4096  k_r=1024  err=3.408168e-01  t=3195936 us
+  mv_req=4096  mv_actual=8192  k_r=2048  err=2.813602e-01  t=7985311 us
+  mv_req=8192  mv_actual=16384  k_r=4096  err=1.946099e-01  t=20797042 us
+  mv_req=16384  mv_actual=32768  k_r=8192  err=5.706849e-02  t=75937869 us
+  mv_req=20000  mv_actual=39984  k_r=9984  err=inf  t=18153028 us
+
+########## Run 5/5 ##########
+
+=== ABRIK b=4 (run 4) ===
+  mv_req=4  mv_actual=8  err=5.410467e-01  t=30353 us  [budget]
+  mv_req=8  mv_actual=12  err=3.880918e-01  t=57638 us  [budget]
+  mv_req=16  mv_actual=20  err=7.874933e-01  t=106393 us  [budget]
+  mv_req=32  mv_actual=36  err=5.212432e-01  t=192418 us  [budget]
+  mv_req=64  mv_actual=68  err=1.954544e-01  t=358507 us  [budget]
+  mv_req=128  mv_actual=132  err=7.425181e-02  t=694104 us  [budget]
+  mv_req=256  mv_actual=260  err=2.700871e-02  t=1413309 us  [budget]
+  mv_req=512  mv_actual=516  err=9.728542e-03  t=2906610 us  [budget]
+  mv_req=1024  mv_actual=1028  err=3.720747e-03  t=8395399 us  [budget]
+  mv_req=2048  mv_actual=2052  err=1.369122e-03  t=24253322 us  [budget]
+  mv_req=4096  mv_actual=4100  err=3.954226e-04  t=57420487 us  [budget]
+  mv_req=8192  mv_actual=8196  err=1.305025e-04  t=135814993 us  [budget]
+  mv_req=16384  mv_actual=16388  err=3.652479e-05  t=346672283 us  [budget]
+  mv_req=20000  mv_actual=20004  err=1.541859e-14  t=543761276 us  [saturated]
+
+=== ABRIK b=8 (run 4) ===
+  mv_req=8  mv_actual=16  err=7.624169e-01  t=33103 us  [budget]
+  mv_req=16  mv_actual=24  err=5.478884e-01  t=58927 us  [budget]
+  mv_req=32  mv_actual=40  err=5.982005e-01  t=107199 us  [budget]
+  mv_req=64  mv_actual=72  err=2.504599e-01  t=203215 us  [budget]
+  mv_req=128  mv_actual=136  err=1.009104e-01  t=395656 us  [budget]
+  mv_req=256  mv_actual=264  err=3.902431e-02  t=810928 us  [budget]
+  mv_req=512  mv_actual=520  err=1.475942e-02  t=1694791 us  [budget]
+  mv_req=1024  mv_actual=1032  err=5.206353e-03  t=5266140 us  [budget]
+  mv_req=2048  mv_actual=2056  err=1.804524e-03  t=15263934 us  [budget]
+  mv_req=4096  mv_actual=4104  err=6.678623e-04  t=36791091 us  [budget]
+  mv_req=8192  mv_actual=8200  err=2.049177e-04  t=88255131 us  [budget]
+  mv_req=16384  mv_actual=16392  err=4.111984e-05  t=226943343 us  [budget]
+  mv_req=20000  mv_actual=20008  err=1.594976e-14  t=386663192 us  [saturated]
+
+=== ABRIK b=16 (run 4) ===
+  mv_req=16  mv_actual=32  err=8.416240e-01  t=39528 us  [budget]
+  mv_req=32  mv_actual=48  err=6.046006e-01  t=70728 us  [budget]
+  mv_req=64  mv_actual=80  err=3.162460e-01  t=130064 us  [budget]
+  mv_req=128  mv_actual=144  err=1.468663e-01  t=253352 us  [budget]
+  mv_req=256  mv_actual=272  err=6.165970e-02  t=525235 us  [budget]
+  mv_req=512  mv_actual=528  err=2.375845e-02  t=1112745 us  [budget]
+  mv_req=1024  mv_actual=1040  err=8.820283e-03  t=3388614 us  [budget]
+  mv_req=2048  mv_actual=2064  err=3.177470e-03  t=10715955 us  [budget]
+  mv_req=4096  mv_actual=4112  err=1.127113e-03  t=27073019 us  [budget]
+  mv_req=8192  mv_actual=8208  err=3.474537e-04  t=65719051 us  [budget]
+  mv_req=16384  mv_actual=16400  err=7.570225e-05  t=167906463 us  [budget]
+  mv_req=20000  mv_actual=20000  err=1.603935e-14  t=309663429 us  [norm_converged]
+
+=== ABRIK b=32 (run 4) ===
+  mv_req=32  mv_actual=64  err=8.156324e-01  t=47096 us  [budget]
+  mv_req=64  mv_actual=96  err=5.887793e-01  t=86617 us  [budget]
+  mv_req=128  mv_actual=160  err=3.093175e-01  t=169388 us  [budget]
+  mv_req=256  mv_actual=288  err=1.430154e-01  t=339105 us  [budget]
+  mv_req=512  mv_actual=544  err=5.968162e-02  t=719786 us  [budget]
+  mv_req=1024  mv_actual=1056  err=2.275396e-02  t=1603863 us  [budget]
+  mv_req=2048  mv_actual=2080  err=8.203229e-03  t=5794176 us  [budget]
+  mv_req=4096  mv_actual=4128  err=2.841922e-03  t=17494436 us  [budget]
+  mv_req=8192  mv_actual=8224  err=8.923213e-04  t=45968290 us  [budget]
+  mv_req=16384  mv_actual=16416  err=1.877546e-04  t=121457397 us  [budget]
+  mv_req=20000  mv_actual=20016  err=1.612696e-14  t=254644231 us  [budget]
+
+=== Spectra (run 4) ===
+  mv_req=4  mv_actual=34  err=8.322295e-01  t=1908432 us
+  mv_req=8  mv_actual=34  err=8.322295e-01  t=1907962 us
+  mv_req=16  mv_actual=34  err=8.322295e-01  t=1908700 us
+  mv_req=32  mv_actual=42  err=3.912044e-01  t=2544998 us
+  mv_req=64  mv_actual=54  err=2.177668e-01  t=3512987 us
+  mv_req=128  mv_actual=120  err=5.408264e-02  t=8789346 us
+  mv_req=256  mv_actual=252  err=1.723738e-02  t=19366768 us
+  mv_req=512  mv_actual=516  err=8.269191e-03  t=40508603 us
+  mv_req=1024  mv_actual=1022  err=3.088422e-03  t=81305200 us
+  mv_req=2048  mv_actual=2056  err=1.410123e-03  t=164444291 us
+  mv_req=4096  mv_actual=4102  err=5.653928e-04  t=329308900 us
+  mv_req=8192  mv_actual=8194  err=2.741701e-04  t=659955201 us
+  mv_req=16384  mv_actual=16378  err=1.303503e-04  t=1321641869 us
+  mv_req=20000  mv_actual=20008  err=1.053844e-04  t=1617637151 us
+
+=== RSVD b=32 (run 4) ===
+  mv_req=4  mv_actual=8  k_r=2  err=2.131870e-01  t=36126 us
+  mv_req=8  mv_actual=16  k_r=4  err=3.031269e-01  t=43964 us
+  mv_req=16  mv_actual=32  k_r=8  err=4.279322e-01  t=62705 us
+  mv_req=32  mv_actual=64  k_r=16  err=4.725212e-01  t=67950 us
+  mv_req=64  mv_actual=128  k_r=32  err=4.605684e-01  t=63086 us
+  mv_req=128  mv_actual=256  k_r=64  err=4.475554e-01  t=98617 us
+  mv_req=256  mv_actual=512  k_r=128  err=4.333222e-01  t=193567 us
+  mv_req=512  mv_actual=1024  k_r=256  err=4.119505e-01  t=462147 us
+  mv_req=1024  mv_actual=2048  k_r=512  err=3.823589e-01  t=1453413 us
+  mv_req=2048  mv_actual=4096  k_r=1024  err=3.409013e-01  t=3200686 us
+  mv_req=4096  mv_actual=8192  k_r=2048  err=2.804944e-01  t=7926946 us
+  mv_req=8192  mv_actual=16384  k_r=4096  err=1.945043e-01  t=21391821 us
+  mv_req=16384  mv_actual=32768  k_r=8192  err=5.666061e-02  t=75604782 us
+  mv_req=20000  mv_actual=40000  k_r=10000  err=1.678967e-14  t=114472547 us
+
+TOTAL BENCHMARK TIME: 29642.57 seconds
+Results: $CAMPAIGN/record/results/paper-speed/clustered/20261229_061402_ABRIK_speed_comparisons.csv

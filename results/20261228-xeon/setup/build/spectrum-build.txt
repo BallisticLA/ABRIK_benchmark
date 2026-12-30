@@ -1,0 +1,4 @@
++ $CAMPAIGN/gcc-13.4.0/bin/g++ -O3 -DNDEBUG -std=gnu++20 -fopenmp -DMKL_ILP64 -I$CAMPAIGN/venv/include $CAMPAIGN/record/scripts/spectrum.cc -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lm -lpthread -ldl -o $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/export_spectrum
++ numactl --interleave=all $CAMPAIGN/RandNLA-abrik-paper/build/benchmark-build/export_spectrum --test
+MKL threads 64
+DGESDD values-only test passed

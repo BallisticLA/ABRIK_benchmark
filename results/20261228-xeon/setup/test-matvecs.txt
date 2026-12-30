@@ -1,0 +1,10 @@
+test_full_width (__main__.Driver.test_full_width) ... ok
+test_launcher (__main__.Driver.test_launcher) ... Running tiny in /tmp/tmppos3b3pi/results/tiny
+ok
+test_rank_loss (__main__.Driver.test_rank_loss) ... ok
+test_inputs (__main__.PlotData.test_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.525s
+
+OK

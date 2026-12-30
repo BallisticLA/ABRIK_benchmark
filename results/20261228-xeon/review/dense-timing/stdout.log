@@ -1,0 +1,111 @@
+
+Block size 16, num matmuls 2. Run 0.
+
+Block size 16, num matmuls 2. Run 1.
+
+Block size 16, num matmuls 2. Run 2.
+
+Block size 16, num matmuls 2. Run 3.
+
+Block size 16, num matmuls 2. Run 4.
+
+Block size 16, num matmuls 2. Run 5.
+
+Block size 16, num matmuls 2. Run 6.
+
+Block size 16, num matmuls 2. Run 7.
+
+Block size 16, num matmuls 2. Run 8.
+
+Block size 16, num matmuls 4. Run 0.
+
+Block size 16, num matmuls 4. Run 1.
+
+Block size 16, num matmuls 4. Run 2.
+
+Block size 16, num matmuls 4. Run 3.
+
+Block size 16, num matmuls 4. Run 4.
+
+Block size 16, num matmuls 4. Run 5.
+
+Block size 16, num matmuls 4. Run 6.
+
+Block size 16, num matmuls 4. Run 7.
+
+Block size 16, num matmuls 4. Run 8.
+
+Block size 16, num matmuls 8. Run 0.
+
+Block size 16, num matmuls 8. Run 1.
+
+Block size 16, num matmuls 8. Run 2.
+
+Block size 16, num matmuls 8. Run 3.
+
+Block size 16, num matmuls 8. Run 4.
+
+Block size 16, num matmuls 8. Run 5.
+
+Block size 16, num matmuls 8. Run 6.
+
+Block size 16, num matmuls 8. Run 7.
+
+Block size 16, num matmuls 8. Run 8.
+
+Block size 16, num matmuls 16. Run 0.
+
+Block size 16, num matmuls 16. Run 1.
+
+Block size 16, num matmuls 16. Run 2.
+
+Block size 16, num matmuls 16. Run 3.
+
+Block size 16, num matmuls 16. Run 4.
+
+Block size 16, num matmuls 16. Run 5.
+
+Block size 16, num matmuls 16. Run 6.
+
+Block size 16, num matmuls 16. Run 7.
+
+Block size 16, num matmuls 16. Run 8.
+
+Block size 16, num matmuls 32. Run 0.
+
+Block size 16, num matmuls 32. Run 1.
+
+Block size 16, num matmuls 32. Run 2.
+
+Block size 16, num matmuls 32. Run 3.
+
+Block size 16, num matmuls 32. Run 4.
+
+Block size 16, num matmuls 32. Run 5.
+
+Block size 16, num matmuls 32. Run 6.
+
+Block size 16, num matmuls 32. Run 7.
+
+Block size 16, num matmuls 32. Run 8.
+
+Block size 16, num matmuls 64. Run 0.
+
+Block size 16, num matmuls 64. Run 1.
+
+Block size 16, num matmuls 64. Run 2.
+
+Block size 16, num matmuls 64. Run 3.
+
+Block size 16, num matmuls 64. Run 4.
+
+Block size 16, num matmuls 64. Run 5.
+
+Block size 16, num matmuls 64. Run 6.
+
+Block size 16, num matmuls 64. Run 7.
+
+Block size 16, num matmuls 64. Run 8.
+
+TOTAL BENCHMARK TIME: 76.22 seconds
+Results: $CAMPAIGN/record/review/dense-timing/20261230_005130_ABRIK_runtime_breakdown.csv

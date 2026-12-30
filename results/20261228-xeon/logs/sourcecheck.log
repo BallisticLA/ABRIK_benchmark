@@ -1,0 +1,44 @@
+Mon Dec 28 21:45:34 UTC 2026
+ABRIK_benchmark
+0f15c18851e9e0142316352216b459beb864ee22
+5e587c515731fdfa624f435ad40a8142aac9bc3e
+RandLAPACK-abrik-paper
+b6be9f949eec3a97c8976f704a04980fd88aa3a7
+c9887bd677a7f1b6d15b7a23cdacccc08e2be07c
+RandLAPACK-abrik-paper/RandBLAS
+c8882c51c6c11e3e2c0c82a311d1de6cc08cb195
+fc789e71b257e01e399ccf9f2f1ba41b5e38a37b
+export OMP_NUM_THREADS=64 MKL_NUM_THREADS=64 OMP_PLACES=cores OMP_PROC_BIND=spread OMP_DYNAMIC=FALSE MKL_DYNAMIC=FALSE OMP_MAX_ACTIVE_LEVELS=1
+export RANDLAPACK_GIT_COMMIT=b6be9f949eec3a97c8976f704a04980fd88aa3a7
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -5 16 512 400 5 1 4 1 1.25
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -5 16 512 512 5 1 4 1 2
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -10 16 512 512 5 1 4 1 2
+numactl --interleave=all ABRIK_adaptive_hard double . CurlCurl_3.mtx 10 -10 16 512 400 5 1 4 1 1.25
+test_invalid_runs (__main__.PaperTests.test_invalid_runs) ... ok
+test_reference (__main__.PaperTests.test_reference) ... ok
+test_runner_replay (__main__.PaperTests.test_runner_replay)
+Replay the four Spark files in a temporary directory, without a cluster. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+OK
+    $10^{-5}$ & $2$ & $5$ & $512$ & $6$ & $2172$ & $2.2\times10^{-14}$ & $190.5$--$190.8$ \\
+    $10^{-5}$ & $1.25$ & $3$ & $304$ & $14$ & $1500$ & $4.1\times10^{-6}$ & $90.1$--$93.5$ \\
+    $10^{-5}$ & $1.25$ & $2$ & $380$ & $15$ & $1824$ & $9.0\times10^{-9}$ & $128.1$--$128.3$ \\
+    \hline
+    $10^{-10}$ & $2$ & $5$ & $512$ & $6$ & $2172$ & $2.2\times10^{-14}$ & $190.7$--$191.1$ \\
+    $10^{-10}$ & $1.25$ & $5$ & $475$ & $16$ & $2224$ & $4.0\times10^{-14}$ & $185.0$--$185.4$ \\
+1e-5  August sweep stops for seeds 0-4: [304, 304, 320, 320, 304]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 304: seeds [0, 1, 4]
+  growth 1.25, iteration 380: seeds [2, 3]
+  Percent time saved with 1.25 by seed: 52.70, 52.70, 32.82, 32.73, 51.00
+1e-10  August sweep stops for seeds 0-4: [416, 416, 432, 432, 416]
+  growth 2, iteration 512: seeds [0, 1, 2, 3, 4]
+  growth 1.25, iteration 475: seeds [0, 1, 2, 3, 4]
+  Percent time saved with 1.25 by seed: 3.03, 2.79, 3.13, 2.89, 3.07
+eigen-e2ca51a02b84a6f6f106039e0ebb15d479eff9b6.tar.gz: OK
+db1d5cc3279752ca7ea3e33da44ba2a85e4e4a95.tar.gz: OK
+b6172c96ef73d16b2c10917373bacec1a7583a31.tar.gz: OK
+Mon Dec 28 21:45:37 UTC 2026

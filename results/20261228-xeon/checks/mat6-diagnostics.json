@@ -1,0 +1,12 @@
+{
+  "rows": 301,
+  "full_grid": 301,
+  "omitted_after_stop": 0,
+  "statuses": {
+    "budget": 190,
+    "done": 111
+  },
+  "count_exceptions": [],
+  "log_matches": [],
+  "failed_calls": 0
+}
