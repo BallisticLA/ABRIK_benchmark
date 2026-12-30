@@ -24,7 +24,7 @@ Adapt the [recorded scripts](bench/xeon2026/record/) for ISAAC paths, Slurm and 
 
 - [ ] Table 3 adaptive runs and both independent CurlCurl_3 fixed-budget sweeps (1e−5 and 1e−10).
 - [ ] Accuracy on Matrices 1 and 6 and dense CurlCurl_0. Export all four spectra, including the clustered matrix.
-- [ ] Counted speed on Matrices 1 and 6, CurlCurl_2, CurlCurl_4 and the clustered matrix. Keep all 1,593 scheduled rows, including failures. Keep the [December Cholesky replay](results/20261228-xeon/CLUSTERED.md) separate from the HQRQ measurements and retain the [dense timing diagnostic](results/20261228-xeon/review/dense-timing/) as a separate check.
+- [ ] Counted speed on Matrices 1 and 6, CurlCurl_2, CurlCurl_4 and the clustered matrix. Check that the new CSV header includes singular triplet extraction in Spectra’s time. The December timer stopped before vector recovery. Both campaigns count the recovery products and exclude residual evaluation. Keep all 1,593 scheduled rows, including failures. Keep the [December Cholesky replay](results/20261228-xeon/CLUSTERED.md) separate from the HQRQ measurements and retain the [dense timing diagnostic](results/20261228-xeon/review/dense-timing/) as a separate check.
 - [ ] All 54 December breakdown configurations, including the four longer CurlCurl_3 jobs in `recovered/`. Match the six sparse and nine dense repetitions per configuration.
 
 ### Return a reproducible ISAAC archive

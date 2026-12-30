@@ -13,6 +13,13 @@
 +                           used to recover the other singular vectors
                     RSVD    metered: two power passes, the range finder and B = Q'A over a
                             sketch of min(budget/2, min(m, n)) columns, about twice the
+@@ -31,5 +29,5 @@
+   elapsed_us     = ABRIK: cumulative BK time plus the SVD extraction at this and every
+                    earlier checkpoint, residual evaluation excluded;
+-                   Spectra: its Lanczos iteration, forming the singular vectors excluded;
++                   Spectra: Lanczos iteration and singular triplet extraction;
+                    RSVD, GESDD: wall clock of that one call
+   k_res          = triplets the residual covers, min(target_rank, triplets available)
 @@ -91,7 +89,7 @@
      RandLAPACK::PLUL<T> Stab;
      RandLAPACK::RS<T, RNG> RS;
@@ -44,15 +51,25 @@
 +    }
 
      explicit CountingLinOp(LinOp& op) : n_rows(op.n_rows), n_cols(op.n_cols), inner(op) {}
-@@ -170,4 +184,7 @@
+@@ -164,11 +178,13 @@
+     BenchmarkUtil::BudgetedPartialSVDSolver<EigenMatType> svds(A_eigen, nev, ncv);
+     svds.compute(max_restarts);
+-    dur_us = duration_cast<microseconds>(steady_clock::now() - t0).count();
+-    // Each A'A (or AA') application is two applications of A.
+-    actual_mv = 2 * (int64_t) svds.num_operations();
+-
      EMatrix<T> U = svds.matrix_U(nev);
      EMatrix<T> V = svds.matrix_V(nev);
-+    // Exactly one of matrix_U and matrix_V applies the input operator.
-+    // This product is outside the historical Lanczos timer.
-+    actual_mv += A_op.n_rows > A_op.n_cols ? U.cols() : V.cols();
      EVector<T> S = svds.singular_values();
++    dur_us = duration_cast<microseconds>(steady_clock::now() - t0).count();
++
++    // Each A'A (or AA') application is two applications of A.
++    actual_mv = 2 * (int64_t) svds.num_operations();
++    // Exactly one of matrix_U and matrix_V applies the input operator.
++    actual_mv += A_op.n_rows > A_op.n_cols ? U.cols() : V.cols();
      return RandLAPACK::linops::svd_residual<T>(A_op, U.data(), V.data(), S.data(), nev);
-@@ -212,12 +229,14 @@
+ }
+@@ -212,12 +228,14 @@
              }
              auto state_alg = state_run;
 -            int status = algs.ABRIK.call_with_checkpoints(A_op, b_sz, target_rank, cp_iters,
@@ -70,7 +87,7 @@
 +                           (long) (b_sz * cp.iters_requested), (long) counted.bk_columns,
                             (double) cp.residual, (long long) cp.elapsed_us, bk_reason_name(cp.reason));
                  }, state_alg);
-@@ -362,5 +381,8 @@
+@@ -362,7 +380,10 @@
              << "# RSVD: largest block size, rank min(budget/2, min(m, n)), operator applications metered\n"
              << "# Tolerance: " << tol << "\n"
 -            << "# total_matvecs = checkpoint budget (ABRIK: rounded down to whole blocks); actual_matvecs = ABRIK b_sz * iterations done (initial block not counted), Spectra 2 * A'A applications, RSVD metered\n"
@@ -79,4 +96,7 @@
 +            << "# actual_matvecs = solver products excluding residuals. ABRIK includes the sketch, "
 +               "Spectra counts twice the Gram calls plus vector recovery, RSVD counts applied columns.\n"
              << "# err = sqrt(||A V S^-1 - U||_F^2 + ||A' U S^-1 - V||_F^2) over the leading k_res triplets\n"
-             << "# elapsed_us: ABRIK cumulative BK + SVD extraction (residual excluded); Spectra its Lanczos iteration; RSVD and GESDD wall clock of the call\n"
+-            << "# elapsed_us: ABRIK cumulative BK + SVD extraction (residual excluded); Spectra its Lanczos iteration; RSVD and GESDD wall clock of the call\n"
++            << "# elapsed_us: ABRIK cumulative BK + SVD extraction (residual excluded); Spectra Lanczos iteration and singular triplet extraction (residual excluded); RSVD and GESDD wall clock of the call\n"
+             << "# run_gesdd: " << (run_gesdd && !mat.is_sparse ? 1 : 0)
+             << (run_gesdd && !mat.is_sparse ? " (GESDD runs once, reported under run 0)" : "") << "\n"
