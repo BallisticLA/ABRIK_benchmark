@@ -17,6 +17,7 @@ import shutil
 from statistics import median
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 # Import the existing benchmark readers and the exact case definitions
 # recorded for the run. The launchers are never executed.
@@ -31,6 +32,7 @@ import cluster_review
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+DECEMBER_PATCH = HERE / "record/actual_matvecs.patch"
 OUT = REPO / "results"
 RUN = OUT / "20261228-xeon"
 LOG = RUN / "logs"
@@ -144,9 +146,9 @@ def setup():
         "bench/check_accuracy.py",
         "bench/matvecs.py",
         "bench/table3.py",
-        "bench/actual_matvecs.patch",
     ):
         require(sha(REPO / name) == tools[name], f"Benchmark tool differs from the run: {name}")
+    require(sha(DECEMBER_PATCH) == tools["bench/actual_matvecs.patch"], "December speed patch")
     commits = (SETUP / "commits.txt").read_text().splitlines()
     require(commits[1::3] == [BENCH, tab.RL, tab.RB], "revisions")
     for f in ("affinity.txt", "additional-affinity.txt", "recovery-affinity.txt"):
@@ -535,7 +537,9 @@ def verify_clustered():
         ):
             shutil.copyfile(LOG / name, root / "logs" / name)
         shutil.copyfile(RUN / "review/clustered.json", root / "review/clustered.json")
-        audit = cluster_review.verify(root)
+        # The archived audit reads the patch path from the live runner.
+        with patch.object(mv, "PATCH", DECEMBER_PATCH):
+            audit = cluster_review.verify(root)
     require([r["run"] for r in audit["failures"]] == [0, 2, 3], "unexpected RSVD failures")
     return audit
 
@@ -553,7 +557,7 @@ def speed(case, audit):
         m["case"] == case and m["matrix_sha256"] == hashes(SETUP / "inputs.sha256")[matrix], case + " input"
     )
     require(
-        m["patch_sha256"] == sha(mv.PATCH) and m["script_sha256"] == sha(REPO / "bench/matvecs.py"),
+        m["patch_sha256"] == sha(DECEMBER_PATCH) and m["script_sha256"] == sha(REPO / "bench/matvecs.py"),
         case + " patch or runner",
     )
     require((audit or m)["csv_sha256"] == sha(path), case + " raw file")

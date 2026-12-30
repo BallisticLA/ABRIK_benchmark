@@ -1,0 +1,72 @@
+--- a/benchmark/bench_ABRIK/ABRIK_speed_comparisons.cc
++++ b/benchmark/bench_ABRIK/ABRIK_speed_comparisons.cc
+@@ -18,9 +18,7 @@
+                    to whole blocks
+   actual_matvecs = operator applications the method made, counted in columns:
+-                   ABRIK   block size times completed Krylov iterations, the initial block
+-                           A*Omega not counted and every block at full width; below the
+-                           budget only when BK stopped before the checkpoint
+-                   Spectra twice its A'A (or AA') applications in the Lanczos iteration;
+-                           recovering the second set of singular vectors is not counted
++                   ABRIK   cumulative columns applied by BK, including A*Omega once
++                   Spectra twice the measured Gram applications plus the columns
++                           used to recover the other singular vectors
+                    RSVD    metered: two power passes, the range finder and B = Q'A over a
+                            sketch of min(budget/2, min(m, n)) columns, about twice the
+@@ -120,4 +118,20 @@
+     LinOp& inner;
+     int64_t columns_applied = 0;
++    // At b6be9f94 BK uses the explicit Side overload for every product,
++    // including the initial sketch. Its residual checks use the other
++    // overload. Keep the BK subtotal across resumes, even for a short
++    // final block or a rejected block. RSVD uses the total counter.
++    int64_t bk_columns = 0;
++
++    scalar_t fro_nrm() { return inner.fro_nrm(); }
++
++    void operator()(Side side, Layout layout, Op trans_A, Op trans_B,
++                    int64_t m, int64_t n, int64_t k, scalar_t alpha, const scalar_t* B,
++                    int64_t ldb, scalar_t beta, scalar_t* C, int64_t ldc) {
++        int64_t width = side == Side::Left ? n : m;
++        columns_applied += width;
++        bk_columns += width;
++        inner(side, layout, trans_A, trans_B, m, n, k, alpha, B, ldb, beta, C, ldc);
++    }
+
+     explicit CountingLinOp(LinOp& op) : n_rows(op.n_rows), n_cols(op.n_cols), inner(op) {}
+@@ -170,4 +184,7 @@
+     EMatrix<T> U = svds.matrix_U(nev);
+     EMatrix<T> V = svds.matrix_V(nev);
++    // Exactly one of matrix_U and matrix_V applies the input operator.
++    // This product is outside the historical Lanczos timer.
++    actual_mv += A_op.n_rows > A_op.n_cols ? U.cols() : V.cols();
+     EVector<T> S = svds.singular_values();
+     return RandLAPACK::linops::svd_residual<T>(A_op, U.data(), V.data(), S.data(), nev);
+@@ -212,12 +229,14 @@
+             }
+             auto state_alg = state_run;
+-            int status = algs.ABRIK.call_with_checkpoints(A_op, b_sz, target_rank, cp_iters,
++            CountingLinOp<LinOp> counted(A_op);
++            int status = algs.ABRIK.call_with_checkpoints(counted, b_sz, target_rank, cp_iters,
+                 [&](const Checkpoint& cp) {
+                     outfile << run << ", ABRIK, " << b_sz << ", " << b_sz * cp.iters_requested
+-                            << ", " << b_sz * cp.iters_done << ", " << cp.residual << ", "
++                            << ", " << counted.bk_columns << ", " << cp.residual << ", "
+                             << cp.elapsed_us << ", " << cp.k_residual << ", "
+                             << bk_reason_name(cp.reason) << "\n";
+                     outfile.flush();
+-                    printf("  mv=%ld  err=%e  t=%lld us  [%s]\n", (long) (b_sz * cp.iters_done),
++                    printf("  mv_req=%ld  mv_actual=%ld  err=%e  t=%lld us  [%s]\n",
++                           (long) (b_sz * cp.iters_requested), (long) counted.bk_columns,
+                            (double) cp.residual, (long long) cp.elapsed_us, bk_reason_name(cp.reason));
+                 }, state_alg);
+@@ -362,5 +381,8 @@
+             << "# RSVD: largest block size, rank min(budget/2, min(m, n)), operator applications metered\n"
+             << "# Tolerance: " << tol << "\n"
+-            << "# total_matvecs = checkpoint budget (ABRIK: rounded down to whole blocks); actual_matvecs = ABRIK b_sz * iterations done (initial block not counted), Spectra 2 * A'A applications, RSVD metered\n"
++            << "# Matvec accounting: solver-v1\n"
++            << "# total_matvecs = nominal checkpoint (ABRIK rounded down to whole blocks)\n"
++            << "# actual_matvecs = solver products excluding residuals. ABRIK includes the sketch, "
++               "Spectra counts twice the Gram calls plus vector recovery, RSVD counts applied columns.\n"
+             << "# err = sqrt(||A V S^-1 - U||_F^2 + ||A' U S^-1 - V||_F^2) over the leading k_res triplets\n"
+             << "# elapsed_us: ABRIK cumulative BK + SVD extraction (residual excluded); Spectra its Lanczos iteration; RSVD and GESDD wall clock of the call\n"
